@@ -254,14 +254,14 @@ function AccountDialog({
       company_id: companyId,
       code: code.trim(),
       name: name.trim(),
-      account_class: accountClass,
+      account_class: accountClass as Account["account_class"],
       normal_balance: normal,
       parent_id: parentId === "none" ? null : parentId,
       currency_code: currency,
       description: description || null,
       is_group: isGroup,
       is_active: isActive,
-    };
+    } as never;
     const { error } = account
       ? await supabase.from("chart_of_accounts").update(payload).eq("id", account.id)
       : await supabase.from("chart_of_accounts").insert(payload);

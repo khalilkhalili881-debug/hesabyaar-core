@@ -14,6 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
+import { Route as AuthenticatedAccountingFiscalYearsRouteImport } from './routes/_authenticated/accounting/fiscal-years'
+import { Route as AuthenticatedAccountingCurrenciesRouteImport } from './routes/_authenticated/accounting/currencies'
+import { Route as AuthenticatedAccountingChartOfAccountsRouteImport } from './routes/_authenticated/accounting/chart-of-accounts'
+import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
+import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -39,18 +45,66 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAccountingSettingsRoute =
+  AuthenticatedAccountingSettingsRouteImport.update({
+    id: '/accounting/settings',
+    path: '/accounting/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingFiscalYearsRoute =
+  AuthenticatedAccountingFiscalYearsRouteImport.update({
+    id: '/accounting/fiscal-years',
+    path: '/accounting/fiscal-years',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingCurrenciesRoute =
+  AuthenticatedAccountingCurrenciesRouteImport.update({
+    id: '/accounting/currencies',
+    path: '/accounting/currencies',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingChartOfAccountsRoute =
+  AuthenticatedAccountingChartOfAccountsRouteImport.update({
+    id: '/accounting/chart-of-accounts',
+    path: '/accounting/chart-of-accounts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingAccountingPeriodsRoute =
+  AuthenticatedAccountingAccountingPeriodsRouteImport.update({
+    id: '/accounting/accounting-periods',
+    path: '/accounting/accounting-periods',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingAccountTypesRoute =
+  AuthenticatedAccountingAccountTypesRouteImport.update({
+    id: '/accounting/account-types',
+    path: '/accounting/account-types',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
+  '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
+  '/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
+  '/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
+  '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
+  '/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
+  '/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +113,38 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
+  '/_authenticated/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/_authenticated/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
+  '/_authenticated/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
+  '/_authenticated/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/dashboard' | '/onboarding'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/onboarding'
+    | '/accounting/account-types'
+    | '/accounting/accounting-periods'
+    | '/accounting/chart-of-accounts'
+    | '/accounting/currencies'
+    | '/accounting/fiscal-years'
+    | '/accounting/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/dashboard' | '/onboarding'
+  to:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/onboarding'
+    | '/accounting/account-types'
+    | '/accounting/accounting-periods'
+    | '/accounting/chart-of-accounts'
+    | '/accounting/currencies'
+    | '/accounting/fiscal-years'
+    | '/accounting/settings'
   id:
     | '__root__'
     | '/'
@@ -72,6 +152,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/dashboard'
     | '/_authenticated/onboarding'
+    | '/_authenticated/accounting/account-types'
+    | '/_authenticated/accounting/accounting-periods'
+    | '/_authenticated/accounting/chart-of-accounts'
+    | '/_authenticated/accounting/currencies'
+    | '/_authenticated/accounting/fiscal-years'
+    | '/_authenticated/accounting/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,17 +203,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/accounting/settings': {
+      id: '/_authenticated/accounting/settings'
+      path: '/accounting/settings'
+      fullPath: '/accounting/settings'
+      preLoaderRoute: typeof AuthenticatedAccountingSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/fiscal-years': {
+      id: '/_authenticated/accounting/fiscal-years'
+      path: '/accounting/fiscal-years'
+      fullPath: '/accounting/fiscal-years'
+      preLoaderRoute: typeof AuthenticatedAccountingFiscalYearsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/currencies': {
+      id: '/_authenticated/accounting/currencies'
+      path: '/accounting/currencies'
+      fullPath: '/accounting/currencies'
+      preLoaderRoute: typeof AuthenticatedAccountingCurrenciesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/chart-of-accounts': {
+      id: '/_authenticated/accounting/chart-of-accounts'
+      path: '/accounting/chart-of-accounts'
+      fullPath: '/accounting/chart-of-accounts'
+      preLoaderRoute: typeof AuthenticatedAccountingChartOfAccountsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/accounting-periods': {
+      id: '/_authenticated/accounting/accounting-periods'
+      path: '/accounting/accounting-periods'
+      fullPath: '/accounting/accounting-periods'
+      preLoaderRoute: typeof AuthenticatedAccountingAccountingPeriodsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/account-types': {
+      id: '/_authenticated/accounting/account-types'
+      path: '/accounting/account-types'
+      fullPath: '/accounting/account-types'
+      preLoaderRoute: typeof AuthenticatedAccountingAccountTypesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedAccountingAccountTypesRoute: typeof AuthenticatedAccountingAccountTypesRoute
+  AuthenticatedAccountingAccountingPeriodsRoute: typeof AuthenticatedAccountingAccountingPeriodsRoute
+  AuthenticatedAccountingChartOfAccountsRoute: typeof AuthenticatedAccountingChartOfAccountsRoute
+  AuthenticatedAccountingCurrenciesRoute: typeof AuthenticatedAccountingCurrenciesRoute
+  AuthenticatedAccountingFiscalYearsRoute: typeof AuthenticatedAccountingFiscalYearsRoute
+  AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedAccountingAccountTypesRoute:
+    AuthenticatedAccountingAccountTypesRoute,
+  AuthenticatedAccountingAccountingPeriodsRoute:
+    AuthenticatedAccountingAccountingPeriodsRoute,
+  AuthenticatedAccountingChartOfAccountsRoute:
+    AuthenticatedAccountingChartOfAccountsRoute,
+  AuthenticatedAccountingCurrenciesRoute:
+    AuthenticatedAccountingCurrenciesRoute,
+  AuthenticatedAccountingFiscalYearsRoute:
+    AuthenticatedAccountingFiscalYearsRoute,
+  AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
