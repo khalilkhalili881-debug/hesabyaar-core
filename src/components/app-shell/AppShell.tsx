@@ -42,9 +42,8 @@ function SidebarContent({ onNav }: { onNav?: () => void }) {
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto p-3">
         {NAV.map((item) => {
-          const target = item.to === "/" ? "/" : item.to;
-          const active =
-            target === "/" ? pathname === "/" : pathname === target || pathname.startsWith(target + "/");
+          const target = item.to;
+          const active = pathname === target || pathname.startsWith(target + "/");
           return (
             <Link
               key={item.to}
