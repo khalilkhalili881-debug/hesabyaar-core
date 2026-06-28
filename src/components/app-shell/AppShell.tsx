@@ -21,7 +21,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { to: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { to: "/accounting/chart-of-accounts", icon: ListTree, label: "Chart of Accounts" },
   { to: "/accounting/account-types", icon: Layers, label: "Account Types" },
   { to: "/accounting/fiscal-years", icon: Calendar, label: "Fiscal Years" },
