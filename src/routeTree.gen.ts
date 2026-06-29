@@ -14,12 +14,18 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
+import { Route as AuthenticatedAccountingPostingRulesRouteImport } from './routes/_authenticated/accounting/posting-rules'
+import { Route as AuthenticatedAccountingJournalEntriesRouteImport } from './routes/_authenticated/accounting/journal-entries'
 import { Route as AuthenticatedAccountingFiscalYearsRouteImport } from './routes/_authenticated/accounting/fiscal-years'
 import { Route as AuthenticatedAccountingCurrenciesRouteImport } from './routes/_authenticated/accounting/currencies'
 import { Route as AuthenticatedAccountingChartOfAccountsRouteImport } from './routes/_authenticated/accounting/chart-of-accounts'
+import { Route as AuthenticatedAccountingApprovalQueueRouteImport } from './routes/_authenticated/accounting/approval-queue'
 import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
 import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
+import { Route as AuthenticatedAccountingJournalEntriesNewRouteImport } from './routes/_authenticated/accounting/journal-entries.new'
+import { Route as AuthenticatedAccountingJournalEntriesIdRouteImport } from './routes/_authenticated/accounting/journal-entries.$id'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -45,10 +51,28 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAccountingVoucherSeriesRoute =
+  AuthenticatedAccountingVoucherSeriesRouteImport.update({
+    id: '/accounting/voucher-series',
+    path: '/accounting/voucher-series',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingSettingsRoute =
   AuthenticatedAccountingSettingsRouteImport.update({
     id: '/accounting/settings',
     path: '/accounting/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingPostingRulesRoute =
+  AuthenticatedAccountingPostingRulesRouteImport.update({
+    id: '/accounting/posting-rules',
+    path: '/accounting/posting-rules',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountingJournalEntriesRoute =
+  AuthenticatedAccountingJournalEntriesRouteImport.update({
+    id: '/accounting/journal-entries',
+    path: '/accounting/journal-entries',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAccountingFiscalYearsRoute =
@@ -69,6 +93,12 @@ const AuthenticatedAccountingChartOfAccountsRoute =
     path: '/accounting/chart-of-accounts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAccountingApprovalQueueRoute =
+  AuthenticatedAccountingApprovalQueueRouteImport.update({
+    id: '/accounting/approval-queue',
+    path: '/accounting/approval-queue',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingAccountingPeriodsRoute =
   AuthenticatedAccountingAccountingPeriodsRouteImport.update({
     id: '/accounting/accounting-periods',
@@ -81,6 +111,18 @@ const AuthenticatedAccountingAccountTypesRoute =
     path: '/accounting/account-types',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAccountingJournalEntriesNewRoute =
+  AuthenticatedAccountingJournalEntriesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedAccountingJournalEntriesRoute,
+  } as any)
+const AuthenticatedAccountingJournalEntriesIdRoute =
+  AuthenticatedAccountingJournalEntriesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAccountingJournalEntriesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,10 +131,16 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/accounting/approval-queue': typeof AuthenticatedAccountingApprovalQueueRoute
   '/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
   '/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
   '/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/accounting/journal-entries': typeof AuthenticatedAccountingJournalEntriesRouteWithChildren
+  '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
+  '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
+  '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,10 +149,16 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/accounting/approval-queue': typeof AuthenticatedAccountingApprovalQueueRoute
   '/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
   '/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
   '/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/accounting/journal-entries': typeof AuthenticatedAccountingJournalEntriesRouteWithChildren
+  '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
+  '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
+  '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -115,10 +169,16 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/_authenticated/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
+  '/_authenticated/accounting/approval-queue': typeof AuthenticatedAccountingApprovalQueueRoute
   '/_authenticated/accounting/chart-of-accounts': typeof AuthenticatedAccountingChartOfAccountsRoute
   '/_authenticated/accounting/currencies': typeof AuthenticatedAccountingCurrenciesRoute
   '/_authenticated/accounting/fiscal-years': typeof AuthenticatedAccountingFiscalYearsRoute
+  '/_authenticated/accounting/journal-entries': typeof AuthenticatedAccountingJournalEntriesRouteWithChildren
+  '/_authenticated/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
+  '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
+  '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,10 +189,16 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/accounting/account-types'
     | '/accounting/accounting-periods'
+    | '/accounting/approval-queue'
     | '/accounting/chart-of-accounts'
     | '/accounting/currencies'
     | '/accounting/fiscal-years'
+    | '/accounting/journal-entries'
+    | '/accounting/posting-rules'
     | '/accounting/settings'
+    | '/accounting/voucher-series'
+    | '/accounting/journal-entries/$id'
+    | '/accounting/journal-entries/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -141,10 +207,16 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/accounting/account-types'
     | '/accounting/accounting-periods'
+    | '/accounting/approval-queue'
     | '/accounting/chart-of-accounts'
     | '/accounting/currencies'
     | '/accounting/fiscal-years'
+    | '/accounting/journal-entries'
+    | '/accounting/posting-rules'
     | '/accounting/settings'
+    | '/accounting/voucher-series'
+    | '/accounting/journal-entries/$id'
+    | '/accounting/journal-entries/new'
   id:
     | '__root__'
     | '/'
@@ -154,10 +226,16 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/accounting/account-types'
     | '/_authenticated/accounting/accounting-periods'
+    | '/_authenticated/accounting/approval-queue'
     | '/_authenticated/accounting/chart-of-accounts'
     | '/_authenticated/accounting/currencies'
     | '/_authenticated/accounting/fiscal-years'
+    | '/_authenticated/accounting/journal-entries'
+    | '/_authenticated/accounting/posting-rules'
     | '/_authenticated/accounting/settings'
+    | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/accounting/journal-entries/$id'
+    | '/_authenticated/accounting/journal-entries/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -203,11 +281,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/accounting/voucher-series': {
+      id: '/_authenticated/accounting/voucher-series'
+      path: '/accounting/voucher-series'
+      fullPath: '/accounting/voucher-series'
+      preLoaderRoute: typeof AuthenticatedAccountingVoucherSeriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/accounting/settings': {
       id: '/_authenticated/accounting/settings'
       path: '/accounting/settings'
       fullPath: '/accounting/settings'
       preLoaderRoute: typeof AuthenticatedAccountingSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/posting-rules': {
+      id: '/_authenticated/accounting/posting-rules'
+      path: '/accounting/posting-rules'
+      fullPath: '/accounting/posting-rules'
+      preLoaderRoute: typeof AuthenticatedAccountingPostingRulesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounting/journal-entries': {
+      id: '/_authenticated/accounting/journal-entries'
+      path: '/accounting/journal-entries'
+      fullPath: '/accounting/journal-entries'
+      preLoaderRoute: typeof AuthenticatedAccountingJournalEntriesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/accounting/fiscal-years': {
@@ -231,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountingChartOfAccountsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/accounting/approval-queue': {
+      id: '/_authenticated/accounting/approval-queue'
+      path: '/accounting/approval-queue'
+      fullPath: '/accounting/approval-queue'
+      preLoaderRoute: typeof AuthenticatedAccountingApprovalQueueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/accounting/accounting-periods': {
       id: '/_authenticated/accounting/accounting-periods'
       path: '/accounting/accounting-periods'
@@ -245,18 +351,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountingAccountTypesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/accounting/journal-entries/new': {
+      id: '/_authenticated/accounting/journal-entries/new'
+      path: '/new'
+      fullPath: '/accounting/journal-entries/new'
+      preLoaderRoute: typeof AuthenticatedAccountingJournalEntriesNewRouteImport
+      parentRoute: typeof AuthenticatedAccountingJournalEntriesRoute
+    }
+    '/_authenticated/accounting/journal-entries/$id': {
+      id: '/_authenticated/accounting/journal-entries/$id'
+      path: '/$id'
+      fullPath: '/accounting/journal-entries/$id'
+      preLoaderRoute: typeof AuthenticatedAccountingJournalEntriesIdRouteImport
+      parentRoute: typeof AuthenticatedAccountingJournalEntriesRoute
+    }
   }
 }
+
+interface AuthenticatedAccountingJournalEntriesRouteChildren {
+  AuthenticatedAccountingJournalEntriesIdRoute: typeof AuthenticatedAccountingJournalEntriesIdRoute
+  AuthenticatedAccountingJournalEntriesNewRoute: typeof AuthenticatedAccountingJournalEntriesNewRoute
+}
+
+const AuthenticatedAccountingJournalEntriesRouteChildren: AuthenticatedAccountingJournalEntriesRouteChildren =
+  {
+    AuthenticatedAccountingJournalEntriesIdRoute:
+      AuthenticatedAccountingJournalEntriesIdRoute,
+    AuthenticatedAccountingJournalEntriesNewRoute:
+      AuthenticatedAccountingJournalEntriesNewRoute,
+  }
+
+const AuthenticatedAccountingJournalEntriesRouteWithChildren =
+  AuthenticatedAccountingJournalEntriesRoute._addFileChildren(
+    AuthenticatedAccountingJournalEntriesRouteChildren,
+  )
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedAccountingAccountTypesRoute: typeof AuthenticatedAccountingAccountTypesRoute
   AuthenticatedAccountingAccountingPeriodsRoute: typeof AuthenticatedAccountingAccountingPeriodsRoute
+  AuthenticatedAccountingApprovalQueueRoute: typeof AuthenticatedAccountingApprovalQueueRoute
   AuthenticatedAccountingChartOfAccountsRoute: typeof AuthenticatedAccountingChartOfAccountsRoute
   AuthenticatedAccountingCurrenciesRoute: typeof AuthenticatedAccountingCurrenciesRoute
   AuthenticatedAccountingFiscalYearsRoute: typeof AuthenticatedAccountingFiscalYearsRoute
+  AuthenticatedAccountingJournalEntriesRoute: typeof AuthenticatedAccountingJournalEntriesRouteWithChildren
+  AuthenticatedAccountingPostingRulesRoute: typeof AuthenticatedAccountingPostingRulesRoute
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
+  AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -266,13 +408,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAccountingAccountTypesRoute,
   AuthenticatedAccountingAccountingPeriodsRoute:
     AuthenticatedAccountingAccountingPeriodsRoute,
+  AuthenticatedAccountingApprovalQueueRoute:
+    AuthenticatedAccountingApprovalQueueRoute,
   AuthenticatedAccountingChartOfAccountsRoute:
     AuthenticatedAccountingChartOfAccountsRoute,
   AuthenticatedAccountingCurrenciesRoute:
     AuthenticatedAccountingCurrenciesRoute,
   AuthenticatedAccountingFiscalYearsRoute:
     AuthenticatedAccountingFiscalYearsRoute,
+  AuthenticatedAccountingJournalEntriesRoute:
+    AuthenticatedAccountingJournalEntriesRouteWithChildren,
+  AuthenticatedAccountingPostingRulesRoute:
+    AuthenticatedAccountingPostingRulesRoute,
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
+  AuthenticatedAccountingVoucherSeriesRoute:
+    AuthenticatedAccountingVoucherSeriesRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

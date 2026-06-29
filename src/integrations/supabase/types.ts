@@ -14,6 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      accounting_locks: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          lock_until: string
+          reason: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lock_until: string
+          reason?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lock_until?: string
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_locks_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       accounting_periods: {
         Row: {
           company_id: string
@@ -110,6 +145,53 @@ export type Database = {
             foreignKeyName: "accounting_settings_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_trail: {
+        Row: {
+          action: string
+          company_id: string
+          created_at: string
+          details: Json | null
+          entity: string
+          entity_id: string | null
+          id: string
+          ip_address: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          company_id: string
+          created_at?: string
+          details?: Json | null
+          entity: string
+          entity_id?: string | null
+          id?: string
+          ip_address?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          company_id?: string
+          created_at?: string
+          details?: Json | null
+          entity?: string
+          entity_id?: string | null
+          id?: string
+          ip_address?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_trail_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
             referencedRelation: "companies"
             referencedColumns: ["id"]
           },
@@ -461,6 +543,298 @@ export type Database = {
           },
         ]
       }
+      journal_entries: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          fiscal_year_id: string | null
+          id: string
+          narration: string | null
+          period_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          posting_date: string
+          reference_id: string | null
+          reference_module: string | null
+          reference_number: string | null
+          reversed_by_id: string | null
+          reverses_id: string | null
+          status: Database["public"]["Enums"]["journal_status"]
+          total_credit: number
+          total_debit: number
+          updated_at: string
+          updated_by: string | null
+          voucher_number: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          fiscal_year_id?: string | null
+          id?: string
+          narration?: string | null
+          period_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          posting_date: string
+          reference_id?: string | null
+          reference_module?: string | null
+          reference_number?: string | null
+          reversed_by_id?: string | null
+          reverses_id?: string | null
+          status?: Database["public"]["Enums"]["journal_status"]
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+          updated_by?: string | null
+          voucher_number: string
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          fiscal_year_id?: string | null
+          id?: string
+          narration?: string | null
+          period_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          posting_date?: string
+          reference_id?: string | null
+          reference_module?: string | null
+          reference_number?: string | null
+          reversed_by_id?: string | null
+          reverses_id?: string | null
+          status?: Database["public"]["Enums"]["journal_status"]
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+          updated_by?: string | null
+          voucher_number?: string
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entries_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_fiscal_year_id_fkey"
+            columns: ["fiscal_year_id"]
+            isOneToOne: false
+            referencedRelation: "fiscal_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_period_id_fkey"
+            columns: ["period_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_periods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_reversed_by_id_fkey"
+            columns: ["reversed_by_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_reverses_id_fkey"
+            columns: ["reverses_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_entry_lines: {
+        Row: {
+          account_id: string
+          branch_id: string | null
+          company_id: string
+          cost_center: string | null
+          created_at: string
+          credit: number
+          currency_code: string
+          debit: number
+          department: string | null
+          description: string | null
+          exchange_rate: number
+          id: string
+          journal_id: string
+          line_no: number
+          project: string | null
+        }
+        Insert: {
+          account_id: string
+          branch_id?: string | null
+          company_id: string
+          cost_center?: string | null
+          created_at?: string
+          credit?: number
+          currency_code: string
+          debit?: number
+          department?: string | null
+          description?: string | null
+          exchange_rate?: number
+          id?: string
+          journal_id: string
+          line_no: number
+          project?: string | null
+        }
+        Update: {
+          account_id?: string
+          branch_id?: string | null
+          company_id?: string
+          cost_center?: string | null
+          created_at?: string
+          credit?: number
+          currency_code?: string
+          debit?: number
+          department?: string | null
+          description?: string | null
+          exchange_rate?: number
+          id?: string
+          journal_id?: string
+          line_no?: number
+          project?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_journal_id_fkey"
+            columns: ["journal_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posting_rules: {
+        Row: {
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          credit_account_id: string | null
+          debit_account_id: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Insert: {
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          credit_account_id?: string | null
+          debit_account_id?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Update: {
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          credit_account_id?: string | null
+          debit_account_id?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posting_rules_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "posting_rules_credit_account_id_fkey"
+            columns: ["credit_account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "posting_rules_debit_account_id_fkey"
+            columns: ["debit_account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -520,6 +894,53 @@ export type Database = {
           },
         ]
       }
+      voucher_series: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          next_number: number
+          padding: number
+          prefix: string
+          updated_at: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          next_number?: number
+          padding?: number
+          prefix: string
+          updated_at?: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          next_number?: number
+          padding?: number
+          prefix?: string
+          updated_at?: string
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "voucher_series_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -536,6 +957,93 @@ export type Database = {
       is_company_member: {
         Args: { _company: string; _user: string }
         Returns: boolean
+      }
+      next_voucher_number: {
+        Args: {
+          _company: string
+          _type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Returns: string
+      }
+      post_journal: {
+        Args: { _je_id: string }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          fiscal_year_id: string | null
+          id: string
+          narration: string | null
+          period_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          posting_date: string
+          reference_id: string | null
+          reference_module: string | null
+          reference_number: string | null
+          reversed_by_id: string | null
+          reverses_id: string | null
+          status: Database["public"]["Enums"]["journal_status"]
+          total_credit: number
+          total_debit: number
+          updated_at: string
+          updated_by: string | null
+          voucher_number: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "journal_entries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      reverse_journal: {
+        Args: { _je_id: string; _narration: string; _posting_date: string }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          fiscal_year_id: string | null
+          id: string
+          narration: string | null
+          period_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          posting_date: string
+          reference_id: string | null
+          reference_module: string | null
+          reference_number: string | null
+          reversed_by_id: string | null
+          reverses_id: string | null
+          status: Database["public"]["Enums"]["journal_status"]
+          total_credit: number
+          total_debit: number
+          updated_at: string
+          updated_by: string | null
+          voucher_number: string
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "journal_entries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       seed_default_coa: {
         Args: {
@@ -573,8 +1081,35 @@ export type Database = {
         | "services"
         | "other"
       inventory_method: "fifo" | "weighted_average"
+      journal_status:
+        | "draft"
+        | "pending"
+        | "approved"
+        | "posted"
+        | "cancelled"
+        | "rejected"
+        | "reversed"
       normal_balance: "debit" | "credit"
       period_status: "open" | "closed" | "locked" | "future"
+      voucher_type:
+        | "general_journal"
+        | "cash_receipt"
+        | "cash_payment"
+        | "bank_receipt"
+        | "bank_payment"
+        | "sales"
+        | "sales_return"
+        | "purchase"
+        | "purchase_return"
+        | "expense"
+        | "adjustment"
+        | "transfer"
+        | "opening_balance"
+        | "closing_entry"
+        | "depreciation"
+        | "payroll"
+        | "loan"
+        | "interest"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -731,8 +1266,37 @@ export const Constants = {
         "other",
       ],
       inventory_method: ["fifo", "weighted_average"],
+      journal_status: [
+        "draft",
+        "pending",
+        "approved",
+        "posted",
+        "cancelled",
+        "rejected",
+        "reversed",
+      ],
       normal_balance: ["debit", "credit"],
       period_status: ["open", "closed", "locked", "future"],
+      voucher_type: [
+        "general_journal",
+        "cash_receipt",
+        "cash_payment",
+        "bank_receipt",
+        "bank_payment",
+        "sales",
+        "sales_return",
+        "purchase",
+        "purchase_return",
+        "expense",
+        "adjustment",
+        "transfer",
+        "opening_balance",
+        "closing_entry",
+        "depreciation",
+        "payroll",
+        "loan",
+        "interest",
+      ],
     },
   },
 } as const

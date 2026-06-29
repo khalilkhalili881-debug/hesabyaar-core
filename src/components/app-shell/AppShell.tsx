@@ -11,6 +11,10 @@ import {
   LogOut,
   Layers,
   ListTree,
+  FileText,
+  CheckSquare,
+  Hash,
+  Workflow,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -24,11 +28,16 @@ const NAV = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { to: "/accounting/chart-of-accounts", icon: ListTree, label: "Chart of Accounts" },
   { to: "/accounting/account-types", icon: Layers, label: "Account Types" },
+  { to: "/accounting/journal-entries", icon: BookOpen, label: "Journal Entries" },
+  { to: "/accounting/approval-queue", icon: CheckSquare, label: "Approval Queue" },
+  { to: "/accounting/posting-rules", icon: Workflow, label: "Posting Rules" },
+  { to: "/accounting/voucher-series", icon: Hash, label: "Voucher Series" },
   { to: "/accounting/fiscal-years", icon: Calendar, label: "Fiscal Years" },
   { to: "/accounting/accounting-periods", icon: Calendar, label: "Periods" },
   { to: "/accounting/currencies", icon: CircleDollarSign, label: "Currencies" },
   { to: "/accounting/settings", icon: Settings, label: "Settings" },
 ] as const;
+void FileText;
 
 function SidebarContent({ onNav }: { onNav?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
