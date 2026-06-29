@@ -372,7 +372,7 @@ export const reverseJournal = createServerFn({ method: "POST" })
     const { data: row, error } = await context.supabase.rpc("reverse_journal", {
       _je_id: data.id,
       _posting_date: data.posting_date,
-      _narration: data.narration ?? null,
+      _narration: data.narration ?? "",
     });
     if (error) throw new Error(error.message);
     return row;
