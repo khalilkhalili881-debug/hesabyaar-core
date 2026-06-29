@@ -28,6 +28,6 @@ export async function writeAudit(
     user_id: params.userId,
     ip_address: ip,
     user_agent: ua,
-    details: params.details ?? null,
+    details: (params.details ?? null) as never,
   });
 }
