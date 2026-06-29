@@ -88,32 +88,22 @@ const TxInput = z.object({
   auto_post: z.boolean().default(true),
 });
 
+type AnySupa = { from: (t: string) => any };
 async function resolvePeriod(
-  supabase: Awaited<ReturnType<typeof requireSupabaseAuth>>["context"]["supabase"] extends infer S ? S : never,
+  supabase: AnySupa,
   companyId: string,
   date: string,
 ): Promise<{ fiscal_year_id: string | null; period_id: string | null }> {
-  const { data } = await (supabase as never as {
-    from: (t: string) => {
-      select: (s: string) => {
-        eq: (a: string, b: string) => {
-          lte: (a: string, b: string) => {
-            gte: (a: string, b: string) => {
-              maybeSingle: () => Promise<{ data: { id: string; fiscal_year_id: string | null } | null }>;
-            };
-          };
-        };
-      };
-    };
-  }).from("accounting_periods")
+  const { data } = await supabase
+    .from("accounting_periods")
     .select("id, fiscal_year_id")
     .eq("company_id", companyId)
     .lte("start_date", date)
     .gte("end_date", date)
     .maybeSingle();
   return {
-    period_id: data?.id ?? null,
-    fiscal_year_id: data?.fiscal_year_id ?? null,
+    period_id: (data?.id as string | undefined) ?? null,
+    fiscal_year_id: (data?.fiscal_year_id as string | undefined) ?? null,
   };
 }
 
