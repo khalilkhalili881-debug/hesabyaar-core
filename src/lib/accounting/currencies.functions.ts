@@ -68,7 +68,7 @@ export const updateCurrency = createServerFn({ method: "POST" })
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE_ROLES);
     const { id, companyId, ...patch } = data;
     const { data: row, error } = await context.supabase
-      .from("currencies").update({ ...patch, updated_by: context.userId })
+      .from("currencies").update({ ...patch })
       .eq("id", id).eq("company_id", companyId).select().single();
     if (error) throw new Error(error.message);
     return row;
@@ -86,7 +86,7 @@ export const archiveCurrency = createServerFn({ method: "POST" })
     if (cur.is_base) throw new Error("Cannot archive the base currency");
     const { error } = await context.supabase
       .from("currencies")
-      .update({ deleted_at: new Date().toISOString(), updated_by: context.userId })
+      .update({ deleted_at: new Date().toISOString() })
       .eq("id", data.id).eq("company_id", data.companyId);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -115,7 +115,7 @@ export const addExchangeRate = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     await context.supabase
       .from("currencies")
-      .update({ exchange_rate: data.rate, updated_by: context.userId })
+      .update({ exchange_rate: data.rate })
       .eq("id", data.currency_id).eq("company_id", data.companyId);
     return row;
   });

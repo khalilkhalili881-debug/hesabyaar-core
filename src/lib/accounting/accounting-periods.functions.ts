@@ -71,7 +71,7 @@ export const updateAccountingPeriod = createServerFn({ method: "POST" })
       throw new Error("start_date must be on or before end_date");
     }
     const { data: row, error } = await context.supabase
-      .from("accounting_periods").update({ ...patch, updated_by: context.userId })
+      .from("accounting_periods").update({ ...patch })
       .eq("id", id).eq("company_id", companyId).select().single();
     if (error) throw new Error(error.message);
     return row;

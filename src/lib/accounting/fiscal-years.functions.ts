@@ -62,7 +62,7 @@ export const updateFiscalYear = createServerFn({ method: "POST" })
       throw new Error("start_date must be before end_date");
     }
     const { data: row, error } = await context.supabase
-      .from("fiscal_years").update({ ...patch, updated_by: context.userId })
+      .from("fiscal_years").update({ ...patch })
       .eq("id", id).eq("company_id", companyId).select().single();
     if (error) throw new Error(error.message);
     return row;
@@ -76,7 +76,7 @@ export const archiveFiscalYear = createServerFn({ method: "POST" })
     await assertCompanyRole(context.supabase, context.userId, data.companyId, SETTINGS_ROLES);
     const { error } = await context.supabase
       .from("fiscal_years")
-      .update({ deleted_at: new Date().toISOString(), updated_by: context.userId })
+      .update({ deleted_at: new Date().toISOString() })
       .eq("id", data.id).eq("company_id", data.companyId);
     if (error) throw new Error(error.message);
     return { ok: true };
