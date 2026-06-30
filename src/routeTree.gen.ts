@@ -14,6 +14,34 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
+import { Route as AuthenticatedMasterDataWarehousesRouteImport } from './routes/_authenticated/master-data/warehouses'
+import { Route as AuthenticatedMasterDataWarehouseLocationsRouteImport } from './routes/_authenticated/master-data/warehouse-locations'
+import { Route as AuthenticatedMasterDataUnitsOfMeasureRouteImport } from './routes/_authenticated/master-data/units-of-measure'
+import { Route as AuthenticatedMasterDataTaxRatesRouteImport } from './routes/_authenticated/master-data/tax-rates'
+import { Route as AuthenticatedMasterDataTaxCategoriesRouteImport } from './routes/_authenticated/master-data/tax-categories'
+import { Route as AuthenticatedMasterDataTagsRouteImport } from './routes/_authenticated/master-data/tags'
+import { Route as AuthenticatedMasterDataSupplierCategoriesRouteImport } from './routes/_authenticated/master-data/supplier-categories'
+import { Route as AuthenticatedMasterDataSizesRouteImport } from './routes/_authenticated/master-data/sizes'
+import { Route as AuthenticatedMasterDataShippingMethodsRouteImport } from './routes/_authenticated/master-data/shipping-methods'
+import { Route as AuthenticatedMasterDataProjectsRouteImport } from './routes/_authenticated/master-data/projects'
+import { Route as AuthenticatedMasterDataProductSubcategoriesRouteImport } from './routes/_authenticated/master-data/product-subcategories'
+import { Route as AuthenticatedMasterDataProductCategoriesRouteImport } from './routes/_authenticated/master-data/product-categories'
+import { Route as AuthenticatedMasterDataPriceListsRouteImport } from './routes/_authenticated/master-data/price-lists'
+import { Route as AuthenticatedMasterDataPaymentTermsRouteImport } from './routes/_authenticated/master-data/payment-terms'
+import { Route as AuthenticatedMasterDataPaymentMethodsRouteImport } from './routes/_authenticated/master-data/payment-methods'
+import { Route as AuthenticatedMasterDataMeasurementCategoriesRouteImport } from './routes/_authenticated/master-data/measurement-categories'
+import { Route as AuthenticatedMasterDataManufacturersRouteImport } from './routes/_authenticated/master-data/manufacturers'
+import { Route as AuthenticatedMasterDataIncomeCategoriesRouteImport } from './routes/_authenticated/master-data/income-categories'
+import { Route as AuthenticatedMasterDataExpenseCategoriesRouteImport } from './routes/_authenticated/master-data/expense-categories'
+import { Route as AuthenticatedMasterDataDiscountGroupsRouteImport } from './routes/_authenticated/master-data/discount-groups'
+import { Route as AuthenticatedMasterDataDepartmentsRouteImport } from './routes/_authenticated/master-data/departments'
+import { Route as AuthenticatedMasterDataCustomerCategoriesRouteImport } from './routes/_authenticated/master-data/customer-categories'
+import { Route as AuthenticatedMasterDataCustomFieldsRouteImport } from './routes/_authenticated/master-data/custom-fields'
+import { Route as AuthenticatedMasterDataCountriesRouteImport } from './routes/_authenticated/master-data/countries'
+import { Route as AuthenticatedMasterDataCostCentersRouteImport } from './routes/_authenticated/master-data/cost-centers'
+import { Route as AuthenticatedMasterDataColorsRouteImport } from './routes/_authenticated/master-data/colors'
+import { Route as AuthenticatedMasterDataBrandsRouteImport } from './routes/_authenticated/master-data/brands'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
 import { Route as AuthenticatedAccountingPostingRulesRouteImport } from './routes/_authenticated/accounting/posting-rules'
@@ -51,6 +79,174 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMasterDataIndexRoute =
+  AuthenticatedMasterDataIndexRouteImport.update({
+    id: '/master-data/',
+    path: '/master-data/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataWarehousesRoute =
+  AuthenticatedMasterDataWarehousesRouteImport.update({
+    id: '/master-data/warehouses',
+    path: '/master-data/warehouses',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataWarehouseLocationsRoute =
+  AuthenticatedMasterDataWarehouseLocationsRouteImport.update({
+    id: '/master-data/warehouse-locations',
+    path: '/master-data/warehouse-locations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataUnitsOfMeasureRoute =
+  AuthenticatedMasterDataUnitsOfMeasureRouteImport.update({
+    id: '/master-data/units-of-measure',
+    path: '/master-data/units-of-measure',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataTaxRatesRoute =
+  AuthenticatedMasterDataTaxRatesRouteImport.update({
+    id: '/master-data/tax-rates',
+    path: '/master-data/tax-rates',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataTaxCategoriesRoute =
+  AuthenticatedMasterDataTaxCategoriesRouteImport.update({
+    id: '/master-data/tax-categories',
+    path: '/master-data/tax-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataTagsRoute =
+  AuthenticatedMasterDataTagsRouteImport.update({
+    id: '/master-data/tags',
+    path: '/master-data/tags',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataSupplierCategoriesRoute =
+  AuthenticatedMasterDataSupplierCategoriesRouteImport.update({
+    id: '/master-data/supplier-categories',
+    path: '/master-data/supplier-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataSizesRoute =
+  AuthenticatedMasterDataSizesRouteImport.update({
+    id: '/master-data/sizes',
+    path: '/master-data/sizes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataShippingMethodsRoute =
+  AuthenticatedMasterDataShippingMethodsRouteImport.update({
+    id: '/master-data/shipping-methods',
+    path: '/master-data/shipping-methods',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataProjectsRoute =
+  AuthenticatedMasterDataProjectsRouteImport.update({
+    id: '/master-data/projects',
+    path: '/master-data/projects',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataProductSubcategoriesRoute =
+  AuthenticatedMasterDataProductSubcategoriesRouteImport.update({
+    id: '/master-data/product-subcategories',
+    path: '/master-data/product-subcategories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataProductCategoriesRoute =
+  AuthenticatedMasterDataProductCategoriesRouteImport.update({
+    id: '/master-data/product-categories',
+    path: '/master-data/product-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataPriceListsRoute =
+  AuthenticatedMasterDataPriceListsRouteImport.update({
+    id: '/master-data/price-lists',
+    path: '/master-data/price-lists',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataPaymentTermsRoute =
+  AuthenticatedMasterDataPaymentTermsRouteImport.update({
+    id: '/master-data/payment-terms',
+    path: '/master-data/payment-terms',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataPaymentMethodsRoute =
+  AuthenticatedMasterDataPaymentMethodsRouteImport.update({
+    id: '/master-data/payment-methods',
+    path: '/master-data/payment-methods',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataMeasurementCategoriesRoute =
+  AuthenticatedMasterDataMeasurementCategoriesRouteImport.update({
+    id: '/master-data/measurement-categories',
+    path: '/master-data/measurement-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataManufacturersRoute =
+  AuthenticatedMasterDataManufacturersRouteImport.update({
+    id: '/master-data/manufacturers',
+    path: '/master-data/manufacturers',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataIncomeCategoriesRoute =
+  AuthenticatedMasterDataIncomeCategoriesRouteImport.update({
+    id: '/master-data/income-categories',
+    path: '/master-data/income-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataExpenseCategoriesRoute =
+  AuthenticatedMasterDataExpenseCategoriesRouteImport.update({
+    id: '/master-data/expense-categories',
+    path: '/master-data/expense-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataDiscountGroupsRoute =
+  AuthenticatedMasterDataDiscountGroupsRouteImport.update({
+    id: '/master-data/discount-groups',
+    path: '/master-data/discount-groups',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataDepartmentsRoute =
+  AuthenticatedMasterDataDepartmentsRouteImport.update({
+    id: '/master-data/departments',
+    path: '/master-data/departments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataCustomerCategoriesRoute =
+  AuthenticatedMasterDataCustomerCategoriesRouteImport.update({
+    id: '/master-data/customer-categories',
+    path: '/master-data/customer-categories',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataCustomFieldsRoute =
+  AuthenticatedMasterDataCustomFieldsRouteImport.update({
+    id: '/master-data/custom-fields',
+    path: '/master-data/custom-fields',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataCountriesRoute =
+  AuthenticatedMasterDataCountriesRouteImport.update({
+    id: '/master-data/countries',
+    path: '/master-data/countries',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataCostCentersRoute =
+  AuthenticatedMasterDataCostCentersRouteImport.update({
+    id: '/master-data/cost-centers',
+    path: '/master-data/cost-centers',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataColorsRoute =
+  AuthenticatedMasterDataColorsRouteImport.update({
+    id: '/master-data/colors',
+    path: '/master-data/colors',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataBrandsRoute =
+  AuthenticatedMasterDataBrandsRouteImport.update({
+    id: '/master-data/brands',
+    path: '/master-data/brands',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingVoucherSeriesRoute =
   AuthenticatedAccountingVoucherSeriesRouteImport.update({
     id: '/accounting/voucher-series',
@@ -139,6 +335,34 @@ export interface FileRoutesByFullPath {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
+  '/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
+  '/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
+  '/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/master-data/custom-fields': typeof AuthenticatedMasterDataCustomFieldsRoute
+  '/master-data/customer-categories': typeof AuthenticatedMasterDataCustomerCategoriesRoute
+  '/master-data/departments': typeof AuthenticatedMasterDataDepartmentsRoute
+  '/master-data/discount-groups': typeof AuthenticatedMasterDataDiscountGroupsRoute
+  '/master-data/expense-categories': typeof AuthenticatedMasterDataExpenseCategoriesRoute
+  '/master-data/income-categories': typeof AuthenticatedMasterDataIncomeCategoriesRoute
+  '/master-data/manufacturers': typeof AuthenticatedMasterDataManufacturersRoute
+  '/master-data/measurement-categories': typeof AuthenticatedMasterDataMeasurementCategoriesRoute
+  '/master-data/payment-methods': typeof AuthenticatedMasterDataPaymentMethodsRoute
+  '/master-data/payment-terms': typeof AuthenticatedMasterDataPaymentTermsRoute
+  '/master-data/price-lists': typeof AuthenticatedMasterDataPriceListsRoute
+  '/master-data/product-categories': typeof AuthenticatedMasterDataProductCategoriesRoute
+  '/master-data/product-subcategories': typeof AuthenticatedMasterDataProductSubcategoriesRoute
+  '/master-data/projects': typeof AuthenticatedMasterDataProjectsRoute
+  '/master-data/shipping-methods': typeof AuthenticatedMasterDataShippingMethodsRoute
+  '/master-data/sizes': typeof AuthenticatedMasterDataSizesRoute
+  '/master-data/supplier-categories': typeof AuthenticatedMasterDataSupplierCategoriesRoute
+  '/master-data/tags': typeof AuthenticatedMasterDataTagsRoute
+  '/master-data/tax-categories': typeof AuthenticatedMasterDataTaxCategoriesRoute
+  '/master-data/tax-rates': typeof AuthenticatedMasterDataTaxRatesRoute
+  '/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
+  '/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
+  '/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -157,6 +381,34 @@ export interface FileRoutesByTo {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
+  '/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
+  '/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
+  '/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/master-data/custom-fields': typeof AuthenticatedMasterDataCustomFieldsRoute
+  '/master-data/customer-categories': typeof AuthenticatedMasterDataCustomerCategoriesRoute
+  '/master-data/departments': typeof AuthenticatedMasterDataDepartmentsRoute
+  '/master-data/discount-groups': typeof AuthenticatedMasterDataDiscountGroupsRoute
+  '/master-data/expense-categories': typeof AuthenticatedMasterDataExpenseCategoriesRoute
+  '/master-data/income-categories': typeof AuthenticatedMasterDataIncomeCategoriesRoute
+  '/master-data/manufacturers': typeof AuthenticatedMasterDataManufacturersRoute
+  '/master-data/measurement-categories': typeof AuthenticatedMasterDataMeasurementCategoriesRoute
+  '/master-data/payment-methods': typeof AuthenticatedMasterDataPaymentMethodsRoute
+  '/master-data/payment-terms': typeof AuthenticatedMasterDataPaymentTermsRoute
+  '/master-data/price-lists': typeof AuthenticatedMasterDataPriceListsRoute
+  '/master-data/product-categories': typeof AuthenticatedMasterDataProductCategoriesRoute
+  '/master-data/product-subcategories': typeof AuthenticatedMasterDataProductSubcategoriesRoute
+  '/master-data/projects': typeof AuthenticatedMasterDataProjectsRoute
+  '/master-data/shipping-methods': typeof AuthenticatedMasterDataShippingMethodsRoute
+  '/master-data/sizes': typeof AuthenticatedMasterDataSizesRoute
+  '/master-data/supplier-categories': typeof AuthenticatedMasterDataSupplierCategoriesRoute
+  '/master-data/tags': typeof AuthenticatedMasterDataTagsRoute
+  '/master-data/tax-categories': typeof AuthenticatedMasterDataTaxCategoriesRoute
+  '/master-data/tax-rates': typeof AuthenticatedMasterDataTaxRatesRoute
+  '/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
+  '/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
+  '/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -177,6 +429,34 @@ export interface FileRoutesById {
   '/_authenticated/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
+  '/_authenticated/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
+  '/_authenticated/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
+  '/_authenticated/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/_authenticated/master-data/custom-fields': typeof AuthenticatedMasterDataCustomFieldsRoute
+  '/_authenticated/master-data/customer-categories': typeof AuthenticatedMasterDataCustomerCategoriesRoute
+  '/_authenticated/master-data/departments': typeof AuthenticatedMasterDataDepartmentsRoute
+  '/_authenticated/master-data/discount-groups': typeof AuthenticatedMasterDataDiscountGroupsRoute
+  '/_authenticated/master-data/expense-categories': typeof AuthenticatedMasterDataExpenseCategoriesRoute
+  '/_authenticated/master-data/income-categories': typeof AuthenticatedMasterDataIncomeCategoriesRoute
+  '/_authenticated/master-data/manufacturers': typeof AuthenticatedMasterDataManufacturersRoute
+  '/_authenticated/master-data/measurement-categories': typeof AuthenticatedMasterDataMeasurementCategoriesRoute
+  '/_authenticated/master-data/payment-methods': typeof AuthenticatedMasterDataPaymentMethodsRoute
+  '/_authenticated/master-data/payment-terms': typeof AuthenticatedMasterDataPaymentTermsRoute
+  '/_authenticated/master-data/price-lists': typeof AuthenticatedMasterDataPriceListsRoute
+  '/_authenticated/master-data/product-categories': typeof AuthenticatedMasterDataProductCategoriesRoute
+  '/_authenticated/master-data/product-subcategories': typeof AuthenticatedMasterDataProductSubcategoriesRoute
+  '/_authenticated/master-data/projects': typeof AuthenticatedMasterDataProjectsRoute
+  '/_authenticated/master-data/shipping-methods': typeof AuthenticatedMasterDataShippingMethodsRoute
+  '/_authenticated/master-data/sizes': typeof AuthenticatedMasterDataSizesRoute
+  '/_authenticated/master-data/supplier-categories': typeof AuthenticatedMasterDataSupplierCategoriesRoute
+  '/_authenticated/master-data/tags': typeof AuthenticatedMasterDataTagsRoute
+  '/_authenticated/master-data/tax-categories': typeof AuthenticatedMasterDataTaxCategoriesRoute
+  '/_authenticated/master-data/tax-rates': typeof AuthenticatedMasterDataTaxRatesRoute
+  '/_authenticated/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
+  '/_authenticated/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
+  '/_authenticated/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -197,6 +477,34 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/master-data/brands'
+    | '/master-data/colors'
+    | '/master-data/cost-centers'
+    | '/master-data/countries'
+    | '/master-data/custom-fields'
+    | '/master-data/customer-categories'
+    | '/master-data/departments'
+    | '/master-data/discount-groups'
+    | '/master-data/expense-categories'
+    | '/master-data/income-categories'
+    | '/master-data/manufacturers'
+    | '/master-data/measurement-categories'
+    | '/master-data/payment-methods'
+    | '/master-data/payment-terms'
+    | '/master-data/price-lists'
+    | '/master-data/product-categories'
+    | '/master-data/product-subcategories'
+    | '/master-data/projects'
+    | '/master-data/shipping-methods'
+    | '/master-data/sizes'
+    | '/master-data/supplier-categories'
+    | '/master-data/tags'
+    | '/master-data/tax-categories'
+    | '/master-data/tax-rates'
+    | '/master-data/units-of-measure'
+    | '/master-data/warehouse-locations'
+    | '/master-data/warehouses'
+    | '/master-data/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   fileRoutesByTo: FileRoutesByTo
@@ -215,6 +523,34 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/master-data/brands'
+    | '/master-data/colors'
+    | '/master-data/cost-centers'
+    | '/master-data/countries'
+    | '/master-data/custom-fields'
+    | '/master-data/customer-categories'
+    | '/master-data/departments'
+    | '/master-data/discount-groups'
+    | '/master-data/expense-categories'
+    | '/master-data/income-categories'
+    | '/master-data/manufacturers'
+    | '/master-data/measurement-categories'
+    | '/master-data/payment-methods'
+    | '/master-data/payment-terms'
+    | '/master-data/price-lists'
+    | '/master-data/product-categories'
+    | '/master-data/product-subcategories'
+    | '/master-data/projects'
+    | '/master-data/shipping-methods'
+    | '/master-data/sizes'
+    | '/master-data/supplier-categories'
+    | '/master-data/tags'
+    | '/master-data/tax-categories'
+    | '/master-data/tax-rates'
+    | '/master-data/units-of-measure'
+    | '/master-data/warehouse-locations'
+    | '/master-data/warehouses'
+    | '/master-data'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   id:
@@ -234,6 +570,34 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/posting-rules'
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/master-data/brands'
+    | '/_authenticated/master-data/colors'
+    | '/_authenticated/master-data/cost-centers'
+    | '/_authenticated/master-data/countries'
+    | '/_authenticated/master-data/custom-fields'
+    | '/_authenticated/master-data/customer-categories'
+    | '/_authenticated/master-data/departments'
+    | '/_authenticated/master-data/discount-groups'
+    | '/_authenticated/master-data/expense-categories'
+    | '/_authenticated/master-data/income-categories'
+    | '/_authenticated/master-data/manufacturers'
+    | '/_authenticated/master-data/measurement-categories'
+    | '/_authenticated/master-data/payment-methods'
+    | '/_authenticated/master-data/payment-terms'
+    | '/_authenticated/master-data/price-lists'
+    | '/_authenticated/master-data/product-categories'
+    | '/_authenticated/master-data/product-subcategories'
+    | '/_authenticated/master-data/projects'
+    | '/_authenticated/master-data/shipping-methods'
+    | '/_authenticated/master-data/sizes'
+    | '/_authenticated/master-data/supplier-categories'
+    | '/_authenticated/master-data/tags'
+    | '/_authenticated/master-data/tax-categories'
+    | '/_authenticated/master-data/tax-rates'
+    | '/_authenticated/master-data/units-of-measure'
+    | '/_authenticated/master-data/warehouse-locations'
+    | '/_authenticated/master-data/warehouses'
+    | '/_authenticated/master-data/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
   fileRoutesById: FileRoutesById
@@ -279,6 +643,202 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/': {
+      id: '/_authenticated/master-data/'
+      path: '/master-data'
+      fullPath: '/master-data/'
+      preLoaderRoute: typeof AuthenticatedMasterDataIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/warehouses': {
+      id: '/_authenticated/master-data/warehouses'
+      path: '/master-data/warehouses'
+      fullPath: '/master-data/warehouses'
+      preLoaderRoute: typeof AuthenticatedMasterDataWarehousesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/warehouse-locations': {
+      id: '/_authenticated/master-data/warehouse-locations'
+      path: '/master-data/warehouse-locations'
+      fullPath: '/master-data/warehouse-locations'
+      preLoaderRoute: typeof AuthenticatedMasterDataWarehouseLocationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/units-of-measure': {
+      id: '/_authenticated/master-data/units-of-measure'
+      path: '/master-data/units-of-measure'
+      fullPath: '/master-data/units-of-measure'
+      preLoaderRoute: typeof AuthenticatedMasterDataUnitsOfMeasureRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/tax-rates': {
+      id: '/_authenticated/master-data/tax-rates'
+      path: '/master-data/tax-rates'
+      fullPath: '/master-data/tax-rates'
+      preLoaderRoute: typeof AuthenticatedMasterDataTaxRatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/tax-categories': {
+      id: '/_authenticated/master-data/tax-categories'
+      path: '/master-data/tax-categories'
+      fullPath: '/master-data/tax-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataTaxCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/tags': {
+      id: '/_authenticated/master-data/tags'
+      path: '/master-data/tags'
+      fullPath: '/master-data/tags'
+      preLoaderRoute: typeof AuthenticatedMasterDataTagsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/supplier-categories': {
+      id: '/_authenticated/master-data/supplier-categories'
+      path: '/master-data/supplier-categories'
+      fullPath: '/master-data/supplier-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataSupplierCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/sizes': {
+      id: '/_authenticated/master-data/sizes'
+      path: '/master-data/sizes'
+      fullPath: '/master-data/sizes'
+      preLoaderRoute: typeof AuthenticatedMasterDataSizesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/shipping-methods': {
+      id: '/_authenticated/master-data/shipping-methods'
+      path: '/master-data/shipping-methods'
+      fullPath: '/master-data/shipping-methods'
+      preLoaderRoute: typeof AuthenticatedMasterDataShippingMethodsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/projects': {
+      id: '/_authenticated/master-data/projects'
+      path: '/master-data/projects'
+      fullPath: '/master-data/projects'
+      preLoaderRoute: typeof AuthenticatedMasterDataProjectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/product-subcategories': {
+      id: '/_authenticated/master-data/product-subcategories'
+      path: '/master-data/product-subcategories'
+      fullPath: '/master-data/product-subcategories'
+      preLoaderRoute: typeof AuthenticatedMasterDataProductSubcategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/product-categories': {
+      id: '/_authenticated/master-data/product-categories'
+      path: '/master-data/product-categories'
+      fullPath: '/master-data/product-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataProductCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/price-lists': {
+      id: '/_authenticated/master-data/price-lists'
+      path: '/master-data/price-lists'
+      fullPath: '/master-data/price-lists'
+      preLoaderRoute: typeof AuthenticatedMasterDataPriceListsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/payment-terms': {
+      id: '/_authenticated/master-data/payment-terms'
+      path: '/master-data/payment-terms'
+      fullPath: '/master-data/payment-terms'
+      preLoaderRoute: typeof AuthenticatedMasterDataPaymentTermsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/payment-methods': {
+      id: '/_authenticated/master-data/payment-methods'
+      path: '/master-data/payment-methods'
+      fullPath: '/master-data/payment-methods'
+      preLoaderRoute: typeof AuthenticatedMasterDataPaymentMethodsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/measurement-categories': {
+      id: '/_authenticated/master-data/measurement-categories'
+      path: '/master-data/measurement-categories'
+      fullPath: '/master-data/measurement-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataMeasurementCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/manufacturers': {
+      id: '/_authenticated/master-data/manufacturers'
+      path: '/master-data/manufacturers'
+      fullPath: '/master-data/manufacturers'
+      preLoaderRoute: typeof AuthenticatedMasterDataManufacturersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/income-categories': {
+      id: '/_authenticated/master-data/income-categories'
+      path: '/master-data/income-categories'
+      fullPath: '/master-data/income-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataIncomeCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/expense-categories': {
+      id: '/_authenticated/master-data/expense-categories'
+      path: '/master-data/expense-categories'
+      fullPath: '/master-data/expense-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataExpenseCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/discount-groups': {
+      id: '/_authenticated/master-data/discount-groups'
+      path: '/master-data/discount-groups'
+      fullPath: '/master-data/discount-groups'
+      preLoaderRoute: typeof AuthenticatedMasterDataDiscountGroupsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/departments': {
+      id: '/_authenticated/master-data/departments'
+      path: '/master-data/departments'
+      fullPath: '/master-data/departments'
+      preLoaderRoute: typeof AuthenticatedMasterDataDepartmentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/customer-categories': {
+      id: '/_authenticated/master-data/customer-categories'
+      path: '/master-data/customer-categories'
+      fullPath: '/master-data/customer-categories'
+      preLoaderRoute: typeof AuthenticatedMasterDataCustomerCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/custom-fields': {
+      id: '/_authenticated/master-data/custom-fields'
+      path: '/master-data/custom-fields'
+      fullPath: '/master-data/custom-fields'
+      preLoaderRoute: typeof AuthenticatedMasterDataCustomFieldsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/countries': {
+      id: '/_authenticated/master-data/countries'
+      path: '/master-data/countries'
+      fullPath: '/master-data/countries'
+      preLoaderRoute: typeof AuthenticatedMasterDataCountriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/cost-centers': {
+      id: '/_authenticated/master-data/cost-centers'
+      path: '/master-data/cost-centers'
+      fullPath: '/master-data/cost-centers'
+      preLoaderRoute: typeof AuthenticatedMasterDataCostCentersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/colors': {
+      id: '/_authenticated/master-data/colors'
+      path: '/master-data/colors'
+      fullPath: '/master-data/colors'
+      preLoaderRoute: typeof AuthenticatedMasterDataColorsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/brands': {
+      id: '/_authenticated/master-data/brands'
+      path: '/master-data/brands'
+      fullPath: '/master-data/brands'
+      preLoaderRoute: typeof AuthenticatedMasterDataBrandsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/accounting/voucher-series': {
@@ -399,6 +959,34 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingPostingRulesRoute: typeof AuthenticatedAccountingPostingRulesRoute
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
+  AuthenticatedMasterDataBrandsRoute: typeof AuthenticatedMasterDataBrandsRoute
+  AuthenticatedMasterDataColorsRoute: typeof AuthenticatedMasterDataColorsRoute
+  AuthenticatedMasterDataCostCentersRoute: typeof AuthenticatedMasterDataCostCentersRoute
+  AuthenticatedMasterDataCountriesRoute: typeof AuthenticatedMasterDataCountriesRoute
+  AuthenticatedMasterDataCustomFieldsRoute: typeof AuthenticatedMasterDataCustomFieldsRoute
+  AuthenticatedMasterDataCustomerCategoriesRoute: typeof AuthenticatedMasterDataCustomerCategoriesRoute
+  AuthenticatedMasterDataDepartmentsRoute: typeof AuthenticatedMasterDataDepartmentsRoute
+  AuthenticatedMasterDataDiscountGroupsRoute: typeof AuthenticatedMasterDataDiscountGroupsRoute
+  AuthenticatedMasterDataExpenseCategoriesRoute: typeof AuthenticatedMasterDataExpenseCategoriesRoute
+  AuthenticatedMasterDataIncomeCategoriesRoute: typeof AuthenticatedMasterDataIncomeCategoriesRoute
+  AuthenticatedMasterDataManufacturersRoute: typeof AuthenticatedMasterDataManufacturersRoute
+  AuthenticatedMasterDataMeasurementCategoriesRoute: typeof AuthenticatedMasterDataMeasurementCategoriesRoute
+  AuthenticatedMasterDataPaymentMethodsRoute: typeof AuthenticatedMasterDataPaymentMethodsRoute
+  AuthenticatedMasterDataPaymentTermsRoute: typeof AuthenticatedMasterDataPaymentTermsRoute
+  AuthenticatedMasterDataPriceListsRoute: typeof AuthenticatedMasterDataPriceListsRoute
+  AuthenticatedMasterDataProductCategoriesRoute: typeof AuthenticatedMasterDataProductCategoriesRoute
+  AuthenticatedMasterDataProductSubcategoriesRoute: typeof AuthenticatedMasterDataProductSubcategoriesRoute
+  AuthenticatedMasterDataProjectsRoute: typeof AuthenticatedMasterDataProjectsRoute
+  AuthenticatedMasterDataShippingMethodsRoute: typeof AuthenticatedMasterDataShippingMethodsRoute
+  AuthenticatedMasterDataSizesRoute: typeof AuthenticatedMasterDataSizesRoute
+  AuthenticatedMasterDataSupplierCategoriesRoute: typeof AuthenticatedMasterDataSupplierCategoriesRoute
+  AuthenticatedMasterDataTagsRoute: typeof AuthenticatedMasterDataTagsRoute
+  AuthenticatedMasterDataTaxCategoriesRoute: typeof AuthenticatedMasterDataTaxCategoriesRoute
+  AuthenticatedMasterDataTaxRatesRoute: typeof AuthenticatedMasterDataTaxRatesRoute
+  AuthenticatedMasterDataUnitsOfMeasureRoute: typeof AuthenticatedMasterDataUnitsOfMeasureRoute
+  AuthenticatedMasterDataWarehouseLocationsRoute: typeof AuthenticatedMasterDataWarehouseLocationsRoute
+  AuthenticatedMasterDataWarehousesRoute: typeof AuthenticatedMasterDataWarehousesRoute
+  AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -423,6 +1011,54 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
   AuthenticatedAccountingVoucherSeriesRoute:
     AuthenticatedAccountingVoucherSeriesRoute,
+  AuthenticatedMasterDataBrandsRoute: AuthenticatedMasterDataBrandsRoute,
+  AuthenticatedMasterDataColorsRoute: AuthenticatedMasterDataColorsRoute,
+  AuthenticatedMasterDataCostCentersRoute:
+    AuthenticatedMasterDataCostCentersRoute,
+  AuthenticatedMasterDataCountriesRoute: AuthenticatedMasterDataCountriesRoute,
+  AuthenticatedMasterDataCustomFieldsRoute:
+    AuthenticatedMasterDataCustomFieldsRoute,
+  AuthenticatedMasterDataCustomerCategoriesRoute:
+    AuthenticatedMasterDataCustomerCategoriesRoute,
+  AuthenticatedMasterDataDepartmentsRoute:
+    AuthenticatedMasterDataDepartmentsRoute,
+  AuthenticatedMasterDataDiscountGroupsRoute:
+    AuthenticatedMasterDataDiscountGroupsRoute,
+  AuthenticatedMasterDataExpenseCategoriesRoute:
+    AuthenticatedMasterDataExpenseCategoriesRoute,
+  AuthenticatedMasterDataIncomeCategoriesRoute:
+    AuthenticatedMasterDataIncomeCategoriesRoute,
+  AuthenticatedMasterDataManufacturersRoute:
+    AuthenticatedMasterDataManufacturersRoute,
+  AuthenticatedMasterDataMeasurementCategoriesRoute:
+    AuthenticatedMasterDataMeasurementCategoriesRoute,
+  AuthenticatedMasterDataPaymentMethodsRoute:
+    AuthenticatedMasterDataPaymentMethodsRoute,
+  AuthenticatedMasterDataPaymentTermsRoute:
+    AuthenticatedMasterDataPaymentTermsRoute,
+  AuthenticatedMasterDataPriceListsRoute:
+    AuthenticatedMasterDataPriceListsRoute,
+  AuthenticatedMasterDataProductCategoriesRoute:
+    AuthenticatedMasterDataProductCategoriesRoute,
+  AuthenticatedMasterDataProductSubcategoriesRoute:
+    AuthenticatedMasterDataProductSubcategoriesRoute,
+  AuthenticatedMasterDataProjectsRoute: AuthenticatedMasterDataProjectsRoute,
+  AuthenticatedMasterDataShippingMethodsRoute:
+    AuthenticatedMasterDataShippingMethodsRoute,
+  AuthenticatedMasterDataSizesRoute: AuthenticatedMasterDataSizesRoute,
+  AuthenticatedMasterDataSupplierCategoriesRoute:
+    AuthenticatedMasterDataSupplierCategoriesRoute,
+  AuthenticatedMasterDataTagsRoute: AuthenticatedMasterDataTagsRoute,
+  AuthenticatedMasterDataTaxCategoriesRoute:
+    AuthenticatedMasterDataTaxCategoriesRoute,
+  AuthenticatedMasterDataTaxRatesRoute: AuthenticatedMasterDataTaxRatesRoute,
+  AuthenticatedMasterDataUnitsOfMeasureRoute:
+    AuthenticatedMasterDataUnitsOfMeasureRoute,
+  AuthenticatedMasterDataWarehouseLocationsRoute:
+    AuthenticatedMasterDataWarehouseLocationsRoute,
+  AuthenticatedMasterDataWarehousesRoute:
+    AuthenticatedMasterDataWarehousesRoute,
+  AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -436,13 +1072,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
