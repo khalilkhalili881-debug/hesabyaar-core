@@ -14,6 +14,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
+import { Route as AuthenticatedMasterDataCountriesRouteImport } from './routes/_authenticated/master-data/countries'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
 import { Route as AuthenticatedAccountingPostingRulesRouteImport } from './routes/_authenticated/accounting/posting-rules'
@@ -51,6 +53,18 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMasterDataIndexRoute =
+  AuthenticatedMasterDataIndexRouteImport.update({
+    id: '/master-data/',
+    path: '/master-data/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMasterDataCountriesRoute =
+  AuthenticatedMasterDataCountriesRouteImport.update({
+    id: '/master-data/countries',
+    path: '/master-data/countries',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingVoucherSeriesRoute =
   AuthenticatedAccountingVoucherSeriesRouteImport.update({
     id: '/accounting/voucher-series',
@@ -139,6 +153,8 @@ export interface FileRoutesByFullPath {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -157,6 +173,8 @@ export interface FileRoutesByTo {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -177,6 +195,8 @@ export interface FileRoutesById {
   '/_authenticated/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/master-data/countries': typeof AuthenticatedMasterDataCountriesRoute
+  '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -197,6 +217,8 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/master-data/countries'
+    | '/master-data/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   fileRoutesByTo: FileRoutesByTo
@@ -215,6 +237,8 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/master-data/countries'
+    | '/master-data'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   id:
@@ -234,6 +258,8 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/posting-rules'
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/master-data/countries'
+    | '/_authenticated/master-data/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
   fileRoutesById: FileRoutesById
@@ -279,6 +305,20 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/': {
+      id: '/_authenticated/master-data/'
+      path: '/master-data'
+      fullPath: '/master-data/'
+      preLoaderRoute: typeof AuthenticatedMasterDataIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/master-data/countries': {
+      id: '/_authenticated/master-data/countries'
+      path: '/master-data/countries'
+      fullPath: '/master-data/countries'
+      preLoaderRoute: typeof AuthenticatedMasterDataCountriesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/accounting/voucher-series': {
@@ -399,6 +439,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingPostingRulesRoute: typeof AuthenticatedAccountingPostingRulesRoute
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
+  AuthenticatedMasterDataCountriesRoute: typeof AuthenticatedMasterDataCountriesRoute
+  AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -423,6 +465,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
   AuthenticatedAccountingVoucherSeriesRoute:
     AuthenticatedAccountingVoucherSeriesRoute,
+  AuthenticatedMasterDataCountriesRoute: AuthenticatedMasterDataCountriesRoute,
+  AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
