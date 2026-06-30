@@ -13,15 +13,15 @@ function useOptions(table: MasterTable, label = "name", value = "id") {
     queryFn: async (): Promise<FieldOption[]> => {
       const { data, error } = await supabase
         .from(table)
-        .select(`${value}, ${label}`)
+        .select(`${value}, ${label}` as never)
         .eq("company_id", companyId!)
         .is("deleted_at", null)
         .order(label as never);
       if (error) throw error;
-      return (data ?? []).map((r) => {
-        const row = r as Record<string, unknown>;
-        return { value: String(row[value]), label: String(row[label] ?? "") };
-      });
+      return ((data ?? []) as unknown as Record<string, unknown>[]).map((row) => ({
+        value: String(row[value]),
+        label: String(row[label] ?? ""),
+      }));
     },
   });
 }
