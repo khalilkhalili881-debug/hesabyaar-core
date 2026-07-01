@@ -14,7 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
+import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
+import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
+import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
+import { Route as AuthenticatedProductsIdRouteImport } from './routes/_authenticated/products/$id'
 import { Route as AuthenticatedMasterDataWarehousesRouteImport } from './routes/_authenticated/master-data/warehouses'
 import { Route as AuthenticatedMasterDataWarehouseLocationsRouteImport } from './routes/_authenticated/master-data/warehouse-locations'
 import { Route as AuthenticatedMasterDataUnitsOfMeasureRouteImport } from './routes/_authenticated/master-data/units-of-measure'
@@ -79,12 +84,41 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProductsIndexRoute =
+  AuthenticatedProductsIndexRouteImport.update({
+    id: '/products/',
+    path: '/products/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMasterDataIndexRoute =
   AuthenticatedMasterDataIndexRouteImport.update({
     id: '/master-data/',
     path: '/master-data/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedProductsNewRoute =
+  AuthenticatedProductsNewRouteImport.update({
+    id: '/products/new',
+    path: '/products/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProductsDashboardRoute =
+  AuthenticatedProductsDashboardRouteImport.update({
+    id: '/products/dashboard',
+    path: '/products/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProductsBarcodesRoute =
+  AuthenticatedProductsBarcodesRouteImport.update({
+    id: '/products/barcodes',
+    path: '/products/barcodes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProductsIdRoute = AuthenticatedProductsIdRouteImport.update({
+  id: '/products/$id',
+  path: '/products/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMasterDataWarehousesRoute =
   AuthenticatedMasterDataWarehousesRouteImport.update({
     id: '/master-data/warehouses',
@@ -362,7 +396,12 @@ export interface FileRoutesByFullPath {
   '/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
   '/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
   '/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/products/$id': typeof AuthenticatedProductsIdRoute
+  '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
+  '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
+  '/products/new': typeof AuthenticatedProductsNewRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
+  '/products/': typeof AuthenticatedProductsIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -408,7 +447,12 @@ export interface FileRoutesByTo {
   '/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
   '/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
   '/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/products/$id': typeof AuthenticatedProductsIdRoute
+  '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
+  '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
+  '/products/new': typeof AuthenticatedProductsNewRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
+  '/products': typeof AuthenticatedProductsIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -456,7 +500,12 @@ export interface FileRoutesById {
   '/_authenticated/master-data/units-of-measure': typeof AuthenticatedMasterDataUnitsOfMeasureRoute
   '/_authenticated/master-data/warehouse-locations': typeof AuthenticatedMasterDataWarehouseLocationsRoute
   '/_authenticated/master-data/warehouses': typeof AuthenticatedMasterDataWarehousesRoute
+  '/_authenticated/products/$id': typeof AuthenticatedProductsIdRoute
+  '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
+  '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
+  '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
+  '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
 }
@@ -504,7 +553,12 @@ export interface FileRouteTypes {
     | '/master-data/units-of-measure'
     | '/master-data/warehouse-locations'
     | '/master-data/warehouses'
+    | '/products/$id'
+    | '/products/barcodes'
+    | '/products/dashboard'
+    | '/products/new'
     | '/master-data/'
+    | '/products/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   fileRoutesByTo: FileRoutesByTo
@@ -550,7 +604,12 @@ export interface FileRouteTypes {
     | '/master-data/units-of-measure'
     | '/master-data/warehouse-locations'
     | '/master-data/warehouses'
+    | '/products/$id'
+    | '/products/barcodes'
+    | '/products/dashboard'
+    | '/products/new'
     | '/master-data'
+    | '/products'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
   id:
@@ -597,7 +656,12 @@ export interface FileRouteTypes {
     | '/_authenticated/master-data/units-of-measure'
     | '/_authenticated/master-data/warehouse-locations'
     | '/_authenticated/master-data/warehouses'
+    | '/_authenticated/products/$id'
+    | '/_authenticated/products/barcodes'
+    | '/_authenticated/products/dashboard'
+    | '/_authenticated/products/new'
     | '/_authenticated/master-data/'
+    | '/_authenticated/products/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
   fileRoutesById: FileRoutesById
@@ -645,11 +709,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/products/': {
+      id: '/_authenticated/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof AuthenticatedProductsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/master-data/': {
       id: '/_authenticated/master-data/'
       path: '/master-data'
       fullPath: '/master-data/'
       preLoaderRoute: typeof AuthenticatedMasterDataIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/products/new': {
+      id: '/_authenticated/products/new'
+      path: '/products/new'
+      fullPath: '/products/new'
+      preLoaderRoute: typeof AuthenticatedProductsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/products/dashboard': {
+      id: '/_authenticated/products/dashboard'
+      path: '/products/dashboard'
+      fullPath: '/products/dashboard'
+      preLoaderRoute: typeof AuthenticatedProductsDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/products/barcodes': {
+      id: '/_authenticated/products/barcodes'
+      path: '/products/barcodes'
+      fullPath: '/products/barcodes'
+      preLoaderRoute: typeof AuthenticatedProductsBarcodesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/products/$id': {
+      id: '/_authenticated/products/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof AuthenticatedProductsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/master-data/warehouses': {
@@ -986,7 +1085,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMasterDataUnitsOfMeasureRoute: typeof AuthenticatedMasterDataUnitsOfMeasureRoute
   AuthenticatedMasterDataWarehouseLocationsRoute: typeof AuthenticatedMasterDataWarehouseLocationsRoute
   AuthenticatedMasterDataWarehousesRoute: typeof AuthenticatedMasterDataWarehousesRoute
+  AuthenticatedProductsIdRoute: typeof AuthenticatedProductsIdRoute
+  AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
+  AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
+  AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
+  AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1058,7 +1162,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedMasterDataWarehouseLocationsRoute,
   AuthenticatedMasterDataWarehousesRoute:
     AuthenticatedMasterDataWarehousesRoute,
+  AuthenticatedProductsIdRoute: AuthenticatedProductsIdRoute,
+  AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
+  AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
+  AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
+  AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -1072,13 +1181,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
