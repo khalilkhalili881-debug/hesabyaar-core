@@ -1170,6 +1170,45 @@ export type Database = {
           },
         ]
       }
+      favorite_products: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorite_products_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "favorite_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fiscal_years: {
         Row: {
           company_id: string
@@ -1885,6 +1924,144 @@ export type Database = {
           },
         ]
       }
+      product_barcodes: {
+        Row: {
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_primary: boolean
+          kind: Database["public"]["Enums"]["barcode_kind"]
+          note: string | null
+          product_id: string
+          supplier_id: string | null
+          updated_at: string
+          variant_id: string | null
+        }
+        Insert: {
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_primary?: boolean
+          kind?: Database["public"]["Enums"]["barcode_kind"]
+          note?: string | null
+          product_id: string
+          supplier_id?: string | null
+          updated_at?: string
+          variant_id?: string | null
+        }
+        Update: {
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_primary?: boolean
+          kind?: Database["public"]["Enums"]["barcode_kind"]
+          note?: string | null
+          product_id?: string
+          supplier_id?: string | null
+          updated_at?: string
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_barcodes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_barcodes_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_barcodes_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_bundle_items: {
+        Row: {
+          bundle_product_id: string
+          company_id: string
+          component_product_id: string
+          component_variant_id: string | null
+          created_at: string
+          id: string
+          is_optional: boolean
+          quantity: number
+          sort_order: number
+          unit_price: number | null
+          updated_at: string
+        }
+        Insert: {
+          bundle_product_id: string
+          company_id: string
+          component_product_id: string
+          component_variant_id?: string | null
+          created_at?: string
+          id?: string
+          is_optional?: boolean
+          quantity?: number
+          sort_order?: number
+          unit_price?: number | null
+          updated_at?: string
+        }
+        Update: {
+          bundle_product_id?: string
+          company_id?: string
+          component_product_id?: string
+          component_variant_id?: string | null
+          created_at?: string
+          id?: string
+          is_optional?: boolean
+          quantity?: number
+          sort_order?: number
+          unit_price?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_bundle_items_bundle_product_id_fkey"
+            columns: ["bundle_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_bundle_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_bundle_items_component_product_id_fkey"
+            columns: ["component_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_bundle_items_component_variant_id_fkey"
+            columns: ["component_variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_categories: {
         Row: {
           code: string | null
@@ -1948,6 +2125,252 @@ export type Database = {
           },
         ]
       }
+      product_documents: {
+        Row: {
+          category: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          mime_type: string | null
+          note: string | null
+          product_id: string
+          size_bytes: number | null
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          category?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mime_type?: string | null
+          note?: string | null
+          product_id: string
+          size_bytes?: number | null
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          category?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mime_type?: string | null
+          note?: string | null
+          product_id?: string
+          size_bytes?: number | null
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_documents_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_documents_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_images: {
+        Row: {
+          alt_text: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_primary: boolean
+          product_id: string
+          sort_order: number
+          thumbnail_url: string | null
+          updated_at: string
+          url: string
+          variant_id: string | null
+        }
+        Insert: {
+          alt_text?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_primary?: boolean
+          product_id: string
+          sort_order?: number
+          thumbnail_url?: string | null
+          updated_at?: string
+          url: string
+          variant_id?: string | null
+        }
+        Update: {
+          alt_text?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_primary?: boolean
+          product_id?: string
+          sort_order?: number
+          thumbnail_url?: string | null
+          updated_at?: string
+          url?: string
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_images_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_price_history: {
+        Row: {
+          changed_by: string | null
+          company_id: string
+          created_at: string
+          currency_code: string | null
+          effective_from: string
+          id: string
+          note: string | null
+          old_price: number | null
+          price: number
+          product_id: string
+          tier: Database["public"]["Enums"]["price_tier"]
+          variant_id: string | null
+        }
+        Insert: {
+          changed_by?: string | null
+          company_id: string
+          created_at?: string
+          currency_code?: string | null
+          effective_from?: string
+          id?: string
+          note?: string | null
+          old_price?: number | null
+          price: number
+          product_id: string
+          tier: Database["public"]["Enums"]["price_tier"]
+          variant_id?: string | null
+        }
+        Update: {
+          changed_by?: string | null
+          company_id?: string
+          created_at?: string
+          currency_code?: string | null
+          effective_from?: string
+          id?: string
+          note?: string | null
+          old_price?: number | null
+          price?: number
+          product_id?: string
+          tier?: Database["public"]["Enums"]["price_tier"]
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_price_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_price_history_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_price_history_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_relationships: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["product_relation_kind"]
+          product_id: string
+          related_product_id: string
+          sort_order: number
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["product_relation_kind"]
+          product_id: string
+          related_product_id: string
+          sort_order?: number
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["product_relation_kind"]
+          product_id?: string
+          related_product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_relationships_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_relationships_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_relationships_related_product_id_fkey"
+            columns: ["related_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_subcategories: {
         Row: {
           category_id: string
@@ -2007,6 +2430,322 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          attributes: Json
+          barcode: string | null
+          company_id: string
+          cost_price: number
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          height: number | null
+          id: string
+          image_url: string | null
+          is_default: boolean
+          length: number | null
+          name: string
+          product_id: string
+          selling_price: number
+          sku: string | null
+          sort_order: number
+          status: Database["public"]["Enums"]["product_status"]
+          updated_at: string
+          updated_by: string | null
+          weight: number | null
+          wholesale_price: number | null
+          width: number | null
+        }
+        Insert: {
+          attributes?: Json
+          barcode?: string | null
+          company_id: string
+          cost_price?: number
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          is_default?: boolean
+          length?: number | null
+          name: string
+          product_id: string
+          selling_price?: number
+          sku?: string | null
+          sort_order?: number
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number | null
+          wholesale_price?: number | null
+          width?: number | null
+        }
+        Update: {
+          attributes?: Json
+          barcode?: string | null
+          company_id?: string
+          cost_price?: number
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          is_default?: boolean
+          length?: number | null
+          name?: string
+          product_id?: string
+          selling_price?: number
+          sku?: string | null
+          sort_order?: number
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number | null
+          wholesale_price?: number | null
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          barcode: string | null
+          branch_id: string | null
+          brand_id: string | null
+          category_id: string | null
+          company_id: string
+          cost_price: number
+          country_of_origin: string | null
+          created_at: string
+          created_by: string | null
+          currency_code: string | null
+          dealer_price: number | null
+          deleted_at: string | null
+          description: string | null
+          dimension_unit: string | null
+          height: number | null
+          hs_code: string | null
+          id: string
+          is_active: boolean
+          is_featured: boolean
+          is_purchasable: boolean
+          is_sellable: boolean
+          length: number | null
+          manufacturer_id: string | null
+          max_stock: number | null
+          metadata: Json
+          min_stock: number | null
+          name: string
+          notes: string | null
+          online_price: number | null
+          primary_image_url: string | null
+          product_type: Database["public"]["Enums"]["product_type"]
+          qr_code: string | null
+          reorder_level: number | null
+          retail_price: number
+          short_name: string | null
+          sku: string | null
+          status: Database["public"]["Enums"]["product_status"]
+          subcategory_id: string | null
+          tags: string[]
+          tax_category_id: string | null
+          tax_rate_id: string | null
+          track_inventory: boolean
+          unit_id: string | null
+          updated_at: string
+          updated_by: string | null
+          vip_price: number | null
+          weight: number | null
+          weight_unit: string | null
+          wholesale_price: number | null
+          width: number | null
+        }
+        Insert: {
+          barcode?: string | null
+          branch_id?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          company_id: string
+          cost_price?: number
+          country_of_origin?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          dealer_price?: number | null
+          deleted_at?: string | null
+          description?: string | null
+          dimension_unit?: string | null
+          height?: number | null
+          hs_code?: string | null
+          id?: string
+          is_active?: boolean
+          is_featured?: boolean
+          is_purchasable?: boolean
+          is_sellable?: boolean
+          length?: number | null
+          manufacturer_id?: string | null
+          max_stock?: number | null
+          metadata?: Json
+          min_stock?: number | null
+          name: string
+          notes?: string | null
+          online_price?: number | null
+          primary_image_url?: string | null
+          product_type?: Database["public"]["Enums"]["product_type"]
+          qr_code?: string | null
+          reorder_level?: number | null
+          retail_price?: number
+          short_name?: string | null
+          sku?: string | null
+          status?: Database["public"]["Enums"]["product_status"]
+          subcategory_id?: string | null
+          tags?: string[]
+          tax_category_id?: string | null
+          tax_rate_id?: string | null
+          track_inventory?: boolean
+          unit_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          vip_price?: number | null
+          weight?: number | null
+          weight_unit?: string | null
+          wholesale_price?: number | null
+          width?: number | null
+        }
+        Update: {
+          barcode?: string | null
+          branch_id?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          company_id?: string
+          cost_price?: number
+          country_of_origin?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          dealer_price?: number | null
+          deleted_at?: string | null
+          description?: string | null
+          dimension_unit?: string | null
+          height?: number | null
+          hs_code?: string | null
+          id?: string
+          is_active?: boolean
+          is_featured?: boolean
+          is_purchasable?: boolean
+          is_sellable?: boolean
+          length?: number | null
+          manufacturer_id?: string | null
+          max_stock?: number | null
+          metadata?: Json
+          min_stock?: number | null
+          name?: string
+          notes?: string | null
+          online_price?: number | null
+          primary_image_url?: string | null
+          product_type?: Database["public"]["Enums"]["product_type"]
+          qr_code?: string | null
+          reorder_level?: number | null
+          retail_price?: number
+          short_name?: string | null
+          sku?: string | null
+          status?: Database["public"]["Enums"]["product_status"]
+          subcategory_id?: string | null
+          tags?: string[]
+          tax_category_id?: string | null
+          tax_rate_id?: string | null
+          track_inventory?: boolean
+          unit_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          vip_price?: number | null
+          weight?: number | null
+          weight_unit?: string | null
+          wholesale_price?: number | null
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_manufacturer_id_fkey"
+            columns: ["manufacturer_id"]
+            isOneToOne: false
+            referencedRelation: "manufacturers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_subcategory_id_fkey"
+            columns: ["subcategory_id"]
+            isOneToOne: false
+            referencedRelation: "product_subcategories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_tax_category_id_fkey"
+            columns: ["tax_category_id"]
+            isOneToOne: false
+            referencedRelation: "tax_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
             referencedColumns: ["id"]
           },
         ]
@@ -2102,6 +2841,45 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recently_viewed_products: {
+        Row: {
+          company_id: string
+          id: string
+          product_id: string
+          user_id: string
+          viewed_at: string
+        }
+        Insert: {
+          company_id: string
+          id?: string
+          product_id: string
+          user_id: string
+          viewed_at?: string
+        }
+        Update: {
+          company_id?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+          viewed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recently_viewed_products_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recently_viewed_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
         ]
@@ -2985,6 +3763,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      show_limit: { Args: never; Returns: number }
+      show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {
       account_class:
@@ -3009,6 +3789,16 @@ export type Database = {
         | "manager"
         | "viewer"
         | "warehouse_manager"
+      barcode_kind:
+        | "barcode"
+        | "qr"
+        | "internal"
+        | "supplier"
+        | "manufacturer"
+        | "ean13"
+        | "upc"
+        | "isbn"
+        | "other"
       business_type:
         | "retail"
         | "wholesale"
@@ -3046,6 +3836,35 @@ export type Database = {
         | "special"
         | "seasonal"
         | "custom"
+      price_tier:
+        | "cost"
+        | "retail"
+        | "wholesale"
+        | "dealer"
+        | "vip"
+        | "online"
+        | "seasonal"
+        | "promotional"
+      product_relation_kind:
+        | "related"
+        | "cross_sell"
+        | "up_sell"
+        | "accessory"
+        | "substitute"
+        | "required_with"
+      product_status:
+        | "draft"
+        | "active"
+        | "inactive"
+        | "archived"
+        | "discontinued"
+      product_type:
+        | "physical"
+        | "service"
+        | "digital"
+        | "bundle"
+        | "composite"
+        | "variable"
       tax_calc_type: "inclusive" | "exclusive"
       voucher_type:
         | "general_journal"
@@ -3217,6 +4036,17 @@ export const Constants = {
         "viewer",
         "warehouse_manager",
       ],
+      barcode_kind: [
+        "barcode",
+        "qr",
+        "internal",
+        "supplier",
+        "manufacturer",
+        "ean13",
+        "upc",
+        "isbn",
+        "other",
+      ],
       business_type: [
         "retail",
         "wholesale",
@@ -3257,6 +4087,39 @@ export const Constants = {
         "special",
         "seasonal",
         "custom",
+      ],
+      price_tier: [
+        "cost",
+        "retail",
+        "wholesale",
+        "dealer",
+        "vip",
+        "online",
+        "seasonal",
+        "promotional",
+      ],
+      product_relation_kind: [
+        "related",
+        "cross_sell",
+        "up_sell",
+        "accessory",
+        "substitute",
+        "required_with",
+      ],
+      product_status: [
+        "draft",
+        "active",
+        "inactive",
+        "archived",
+        "discontinued",
+      ],
+      product_type: [
+        "physical",
+        "service",
+        "digital",
+        "bundle",
+        "composite",
+        "variable",
       ],
       tax_calc_type: ["inclusive", "exclusive"],
       voucher_type: [

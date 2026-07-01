@@ -16,6 +16,7 @@ import {
   Hash,
   Workflow,
   Database,
+  Package,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { to: "/master-data", icon: Database, label: "Master Data" },
+  { to: "/products", icon: Package, label: "Products" },
   { to: "/accounting/chart-of-accounts", icon: ListTree, label: "Chart of Accounts" },
   { to: "/accounting/account-types", icon: Layers, label: "Account Types" },
   { to: "/accounting/journal-entries", icon: BookOpen, label: "Journal Entries" },
