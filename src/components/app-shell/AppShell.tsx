@@ -17,6 +17,12 @@ import {
   Workflow,
   Database,
   Package,
+  Warehouse,
+  ArrowLeftRight,
+  AlertTriangle,
+  ClipboardList,
+  Boxes,
+  Barcode,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -30,6 +36,14 @@ const NAV = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { to: "/master-data", icon: Database, label: "Master Data" },
   { to: "/products", icon: Package, label: "Products" },
+  { to: "/inventory", icon: Warehouse, label: "Inventory" },
+  { to: "/inventory/stock", icon: Boxes, label: "Stock on Hand" },
+  { to: "/inventory/transactions", icon: ArrowLeftRight, label: "Stock Movements" },
+  { to: "/inventory/alerts", icon: AlertTriangle, label: "Reorder Alerts" },
+  { to: "/inventory/batches", icon: Barcode, label: "Batches" },
+  { to: "/inventory/serials", icon: Hash, label: "Serial Numbers" },
+  { to: "/inventory/counts", icon: ClipboardList, label: "Stock Counts" },
+  { to: "/inventory/settings", icon: Settings, label: "Inventory Settings" },
   { to: "/accounting/chart-of-accounts", icon: ListTree, label: "Chart of Accounts" },
   { to: "/accounting/account-types", icon: Layers, label: "Account Types" },
   { to: "/accounting/journal-entries", icon: BookOpen, label: "Journal Entries" },

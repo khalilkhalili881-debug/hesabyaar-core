@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-export type AppRole = "owner" | "admin" | "accountant" | "manager" | "viewer";
+export type AppRole = "owner" | "admin" | "accountant" | "manager" | "viewer" | "warehouse_manager" | "inventory_clerk" | "auditor";
 export type Supa = SupabaseClient<Database>;
 
 export async function assertCompanyRole(
