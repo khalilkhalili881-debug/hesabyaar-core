@@ -266,8 +266,8 @@ export const createReservation = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: row, error } = await (context.supabase as Supa).rpc("reserve_stock", {
       _company: data.companyId, _warehouse: data.warehouse_id, _product: data.product_id,
-      _variant: data.variant_id ?? undefined, _qty: data.quantity,
-      _ref_module: data.reference_module ?? undefined, _ref_id: data.reference_id ?? undefined,
+      _variant: data.variant_id ?? "", _qty: data.quantity,
+      _ref_module: data.reference_module ?? "", _ref_id: data.reference_id ?? "",
     });
     if (error) throw new Error(error.message);
     return row;
