@@ -41,16 +41,18 @@ function Page() {
   }>;
 
   function doExport() {
-    exportToExcel("stock-on-hand", rows.map((r) => ({
-      Product: r.products?.name ?? "",
-      SKU: r.products?.sku ?? "",
-      Warehouse: r.warehouses?.name ?? "",
-      OnHand: Number(r.qty_on_hand),
-      Reserved: Number(r.qty_reserved),
-      Available: Number(r.qty_on_hand) - Number(r.qty_reserved),
-      AvgCost: Number(r.avg_cost),
-      Value: Number(r.qty_on_hand) * Number(r.avg_cost),
-    })));
+    exportToExcel("stock-on-hand",
+      [
+        { header: "Product", accessor: (r) => r.products?.name ?? "" },
+        { header: "SKU", accessor: (r) => r.products?.sku ?? "" },
+        { header: "Warehouse", accessor: (r) => r.warehouses?.name ?? "" },
+        { header: "On Hand", accessor: (r) => Number(r.qty_on_hand) },
+        { header: "Reserved", accessor: (r) => Number(r.qty_reserved) },
+        { header: "Available", accessor: (r) => Number(r.qty_on_hand) - Number(r.qty_reserved) },
+        { header: "Avg Cost", accessor: (r) => Number(r.avg_cost) },
+        { header: "Value", accessor: (r) => Number(r.qty_on_hand) * Number(r.avg_cost) },
+      ],
+      rows);
   }
 
   return (
