@@ -16,6 +16,7 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
+import { Route as AuthenticatedInventoryIndexRouteImport } from './routes/_authenticated/inventory/index'
 import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
 import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
@@ -47,6 +48,12 @@ import { Route as AuthenticatedMasterDataCountriesRouteImport } from './routes/_
 import { Route as AuthenticatedMasterDataCostCentersRouteImport } from './routes/_authenticated/master-data/cost-centers'
 import { Route as AuthenticatedMasterDataColorsRouteImport } from './routes/_authenticated/master-data/colors'
 import { Route as AuthenticatedMasterDataBrandsRouteImport } from './routes/_authenticated/master-data/brands'
+import { Route as AuthenticatedInventoryStockRouteImport } from './routes/_authenticated/inventory/stock'
+import { Route as AuthenticatedInventorySettingsRouteImport } from './routes/_authenticated/inventory/settings'
+import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_authenticated/inventory/serials'
+import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
+import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
+import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
 import { Route as AuthenticatedAccountingPostingRulesRouteImport } from './routes/_authenticated/accounting/posting-rules'
@@ -57,6 +64,9 @@ import { Route as AuthenticatedAccountingChartOfAccountsRouteImport } from './ro
 import { Route as AuthenticatedAccountingApprovalQueueRouteImport } from './routes/_authenticated/accounting/approval-queue'
 import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
 import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
+import { Route as AuthenticatedInventoryTransactionsIndexRouteImport } from './routes/_authenticated/inventory/transactions.index'
+import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
+import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
 import { Route as AuthenticatedAccountingJournalEntriesNewRouteImport } from './routes/_authenticated/accounting/journal-entries.new'
 import { Route as AuthenticatedAccountingJournalEntriesIdRouteImport } from './routes/_authenticated/accounting/journal-entries.$id'
 
@@ -94,6 +104,12 @@ const AuthenticatedMasterDataIndexRoute =
   AuthenticatedMasterDataIndexRouteImport.update({
     id: '/master-data/',
     path: '/master-data/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryIndexRoute =
+  AuthenticatedInventoryIndexRouteImport.update({
+    id: '/inventory/',
+    path: '/inventory/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProductsNewRoute =
@@ -281,6 +297,42 @@ const AuthenticatedMasterDataBrandsRoute =
     path: '/master-data/brands',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedInventoryStockRoute =
+  AuthenticatedInventoryStockRouteImport.update({
+    id: '/inventory/stock',
+    path: '/inventory/stock',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventorySettingsRoute =
+  AuthenticatedInventorySettingsRouteImport.update({
+    id: '/inventory/settings',
+    path: '/inventory/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventorySerialsRoute =
+  AuthenticatedInventorySerialsRouteImport.update({
+    id: '/inventory/serials',
+    path: '/inventory/serials',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryCountsRoute =
+  AuthenticatedInventoryCountsRouteImport.update({
+    id: '/inventory/counts',
+    path: '/inventory/counts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryBatchesRoute =
+  AuthenticatedInventoryBatchesRouteImport.update({
+    id: '/inventory/batches',
+    path: '/inventory/batches',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryAlertsRoute =
+  AuthenticatedInventoryAlertsRouteImport.update({
+    id: '/inventory/alerts',
+    path: '/inventory/alerts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingVoucherSeriesRoute =
   AuthenticatedAccountingVoucherSeriesRouteImport.update({
     id: '/accounting/voucher-series',
@@ -341,6 +393,24 @@ const AuthenticatedAccountingAccountTypesRoute =
     path: '/accounting/account-types',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedInventoryTransactionsIndexRoute =
+  AuthenticatedInventoryTransactionsIndexRouteImport.update({
+    id: '/inventory/transactions/',
+    path: '/inventory/transactions/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryTransactionsNewRoute =
+  AuthenticatedInventoryTransactionsNewRouteImport.update({
+    id: '/inventory/transactions/new',
+    path: '/inventory/transactions/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryTransactionsIdRoute =
+  AuthenticatedInventoryTransactionsIdRouteImport.update({
+    id: '/inventory/transactions/$id',
+    path: '/inventory/transactions/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingJournalEntriesNewRoute =
   AuthenticatedAccountingJournalEntriesNewRouteImport.update({
     id: '/new',
@@ -369,6 +439,12 @@ export interface FileRoutesByFullPath {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
+  '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
+  '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
+  '/inventory/serials': typeof AuthenticatedInventorySerialsRoute
+  '/inventory/settings': typeof AuthenticatedInventorySettingsRoute
+  '/inventory/stock': typeof AuthenticatedInventoryStockRoute
   '/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
   '/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
   '/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
@@ -400,10 +476,14 @@ export interface FileRoutesByFullPath {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/products/': typeof AuthenticatedProductsIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
+  '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
+  '/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -420,6 +500,12 @@ export interface FileRoutesByTo {
   '/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
+  '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
+  '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
+  '/inventory/serials': typeof AuthenticatedInventorySerialsRoute
+  '/inventory/settings': typeof AuthenticatedInventorySettingsRoute
+  '/inventory/stock': typeof AuthenticatedInventoryStockRoute
   '/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
   '/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
   '/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
@@ -451,10 +537,14 @@ export interface FileRoutesByTo {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/inventory': typeof AuthenticatedInventoryIndexRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/products': typeof AuthenticatedProductsIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
+  '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
+  '/inventory/transactions': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -473,6 +563,12 @@ export interface FileRoutesById {
   '/_authenticated/accounting/posting-rules': typeof AuthenticatedAccountingPostingRulesRoute
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
+  '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
+  '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
+  '/_authenticated/inventory/serials': typeof AuthenticatedInventorySerialsRoute
+  '/_authenticated/inventory/settings': typeof AuthenticatedInventorySettingsRoute
+  '/_authenticated/inventory/stock': typeof AuthenticatedInventoryStockRoute
   '/_authenticated/master-data/brands': typeof AuthenticatedMasterDataBrandsRoute
   '/_authenticated/master-data/colors': typeof AuthenticatedMasterDataColorsRoute
   '/_authenticated/master-data/cost-centers': typeof AuthenticatedMasterDataCostCentersRoute
@@ -504,10 +600,14 @@ export interface FileRoutesById {
   '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
+  '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
+  '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
+  '/_authenticated/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -526,6 +626,12 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/inventory/alerts'
+    | '/inventory/batches'
+    | '/inventory/counts'
+    | '/inventory/serials'
+    | '/inventory/settings'
+    | '/inventory/stock'
     | '/master-data/brands'
     | '/master-data/colors'
     | '/master-data/cost-centers'
@@ -557,10 +663,14 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/inventory/'
     | '/master-data/'
     | '/products/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
+    | '/inventory/transactions/$id'
+    | '/inventory/transactions/new'
+    | '/inventory/transactions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -577,6 +687,12 @@ export interface FileRouteTypes {
     | '/accounting/posting-rules'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/inventory/alerts'
+    | '/inventory/batches'
+    | '/inventory/counts'
+    | '/inventory/serials'
+    | '/inventory/settings'
+    | '/inventory/stock'
     | '/master-data/brands'
     | '/master-data/colors'
     | '/master-data/cost-centers'
@@ -608,10 +724,14 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/inventory'
     | '/master-data'
     | '/products'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
+    | '/inventory/transactions/$id'
+    | '/inventory/transactions/new'
+    | '/inventory/transactions'
   id:
     | '__root__'
     | '/'
@@ -629,6 +749,12 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/posting-rules'
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/inventory/alerts'
+    | '/_authenticated/inventory/batches'
+    | '/_authenticated/inventory/counts'
+    | '/_authenticated/inventory/serials'
+    | '/_authenticated/inventory/settings'
+    | '/_authenticated/inventory/stock'
     | '/_authenticated/master-data/brands'
     | '/_authenticated/master-data/colors'
     | '/_authenticated/master-data/cost-centers'
@@ -660,10 +786,14 @@ export interface FileRouteTypes {
     | '/_authenticated/products/barcodes'
     | '/_authenticated/products/dashboard'
     | '/_authenticated/products/new'
+    | '/_authenticated/inventory/'
     | '/_authenticated/master-data/'
     | '/_authenticated/products/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
+    | '/_authenticated/inventory/transactions/$id'
+    | '/_authenticated/inventory/transactions/new'
+    | '/_authenticated/inventory/transactions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -721,6 +851,13 @@ declare module '@tanstack/react-router' {
       path: '/master-data'
       fullPath: '/master-data/'
       preLoaderRoute: typeof AuthenticatedMasterDataIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/': {
+      id: '/_authenticated/inventory/'
+      path: '/inventory'
+      fullPath: '/inventory/'
+      preLoaderRoute: typeof AuthenticatedInventoryIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products/new': {
@@ -940,6 +1077,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMasterDataBrandsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/inventory/stock': {
+      id: '/_authenticated/inventory/stock'
+      path: '/inventory/stock'
+      fullPath: '/inventory/stock'
+      preLoaderRoute: typeof AuthenticatedInventoryStockRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/settings': {
+      id: '/_authenticated/inventory/settings'
+      path: '/inventory/settings'
+      fullPath: '/inventory/settings'
+      preLoaderRoute: typeof AuthenticatedInventorySettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/serials': {
+      id: '/_authenticated/inventory/serials'
+      path: '/inventory/serials'
+      fullPath: '/inventory/serials'
+      preLoaderRoute: typeof AuthenticatedInventorySerialsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/counts': {
+      id: '/_authenticated/inventory/counts'
+      path: '/inventory/counts'
+      fullPath: '/inventory/counts'
+      preLoaderRoute: typeof AuthenticatedInventoryCountsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/batches': {
+      id: '/_authenticated/inventory/batches'
+      path: '/inventory/batches'
+      fullPath: '/inventory/batches'
+      preLoaderRoute: typeof AuthenticatedInventoryBatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/alerts': {
+      id: '/_authenticated/inventory/alerts'
+      path: '/inventory/alerts'
+      fullPath: '/inventory/alerts'
+      preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/accounting/voucher-series': {
       id: '/_authenticated/accounting/voucher-series'
       path: '/accounting/voucher-series'
@@ -1010,6 +1189,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountingAccountTypesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/inventory/transactions/': {
+      id: '/_authenticated/inventory/transactions/'
+      path: '/inventory/transactions'
+      fullPath: '/inventory/transactions/'
+      preLoaderRoute: typeof AuthenticatedInventoryTransactionsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/transactions/new': {
+      id: '/_authenticated/inventory/transactions/new'
+      path: '/inventory/transactions/new'
+      fullPath: '/inventory/transactions/new'
+      preLoaderRoute: typeof AuthenticatedInventoryTransactionsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory/transactions/$id': {
+      id: '/_authenticated/inventory/transactions/$id'
+      path: '/inventory/transactions/$id'
+      fullPath: '/inventory/transactions/$id'
+      preLoaderRoute: typeof AuthenticatedInventoryTransactionsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/accounting/journal-entries/new': {
       id: '/_authenticated/accounting/journal-entries/new'
       path: '/new'
@@ -1058,6 +1258,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingPostingRulesRoute: typeof AuthenticatedAccountingPostingRulesRoute
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
+  AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
+  AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
+  AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
+  AuthenticatedInventorySerialsRoute: typeof AuthenticatedInventorySerialsRoute
+  AuthenticatedInventorySettingsRoute: typeof AuthenticatedInventorySettingsRoute
+  AuthenticatedInventoryStockRoute: typeof AuthenticatedInventoryStockRoute
   AuthenticatedMasterDataBrandsRoute: typeof AuthenticatedMasterDataBrandsRoute
   AuthenticatedMasterDataColorsRoute: typeof AuthenticatedMasterDataColorsRoute
   AuthenticatedMasterDataCostCentersRoute: typeof AuthenticatedMasterDataCostCentersRoute
@@ -1089,8 +1295,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
   AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
+  AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
   AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
+  AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
+  AuthenticatedInventoryTransactionsNewRoute: typeof AuthenticatedInventoryTransactionsNewRoute
+  AuthenticatedInventoryTransactionsIndexRoute: typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1115,6 +1325,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
   AuthenticatedAccountingVoucherSeriesRoute:
     AuthenticatedAccountingVoucherSeriesRoute,
+  AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
+  AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
+  AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,
+  AuthenticatedInventorySerialsRoute: AuthenticatedInventorySerialsRoute,
+  AuthenticatedInventorySettingsRoute: AuthenticatedInventorySettingsRoute,
+  AuthenticatedInventoryStockRoute: AuthenticatedInventoryStockRoute,
   AuthenticatedMasterDataBrandsRoute: AuthenticatedMasterDataBrandsRoute,
   AuthenticatedMasterDataColorsRoute: AuthenticatedMasterDataColorsRoute,
   AuthenticatedMasterDataCostCentersRoute:
@@ -1166,8 +1382,15 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
   AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
+  AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
   AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
+  AuthenticatedInventoryTransactionsIdRoute:
+    AuthenticatedInventoryTransactionsIdRoute,
+  AuthenticatedInventoryTransactionsNewRoute:
+    AuthenticatedInventoryTransactionsNewRoute,
+  AuthenticatedInventoryTransactionsIndexRoute:
+    AuthenticatedInventoryTransactionsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
