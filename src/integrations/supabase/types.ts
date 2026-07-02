@@ -1326,6 +1326,367 @@ export type Database = {
           },
         ]
       }
+      inventory_balances: {
+        Row: {
+          avg_cost: number
+          batch_id: string | null
+          company_id: string
+          id: string
+          last_movement_at: string | null
+          location_id: string | null
+          product_id: string
+          qty_damaged: number
+          qty_expired: number
+          qty_on_hand: number
+          qty_reserved: number
+          updated_at: string
+          variant_id: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          avg_cost?: number
+          batch_id?: string | null
+          company_id: string
+          id?: string
+          last_movement_at?: string | null
+          location_id?: string | null
+          product_id: string
+          qty_damaged?: number
+          qty_expired?: number
+          qty_on_hand?: number
+          qty_reserved?: number
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          avg_cost?: number
+          batch_id?: string | null
+          company_id?: string
+          id?: string
+          last_movement_at?: string | null
+          location_id?: string | null
+          product_id?: string
+          qty_damaged?: number
+          qty_expired?: number
+          qty_on_hand?: number
+          qty_reserved?: number
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_balances_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_balances_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_balances_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "warehouse_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_balances_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_balances_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_balances_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_batches: {
+        Row: {
+          batch_no: string
+          company_id: string
+          cost_price: number | null
+          created_at: string
+          created_by: string | null
+          expiry_date: string | null
+          id: string
+          mfg_date: string | null
+          notes: string | null
+          product_id: string
+          supplier_name: string | null
+          updated_at: string
+        }
+        Insert: {
+          batch_no: string
+          company_id: string
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          expiry_date?: string | null
+          id?: string
+          mfg_date?: string | null
+          notes?: string | null
+          product_id: string
+          supplier_name?: string | null
+          updated_at?: string
+        }
+        Update: {
+          batch_no?: string
+          company_id?: string
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          expiry_date?: string | null
+          id?: string
+          mfg_date?: string | null
+          notes?: string | null
+          product_id?: string
+          supplier_name?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_batches_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_cost_layers: {
+        Row: {
+          batch_id: string | null
+          company_id: string
+          created_at: string
+          id: string
+          product_id: string
+          qty_remaining: number
+          source_txn_line_id: string | null
+          unit_cost: number
+          variant_id: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          batch_id?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          product_id: string
+          qty_remaining: number
+          source_txn_line_id?: string | null
+          unit_cost: number
+          variant_id?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          batch_id?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          qty_remaining?: number
+          source_txn_line_id?: string | null
+          unit_cost?: number
+          variant_id?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_cost_layers_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_cost_layers_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_cost_layers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_cost_layers_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_cost_layers_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_serials: {
+        Row: {
+          batch_id: string | null
+          company_id: string
+          created_at: string
+          id: string
+          location_id: string | null
+          notes: string | null
+          product_id: string
+          serial_no: string
+          status: Database["public"]["Enums"]["serial_status"]
+          updated_at: string
+          variant_id: string | null
+          warehouse_id: string | null
+          warranty_until: string | null
+        }
+        Insert: {
+          batch_id?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          location_id?: string | null
+          notes?: string | null
+          product_id: string
+          serial_no: string
+          status?: Database["public"]["Enums"]["serial_status"]
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id?: string | null
+          warranty_until?: string | null
+        }
+        Update: {
+          batch_id?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          location_id?: string | null
+          notes?: string | null
+          product_id?: string
+          serial_no?: string
+          status?: Database["public"]["Enums"]["serial_status"]
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id?: string | null
+          warranty_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_serials_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_serials_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_serials_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "warehouse_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_serials_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_serials_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_serials_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_settings: {
+        Row: {
+          allow_negative_stock: boolean
+          auto_generate_alerts: boolean
+          company_id: string
+          expiry_notify_days: number
+          low_stock_notify_days: number
+          updated_at: string
+          updated_by: string | null
+          valuation_method: Database["public"]["Enums"]["valuation_method"]
+        }
+        Insert: {
+          allow_negative_stock?: boolean
+          auto_generate_alerts?: boolean
+          company_id: string
+          expiry_notify_days?: number
+          low_stock_notify_days?: number
+          updated_at?: string
+          updated_by?: string | null
+          valuation_method?: Database["public"]["Enums"]["valuation_method"]
+        }
+        Update: {
+          allow_negative_stock?: boolean
+          auto_generate_alerts?: boolean
+          company_id?: string
+          expiry_notify_days?: number
+          low_stock_notify_days?: number
+          updated_at?: string
+          updated_by?: string | null
+          valuation_method?: Database["public"]["Enums"]["valuation_method"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_settings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: true
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       journal_entries: {
         Row: {
           approved_at: string | null
@@ -2562,7 +2923,9 @@ export type Database = {
           product_type: Database["public"]["Enums"]["product_type"]
           qr_code: string | null
           reorder_level: number | null
+          reorder_quantity: number | null
           retail_price: number
+          safety_stock: number | null
           short_name: string | null
           sku: string | null
           status: Database["public"]["Enums"]["product_status"]
@@ -2570,7 +2933,10 @@ export type Database = {
           tags: string[]
           tax_category_id: string | null
           tax_rate_id: string | null
+          track_batches: boolean
+          track_expiry: boolean
           track_inventory: boolean
+          track_serials: boolean
           unit_id: string | null
           updated_at: string
           updated_by: string | null
@@ -2614,7 +2980,9 @@ export type Database = {
           product_type?: Database["public"]["Enums"]["product_type"]
           qr_code?: string | null
           reorder_level?: number | null
+          reorder_quantity?: number | null
           retail_price?: number
+          safety_stock?: number | null
           short_name?: string | null
           sku?: string | null
           status?: Database["public"]["Enums"]["product_status"]
@@ -2622,7 +2990,10 @@ export type Database = {
           tags?: string[]
           tax_category_id?: string | null
           tax_rate_id?: string | null
+          track_batches?: boolean
+          track_expiry?: boolean
           track_inventory?: boolean
+          track_serials?: boolean
           unit_id?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -2666,7 +3037,9 @@ export type Database = {
           product_type?: Database["public"]["Enums"]["product_type"]
           qr_code?: string | null
           reorder_level?: number | null
+          reorder_quantity?: number | null
           retail_price?: number
+          safety_stock?: number | null
           short_name?: string | null
           sku?: string | null
           status?: Database["public"]["Enums"]["product_status"]
@@ -2674,7 +3047,10 @@ export type Database = {
           tags?: string[]
           tax_category_id?: string | null
           tax_rate_id?: string | null
+          track_batches?: boolean
+          track_expiry?: boolean
           track_inventory?: boolean
+          track_serials?: boolean
           unit_id?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -3030,6 +3406,541 @@ export type Database = {
             columns: ["country_id"]
             isOneToOne: false
             referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_alerts: {
+        Row: {
+          alert_type: Database["public"]["Enums"]["stock_alert_type"]
+          batch_id: string | null
+          company_id: string
+          created_at: string
+          current_qty: number | null
+          id: string
+          message: string | null
+          product_id: string
+          resolved_at: string | null
+          status: Database["public"]["Enums"]["stock_alert_status"]
+          threshold: number | null
+          variant_id: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          alert_type: Database["public"]["Enums"]["stock_alert_type"]
+          batch_id?: string | null
+          company_id: string
+          created_at?: string
+          current_qty?: number | null
+          id?: string
+          message?: string | null
+          product_id: string
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["stock_alert_status"]
+          threshold?: number | null
+          variant_id?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          alert_type?: Database["public"]["Enums"]["stock_alert_type"]
+          batch_id?: string | null
+          company_id?: string
+          created_at?: string
+          current_qty?: number | null
+          id?: string
+          message?: string | null
+          product_id?: string
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["stock_alert_status"]
+          threshold?: number | null
+          variant_id?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_alerts_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_alerts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_alerts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_alerts_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_alerts_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_count_items: {
+        Row: {
+          batch_id: string | null
+          company_id: string
+          count_id: string
+          counted_qty: number
+          expected_qty: number
+          id: string
+          location_id: string | null
+          notes: string | null
+          product_id: string
+          variance: number | null
+          variant_id: string | null
+        }
+        Insert: {
+          batch_id?: string | null
+          company_id: string
+          count_id: string
+          counted_qty?: number
+          expected_qty?: number
+          id?: string
+          location_id?: string | null
+          notes?: string | null
+          product_id: string
+          variance?: number | null
+          variant_id?: string | null
+        }
+        Update: {
+          batch_id?: string | null
+          company_id?: string
+          count_id?: string
+          counted_qty?: number
+          expected_qty?: number
+          id?: string
+          location_id?: string | null
+          notes?: string | null
+          product_id?: string
+          variance?: number | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_count_items_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_count_id_fkey"
+            columns: ["count_id"]
+            isOneToOne: false
+            referencedRelation: "stock_counts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "warehouse_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_counts: {
+        Row: {
+          company_id: string
+          count_date: string
+          created_at: string
+          created_by: string | null
+          doc_no: string
+          id: string
+          notes: string | null
+          posted_txn_id: string | null
+          status: Database["public"]["Enums"]["stock_count_status"]
+          updated_at: string
+          warehouse_id: string
+        }
+        Insert: {
+          company_id: string
+          count_date?: string
+          created_at?: string
+          created_by?: string | null
+          doc_no: string
+          id?: string
+          notes?: string | null
+          posted_txn_id?: string | null
+          status?: Database["public"]["Enums"]["stock_count_status"]
+          updated_at?: string
+          warehouse_id: string
+        }
+        Update: {
+          company_id?: string
+          count_date?: string
+          created_at?: string
+          created_by?: string | null
+          doc_no?: string
+          id?: string
+          notes?: string | null
+          posted_txn_id?: string | null
+          status?: Database["public"]["Enums"]["stock_count_status"]
+          updated_at?: string
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_counts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_counts_posted_txn_id_fkey"
+            columns: ["posted_txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_counts_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_doc_series: {
+        Row: {
+          company_id: string
+          next_number: number
+          padding: number
+          prefix: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+        }
+        Insert: {
+          company_id: string
+          next_number?: number
+          padding?: number
+          prefix: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+        }
+        Update: {
+          company_id?: string
+          next_number?: number
+          padding?: number
+          prefix?: string
+          txn_type?: Database["public"]["Enums"]["stock_txn_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_doc_series_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_reservations: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          notes: string | null
+          product_id: string
+          quantity: number
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_reservation_status"]
+          updated_at: string
+          variant_id: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          notes?: string | null
+          product_id: string
+          quantity: number
+          reference_id?: string | null
+          reference_module?: string | null
+          status?: Database["public"]["Enums"]["stock_reservation_status"]
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          notes?: string | null
+          product_id?: string
+          quantity?: number
+          reference_id?: string | null
+          reference_module?: string | null
+          status?: Database["public"]["Enums"]["stock_reservation_status"]
+          updated_at?: string
+          variant_id?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_reservations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_transaction_lines: {
+        Row: {
+          batch_id: string | null
+          company_id: string
+          id: string
+          line_no: number
+          location_id: string | null
+          notes: string | null
+          product_id: string
+          quantity: number
+          serial_id: string | null
+          total_cost: number
+          txn_id: string
+          unit_cost: number
+          variant_id: string | null
+        }
+        Insert: {
+          batch_id?: string | null
+          company_id: string
+          id?: string
+          line_no?: number
+          location_id?: string | null
+          notes?: string | null
+          product_id: string
+          quantity: number
+          serial_id?: string | null
+          total_cost?: number
+          txn_id: string
+          unit_cost?: number
+          variant_id?: string | null
+        }
+        Update: {
+          batch_id?: string | null
+          company_id?: string
+          id?: string
+          line_no?: number
+          location_id?: string | null
+          notes?: string | null
+          product_id?: string
+          quantity?: number
+          serial_id?: string | null
+          total_cost?: number
+          txn_id?: string
+          unit_cost?: number
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_transaction_lines_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "warehouse_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_serial_id_fkey"
+            columns: ["serial_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_serials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_txn_id_fkey"
+            columns: ["txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transaction_lines_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_transactions: {
+        Row: {
+          branch_id: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          dest_warehouse_id: string | null
+          doc_no: string
+          id: string
+          notes: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_txn_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string
+        }
+        Insert: {
+          branch_id?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          dest_warehouse_id?: string | null
+          doc_no: string
+          id?: string
+          notes?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_id?: string | null
+          reference_module?: string | null
+          status?: Database["public"]["Enums"]["stock_txn_status"]
+          txn_date?: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          branch_id?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          dest_warehouse_id?: string | null
+          doc_no?: string
+          id?: string
+          notes?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_id?: string | null
+          reference_module?: string | null
+          status?: Database["public"]["Enums"]["stock_txn_status"]
+          txn_date?: string
+          txn_type?: Database["public"]["Enums"]["stock_txn_type"]
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_transactions_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transactions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transactions_dest_warehouse_id_fkey"
+            columns: ["dest_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_transactions_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -3669,6 +4580,13 @@ export type Database = {
         Args: { _company: string; _user: string }
         Returns: boolean
       }
+      next_stock_doc_no: {
+        Args: {
+          _company: string
+          _type: Database["public"]["Enums"]["stock_txn_type"]
+        }
+        Returns: string
+      }
       next_voucher_number: {
         Args: {
           _company: string
@@ -3712,6 +4630,97 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "journal_entries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      post_stock_transaction: {
+        Args: { _txn_id: string }
+        Returns: {
+          branch_id: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          dest_warehouse_id: string | null
+          doc_no: string
+          id: string
+          notes: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_txn_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "stock_transactions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      recompute_low_stock_alerts: {
+        Args: { _company: string }
+        Returns: number
+      }
+      release_reservation: {
+        Args: { _reservation: string }
+        Returns: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          notes: string | null
+          product_id: string
+          quantity: number
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_reservation_status"]
+          updated_at: string
+          variant_id: string | null
+          warehouse_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "stock_reservations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      reserve_stock: {
+        Args: {
+          _company: string
+          _product: string
+          _qty: number
+          _ref_id: string
+          _ref_module: string
+          _variant: string
+          _warehouse: string
+        }
+        Returns: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          notes: string | null
+          product_id: string
+          quantity: number
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_reservation_status"]
+          updated_at: string
+          variant_id: string | null
+          warehouse_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "stock_reservations"
           isOneToOne: true
           isSetofReturn: false
         }
@@ -3765,6 +4774,39 @@ export type Database = {
       }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      stock_txn_direction: {
+        Args: { _type: Database["public"]["Enums"]["stock_txn_type"] }
+        Returns: number
+      }
+      void_stock_transaction: {
+        Args: { _reason: string; _txn_id: string }
+        Returns: {
+          branch_id: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          dest_warehouse_id: string | null
+          doc_no: string
+          id: string
+          notes: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reference_id: string | null
+          reference_module: string | null
+          status: Database["public"]["Enums"]["stock_txn_status"]
+          txn_date: string
+          txn_type: Database["public"]["Enums"]["stock_txn_type"]
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "stock_transactions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       account_class:
@@ -3867,7 +4909,40 @@ export type Database = {
         | "bundle"
         | "composite"
         | "variable"
+      serial_status:
+        | "in_stock"
+        | "reserved"
+        | "sold"
+        | "returned"
+        | "damaged"
+        | "lost"
+      stock_alert_status: "open" | "acknowledged" | "resolved"
+      stock_alert_type:
+        | "low_stock"
+        | "out_of_stock"
+        | "expiring_soon"
+        | "expired"
+        | "overstock"
+      stock_count_status: "draft" | "in_progress" | "completed" | "cancelled"
+      stock_reservation_status: "active" | "released" | "consumed" | "expired"
+      stock_txn_status: "draft" | "posted" | "cancelled"
+      stock_txn_type:
+        | "opening"
+        | "purchase_receipt"
+        | "purchase_return"
+        | "sales_issue"
+        | "sales_return"
+        | "transfer_out"
+        | "transfer_in"
+        | "adjustment"
+        | "count"
+        | "damaged"
+        | "lost"
+        | "expired"
+        | "production_consumption"
+        | "production_output"
       tax_calc_type: "inclusive" | "exclusive"
+      valuation_method: "fifo" | "wac"
       voucher_type:
         | "general_journal"
         | "cash_receipt"
@@ -4125,7 +5200,43 @@ export const Constants = {
         "composite",
         "variable",
       ],
+      serial_status: [
+        "in_stock",
+        "reserved",
+        "sold",
+        "returned",
+        "damaged",
+        "lost",
+      ],
+      stock_alert_status: ["open", "acknowledged", "resolved"],
+      stock_alert_type: [
+        "low_stock",
+        "out_of_stock",
+        "expiring_soon",
+        "expired",
+        "overstock",
+      ],
+      stock_count_status: ["draft", "in_progress", "completed", "cancelled"],
+      stock_reservation_status: ["active", "released", "consumed", "expired"],
+      stock_txn_status: ["draft", "posted", "cancelled"],
+      stock_txn_type: [
+        "opening",
+        "purchase_receipt",
+        "purchase_return",
+        "sales_issue",
+        "sales_return",
+        "transfer_out",
+        "transfer_in",
+        "adjustment",
+        "count",
+        "damaged",
+        "lost",
+        "expired",
+        "production_consumption",
+        "production_output",
+      ],
       tax_calc_type: ["inclusive", "exclusive"],
+      valuation_method: ["fifo", "wac"],
       voucher_type: [
         "general_journal",
         "cash_receipt",
