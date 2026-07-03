@@ -82,7 +82,7 @@ export function useCountryOptions() {
   return useQuery({
     queryKey: ["opts-countries"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("countries").select("id, name, code").order("name");
+      const { data, error } = await supabase.from("countries").select("id, name").order("name");
       if (error) throw error;
       return data ?? [];
     },
