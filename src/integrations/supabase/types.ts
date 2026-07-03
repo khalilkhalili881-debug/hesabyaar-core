@@ -365,6 +365,261 @@ export type Database = {
           },
         ]
       }
+      business_partners: {
+        Row: {
+          address_line1: string | null
+          address_line2: string | null
+          ap_account_id: string | null
+          ar_account_id: string | null
+          branch_id: string | null
+          business_license: string | null
+          category_id: string | null
+          city_id: string | null
+          company_id: string
+          company_name: string | null
+          country_id: string | null
+          created_at: string
+          created_by: string | null
+          credit_days: number | null
+          credit_limit: number | null
+          default_currency_code: string | null
+          default_language: string | null
+          default_payment_term_id: string | null
+          default_price_list_id: string | null
+          deleted_at: string | null
+          discount_percent: number | null
+          display_name: string
+          email: string | null
+          first_name: string | null
+          group_id: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          is_blocked: boolean
+          is_preferred_supplier: boolean
+          is_vip: boolean
+          last_name: string | null
+          lead_time_days: number | null
+          loyalty_enabled: boolean
+          loyalty_points: number
+          loyalty_tier:
+            | Database["public"]["Enums"]["partner_loyalty_tier"]
+            | null
+          metadata: Json
+          minimum_order_qty: number | null
+          mobile: string | null
+          national_id: string | null
+          notes: string | null
+          partner_code: string | null
+          partner_type: Database["public"]["Enums"]["partner_type"]
+          phone: string | null
+          postal_code: string | null
+          state_id: string | null
+          status: Database["public"]["Enums"]["partner_status"]
+          supplier_rating: number | null
+          tags: string[]
+          tax_number: string | null
+          updated_at: string
+          updated_by: string | null
+          website: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          address_line1?: string | null
+          address_line2?: string | null
+          ap_account_id?: string | null
+          ar_account_id?: string | null
+          branch_id?: string | null
+          business_license?: string | null
+          category_id?: string | null
+          city_id?: string | null
+          company_id: string
+          company_name?: string | null
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          credit_days?: number | null
+          credit_limit?: number | null
+          default_currency_code?: string | null
+          default_language?: string | null
+          default_payment_term_id?: string | null
+          default_price_list_id?: string | null
+          deleted_at?: string | null
+          discount_percent?: number | null
+          display_name: string
+          email?: string | null
+          first_name?: string | null
+          group_id?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          is_blocked?: boolean
+          is_preferred_supplier?: boolean
+          is_vip?: boolean
+          last_name?: string | null
+          lead_time_days?: number | null
+          loyalty_enabled?: boolean
+          loyalty_points?: number
+          loyalty_tier?:
+            | Database["public"]["Enums"]["partner_loyalty_tier"]
+            | null
+          metadata?: Json
+          minimum_order_qty?: number | null
+          mobile?: string | null
+          national_id?: string | null
+          notes?: string | null
+          partner_code?: string | null
+          partner_type?: Database["public"]["Enums"]["partner_type"]
+          phone?: string | null
+          postal_code?: string | null
+          state_id?: string | null
+          status?: Database["public"]["Enums"]["partner_status"]
+          supplier_rating?: number | null
+          tags?: string[]
+          tax_number?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          website?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          address_line1?: string | null
+          address_line2?: string | null
+          ap_account_id?: string | null
+          ar_account_id?: string | null
+          branch_id?: string | null
+          business_license?: string | null
+          category_id?: string | null
+          city_id?: string | null
+          company_id?: string
+          company_name?: string | null
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          credit_days?: number | null
+          credit_limit?: number | null
+          default_currency_code?: string | null
+          default_language?: string | null
+          default_payment_term_id?: string | null
+          default_price_list_id?: string | null
+          deleted_at?: string | null
+          discount_percent?: number | null
+          display_name?: string
+          email?: string | null
+          first_name?: string | null
+          group_id?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          is_blocked?: boolean
+          is_preferred_supplier?: boolean
+          is_vip?: boolean
+          last_name?: string | null
+          lead_time_days?: number | null
+          loyalty_enabled?: boolean
+          loyalty_points?: number
+          loyalty_tier?:
+            | Database["public"]["Enums"]["partner_loyalty_tier"]
+            | null
+          metadata?: Json
+          minimum_order_qty?: number | null
+          mobile?: string | null
+          national_id?: string | null
+          notes?: string | null
+          partner_code?: string | null
+          partner_type?: Database["public"]["Enums"]["partner_type"]
+          phone?: string | null
+          postal_code?: string | null
+          state_id?: string | null
+          status?: Database["public"]["Enums"]["partner_status"]
+          supplier_rating?: number | null
+          tags?: string[]
+          tax_number?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          website?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_partners_ap_account_id_fkey"
+            columns: ["ap_account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_ar_account_id_fkey"
+            columns: ["ar_account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "partner_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_country_id_fkey"
+            columns: ["country_id"]
+            isOneToOne: false
+            referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_default_payment_term_id_fkey"
+            columns: ["default_payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_default_price_list_id_fkey"
+            columns: ["default_price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "partner_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_partners_state_id_fkey"
+            columns: ["state_id"]
+            isOneToOne: false
+            referencedRelation: "states"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chart_of_accounts: {
         Row: {
           account_class: Database["public"]["Enums"]["account_class"]
@@ -2021,6 +2276,674 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "measurement_categories_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_activities: {
+        Row: {
+          attachment_url: string | null
+          body: string | null
+          company_id: string
+          completed_at: string | null
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          direction: string | null
+          due_at: string | null
+          id: string
+          kind: Database["public"]["Enums"]["partner_activity_kind"]
+          occurred_at: string
+          partner_id: string
+          subject: string | null
+          updated_at: string
+        }
+        Insert: {
+          attachment_url?: string | null
+          body?: string | null
+          company_id: string
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          direction?: string | null
+          due_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["partner_activity_kind"]
+          occurred_at?: string
+          partner_id: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Update: {
+          attachment_url?: string | null
+          body?: string | null
+          company_id?: string
+          completed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          direction?: string | null
+          due_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["partner_activity_kind"]
+          occurred_at?: string
+          partner_id?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_activities_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_activities_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_addresses: {
+        Row: {
+          address_line1: string | null
+          address_line2: string | null
+          attention_to: string | null
+          city_id: string | null
+          company_id: string
+          country_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_default: boolean
+          kind: Database["public"]["Enums"]["partner_address_kind"]
+          label: string | null
+          notes: string | null
+          partner_id: string
+          phone: string | null
+          postal_code: string | null
+          state_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          address_line1?: string | null
+          address_line2?: string | null
+          attention_to?: string | null
+          city_id?: string | null
+          company_id: string
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_default?: boolean
+          kind?: Database["public"]["Enums"]["partner_address_kind"]
+          label?: string | null
+          notes?: string | null
+          partner_id: string
+          phone?: string | null
+          postal_code?: string | null
+          state_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address_line1?: string | null
+          address_line2?: string | null
+          attention_to?: string | null
+          city_id?: string | null
+          company_id?: string
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_default?: boolean
+          kind?: Database["public"]["Enums"]["partner_address_kind"]
+          label?: string | null
+          notes?: string | null
+          partner_id?: string
+          phone?: string | null
+          postal_code?: string | null
+          state_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_addresses_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_addresses_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_addresses_country_id_fkey"
+            columns: ["country_id"]
+            isOneToOne: false
+            referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_addresses_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_addresses_state_id_fkey"
+            columns: ["state_id"]
+            isOneToOne: false
+            referencedRelation: "states"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_bank_accounts: {
+        Row: {
+          account_name: string | null
+          account_number: string | null
+          bank_name: string
+          branch: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string | null
+          iban: string | null
+          id: string
+          is_default: boolean
+          notes: string | null
+          partner_id: string
+          swift: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_name?: string | null
+          account_number?: string | null
+          bank_name: string
+          branch?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          iban?: string | null
+          id?: string
+          is_default?: boolean
+          notes?: string | null
+          partner_id: string
+          swift?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_name?: string | null
+          account_number?: string | null
+          bank_name?: string
+          branch?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          iban?: string | null
+          id?: string
+          is_default?: boolean
+          notes?: string | null
+          partner_id?: string
+          swift?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_bank_accounts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_bank_accounts_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_categories: {
+        Row: {
+          color: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          color?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          color?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_categories_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_contacts: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          department: string | null
+          email: string | null
+          first_name: string | null
+          id: string
+          is_primary: boolean
+          job_title: string | null
+          last_name: string | null
+          mobile: string | null
+          notes: string | null
+          partner_id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["partner_contact_role"]
+          updated_at: string
+          whatsapp: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          email?: string | null
+          first_name?: string | null
+          id?: string
+          is_primary?: boolean
+          job_title?: string | null
+          last_name?: string | null
+          mobile?: string | null
+          notes?: string | null
+          partner_id: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["partner_contact_role"]
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          email?: string | null
+          first_name?: string | null
+          id?: string
+          is_primary?: boolean
+          job_title?: string | null
+          last_name?: string | null
+          mobile?: string | null
+          notes?: string | null
+          partner_id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["partner_contact_role"]
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_contacts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_contacts_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_documents: {
+        Row: {
+          category: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          expires_on: string | null
+          id: string
+          mime_type: string | null
+          notes: string | null
+          partner_id: string
+          size_bytes: number | null
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          category?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          expires_on?: string | null
+          id?: string
+          mime_type?: string | null
+          notes?: string | null
+          partner_id: string
+          size_bytes?: number | null
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          category?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          expires_on?: string | null
+          id?: string
+          mime_type?: string | null
+          notes?: string | null
+          partner_id?: string
+          size_bytes?: number | null
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_documents_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_documents_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_groups: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_groups_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_loyalty_transactions: {
+        Row: {
+          balance_after: number | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          notes: string | null
+          partner_id: string
+          points: number
+          reference_id: string | null
+          reference_module: string | null
+          txn_type: Database["public"]["Enums"]["partner_loyalty_txn"]
+        }
+        Insert: {
+          balance_after?: number | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string | null
+          partner_id: string
+          points: number
+          reference_id?: string | null
+          reference_module?: string | null
+          txn_type: Database["public"]["Enums"]["partner_loyalty_txn"]
+        }
+        Update: {
+          balance_after?: number | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          notes?: string | null
+          partner_id?: string
+          points?: number
+          reference_id?: string | null
+          reference_module?: string | null
+          txn_type?: Database["public"]["Enums"]["partner_loyalty_txn"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_loyalty_transactions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_loyalty_transactions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_notes: {
+        Row: {
+          body: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          partner_id: string
+          pinned: boolean
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partner_id: string
+          pinned?: boolean
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partner_id?: string
+          pinned?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_notes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_relationships: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          notes: string | null
+          partner_id: string
+          related_partner_id: string
+          relation_kind: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          partner_id: string
+          related_partner_id: string
+          relation_kind: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          partner_id?: string
+          related_partner_id?: string
+          relation_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_relationships_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_relationships_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_relationships_related_partner_id_fkey"
+            columns: ["related_partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_tags: {
+        Row: {
+          color: string | null
+          company_id: string
+          created_at: string
+          id: string
+          name: string
+        }
+        Insert: {
+          color?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          color?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_tags_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
@@ -4871,6 +5794,47 @@ export type Database = {
         | "rejected"
         | "reversed"
       normal_balance: "debit" | "credit"
+      partner_activity_kind:
+        | "call"
+        | "email"
+        | "sms"
+        | "whatsapp"
+        | "meeting"
+        | "note"
+        | "task"
+        | "other"
+      partner_address_kind:
+        | "billing"
+        | "shipping"
+        | "office"
+        | "warehouse"
+        | "factory"
+        | "custom"
+      partner_contact_role:
+        | "owner"
+        | "manager"
+        | "sales"
+        | "accounts"
+        | "warehouse"
+        | "support"
+        | "other"
+      partner_loyalty_tier: "bronze" | "silver" | "gold" | "platinum" | "vip"
+      partner_loyalty_txn: "earn" | "redeem" | "adjust" | "expire"
+      partner_status: "active" | "inactive" | "blocked" | "vip"
+      partner_type:
+        | "customer"
+        | "supplier"
+        | "customer_supplier"
+        | "employee"
+        | "transport"
+        | "agent"
+        | "distributor"
+        | "manufacturer"
+        | "vendor"
+        | "service_provider"
+        | "government"
+        | "ngo"
+        | "other"
       period_status: "open" | "closed" | "locked" | "future"
       price_list_kind:
         | "retail"
@@ -5157,6 +6121,51 @@ export const Constants = {
         "reversed",
       ],
       normal_balance: ["debit", "credit"],
+      partner_activity_kind: [
+        "call",
+        "email",
+        "sms",
+        "whatsapp",
+        "meeting",
+        "note",
+        "task",
+        "other",
+      ],
+      partner_address_kind: [
+        "billing",
+        "shipping",
+        "office",
+        "warehouse",
+        "factory",
+        "custom",
+      ],
+      partner_contact_role: [
+        "owner",
+        "manager",
+        "sales",
+        "accounts",
+        "warehouse",
+        "support",
+        "other",
+      ],
+      partner_loyalty_tier: ["bronze", "silver", "gold", "platinum", "vip"],
+      partner_loyalty_txn: ["earn", "redeem", "adjust", "expire"],
+      partner_status: ["active", "inactive", "blocked", "vip"],
+      partner_type: [
+        "customer",
+        "supplier",
+        "customer_supplier",
+        "employee",
+        "transport",
+        "agent",
+        "distributor",
+        "manufacturer",
+        "vendor",
+        "service_provider",
+        "government",
+        "ngo",
+        "other",
+      ],
       period_status: ["open", "closed", "locked", "future"],
       price_list_kind: [
         "retail",
