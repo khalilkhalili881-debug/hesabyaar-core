@@ -23,6 +23,7 @@ import {
   ClipboardList,
   Boxes,
   Barcode,
+  Users,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,6 +35,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { to: "/partners", icon: Users, label: "Business Partners" },
   { to: "/master-data", icon: Database, label: "Master Data" },
   { to: "/products", icon: Package, label: "Products" },
   { to: "/inventory", icon: Warehouse, label: "Inventory" },
