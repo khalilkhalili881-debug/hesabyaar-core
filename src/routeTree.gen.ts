@@ -22,6 +22,14 @@ import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenti
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
 import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
 import { Route as AuthenticatedProductsIdRouteImport } from './routes/_authenticated/products/$id'
+import { Route as AuthenticatedPricingTaxJurisdictionsRouteImport } from './routes/_authenticated/pricing/tax-jurisdictions'
+import { Route as AuthenticatedPricingTaxGroupsRouteImport } from './routes/_authenticated/pricing/tax-groups'
+import { Route as AuthenticatedPricingTaxExemptionsRouteImport } from './routes/_authenticated/pricing/tax-exemptions'
+import { Route as AuthenticatedPricingPromotionsRouteImport } from './routes/_authenticated/pricing/promotions'
+import { Route as AuthenticatedPricingPriceRulesRouteImport } from './routes/_authenticated/pricing/price-rules'
+import { Route as AuthenticatedPricingDiscountRulesRouteImport } from './routes/_authenticated/pricing/discount-rules'
+import { Route as AuthenticatedPricingCouponsRouteImport } from './routes/_authenticated/pricing/coupons'
+import { Route as AuthenticatedPricingCampaignsRouteImport } from './routes/_authenticated/pricing/campaigns'
 import { Route as AuthenticatedPartnersNewRouteImport } from './routes/_authenticated/partners/new'
 import { Route as AuthenticatedPartnersDashboardRouteImport } from './routes/_authenticated/partners/dashboard'
 import { Route as AuthenticatedPartnersIdRouteImport } from './routes/_authenticated/partners/$id'
@@ -145,6 +153,54 @@ const AuthenticatedProductsIdRoute = AuthenticatedProductsIdRouteImport.update({
   path: '/products/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPricingTaxJurisdictionsRoute =
+  AuthenticatedPricingTaxJurisdictionsRouteImport.update({
+    id: '/pricing/tax-jurisdictions',
+    path: '/pricing/tax-jurisdictions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingTaxGroupsRoute =
+  AuthenticatedPricingTaxGroupsRouteImport.update({
+    id: '/pricing/tax-groups',
+    path: '/pricing/tax-groups',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingTaxExemptionsRoute =
+  AuthenticatedPricingTaxExemptionsRouteImport.update({
+    id: '/pricing/tax-exemptions',
+    path: '/pricing/tax-exemptions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingPromotionsRoute =
+  AuthenticatedPricingPromotionsRouteImport.update({
+    id: '/pricing/promotions',
+    path: '/pricing/promotions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingPriceRulesRoute =
+  AuthenticatedPricingPriceRulesRouteImport.update({
+    id: '/pricing/price-rules',
+    path: '/pricing/price-rules',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingDiscountRulesRoute =
+  AuthenticatedPricingDiscountRulesRouteImport.update({
+    id: '/pricing/discount-rules',
+    path: '/pricing/discount-rules',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingCouponsRoute =
+  AuthenticatedPricingCouponsRouteImport.update({
+    id: '/pricing/coupons',
+    path: '/pricing/coupons',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPricingCampaignsRoute =
+  AuthenticatedPricingCampaignsRouteImport.update({
+    id: '/pricing/campaigns',
+    path: '/pricing/campaigns',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPartnersNewRoute =
   AuthenticatedPartnersNewRouteImport.update({
     id: '/partners/new',
@@ -502,6 +558,14 @@ export interface FileRoutesByFullPath {
   '/partners/$id': typeof AuthenticatedPartnersIdRoute
   '/partners/dashboard': typeof AuthenticatedPartnersDashboardRoute
   '/partners/new': typeof AuthenticatedPartnersNewRoute
+  '/pricing/campaigns': typeof AuthenticatedPricingCampaignsRoute
+  '/pricing/coupons': typeof AuthenticatedPricingCouponsRoute
+  '/pricing/discount-rules': typeof AuthenticatedPricingDiscountRulesRoute
+  '/pricing/price-rules': typeof AuthenticatedPricingPriceRulesRoute
+  '/pricing/promotions': typeof AuthenticatedPricingPromotionsRoute
+  '/pricing/tax-exemptions': typeof AuthenticatedPricingTaxExemptionsRoute
+  '/pricing/tax-groups': typeof AuthenticatedPricingTaxGroupsRoute
+  '/pricing/tax-jurisdictions': typeof AuthenticatedPricingTaxJurisdictionsRoute
   '/products/$id': typeof AuthenticatedProductsIdRoute
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
@@ -567,6 +631,14 @@ export interface FileRoutesByTo {
   '/partners/$id': typeof AuthenticatedPartnersIdRoute
   '/partners/dashboard': typeof AuthenticatedPartnersDashboardRoute
   '/partners/new': typeof AuthenticatedPartnersNewRoute
+  '/pricing/campaigns': typeof AuthenticatedPricingCampaignsRoute
+  '/pricing/coupons': typeof AuthenticatedPricingCouponsRoute
+  '/pricing/discount-rules': typeof AuthenticatedPricingDiscountRulesRoute
+  '/pricing/price-rules': typeof AuthenticatedPricingPriceRulesRoute
+  '/pricing/promotions': typeof AuthenticatedPricingPromotionsRoute
+  '/pricing/tax-exemptions': typeof AuthenticatedPricingTaxExemptionsRoute
+  '/pricing/tax-groups': typeof AuthenticatedPricingTaxGroupsRoute
+  '/pricing/tax-jurisdictions': typeof AuthenticatedPricingTaxJurisdictionsRoute
   '/products/$id': typeof AuthenticatedProductsIdRoute
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
@@ -634,6 +706,14 @@ export interface FileRoutesById {
   '/_authenticated/partners/$id': typeof AuthenticatedPartnersIdRoute
   '/_authenticated/partners/dashboard': typeof AuthenticatedPartnersDashboardRoute
   '/_authenticated/partners/new': typeof AuthenticatedPartnersNewRoute
+  '/_authenticated/pricing/campaigns': typeof AuthenticatedPricingCampaignsRoute
+  '/_authenticated/pricing/coupons': typeof AuthenticatedPricingCouponsRoute
+  '/_authenticated/pricing/discount-rules': typeof AuthenticatedPricingDiscountRulesRoute
+  '/_authenticated/pricing/price-rules': typeof AuthenticatedPricingPriceRulesRoute
+  '/_authenticated/pricing/promotions': typeof AuthenticatedPricingPromotionsRoute
+  '/_authenticated/pricing/tax-exemptions': typeof AuthenticatedPricingTaxExemptionsRoute
+  '/_authenticated/pricing/tax-groups': typeof AuthenticatedPricingTaxGroupsRoute
+  '/_authenticated/pricing/tax-jurisdictions': typeof AuthenticatedPricingTaxJurisdictionsRoute
   '/_authenticated/products/$id': typeof AuthenticatedProductsIdRoute
   '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
@@ -701,6 +781,14 @@ export interface FileRouteTypes {
     | '/partners/$id'
     | '/partners/dashboard'
     | '/partners/new'
+    | '/pricing/campaigns'
+    | '/pricing/coupons'
+    | '/pricing/discount-rules'
+    | '/pricing/price-rules'
+    | '/pricing/promotions'
+    | '/pricing/tax-exemptions'
+    | '/pricing/tax-groups'
+    | '/pricing/tax-jurisdictions'
     | '/products/$id'
     | '/products/barcodes'
     | '/products/dashboard'
@@ -766,6 +854,14 @@ export interface FileRouteTypes {
     | '/partners/$id'
     | '/partners/dashboard'
     | '/partners/new'
+    | '/pricing/campaigns'
+    | '/pricing/coupons'
+    | '/pricing/discount-rules'
+    | '/pricing/price-rules'
+    | '/pricing/promotions'
+    | '/pricing/tax-exemptions'
+    | '/pricing/tax-groups'
+    | '/pricing/tax-jurisdictions'
     | '/products/$id'
     | '/products/barcodes'
     | '/products/dashboard'
@@ -832,6 +928,14 @@ export interface FileRouteTypes {
     | '/_authenticated/partners/$id'
     | '/_authenticated/partners/dashboard'
     | '/_authenticated/partners/new'
+    | '/_authenticated/pricing/campaigns'
+    | '/_authenticated/pricing/coupons'
+    | '/_authenticated/pricing/discount-rules'
+    | '/_authenticated/pricing/price-rules'
+    | '/_authenticated/pricing/promotions'
+    | '/_authenticated/pricing/tax-exemptions'
+    | '/_authenticated/pricing/tax-groups'
+    | '/_authenticated/pricing/tax-jurisdictions'
     | '/_authenticated/products/$id'
     | '/_authenticated/products/barcodes'
     | '/_authenticated/products/dashboard'
@@ -944,6 +1048,62 @@ declare module '@tanstack/react-router' {
       path: '/products/$id'
       fullPath: '/products/$id'
       preLoaderRoute: typeof AuthenticatedProductsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/tax-jurisdictions': {
+      id: '/_authenticated/pricing/tax-jurisdictions'
+      path: '/pricing/tax-jurisdictions'
+      fullPath: '/pricing/tax-jurisdictions'
+      preLoaderRoute: typeof AuthenticatedPricingTaxJurisdictionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/tax-groups': {
+      id: '/_authenticated/pricing/tax-groups'
+      path: '/pricing/tax-groups'
+      fullPath: '/pricing/tax-groups'
+      preLoaderRoute: typeof AuthenticatedPricingTaxGroupsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/tax-exemptions': {
+      id: '/_authenticated/pricing/tax-exemptions'
+      path: '/pricing/tax-exemptions'
+      fullPath: '/pricing/tax-exemptions'
+      preLoaderRoute: typeof AuthenticatedPricingTaxExemptionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/promotions': {
+      id: '/_authenticated/pricing/promotions'
+      path: '/pricing/promotions'
+      fullPath: '/pricing/promotions'
+      preLoaderRoute: typeof AuthenticatedPricingPromotionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/price-rules': {
+      id: '/_authenticated/pricing/price-rules'
+      path: '/pricing/price-rules'
+      fullPath: '/pricing/price-rules'
+      preLoaderRoute: typeof AuthenticatedPricingPriceRulesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/discount-rules': {
+      id: '/_authenticated/pricing/discount-rules'
+      path: '/pricing/discount-rules'
+      fullPath: '/pricing/discount-rules'
+      preLoaderRoute: typeof AuthenticatedPricingDiscountRulesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/coupons': {
+      id: '/_authenticated/pricing/coupons'
+      path: '/pricing/coupons'
+      fullPath: '/pricing/coupons'
+      preLoaderRoute: typeof AuthenticatedPricingCouponsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing/campaigns': {
+      id: '/_authenticated/pricing/campaigns'
+      path: '/pricing/campaigns'
+      fullPath: '/pricing/campaigns'
+      preLoaderRoute: typeof AuthenticatedPricingCampaignsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/partners/new': {
@@ -1373,6 +1533,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPartnersIdRoute: typeof AuthenticatedPartnersIdRoute
   AuthenticatedPartnersDashboardRoute: typeof AuthenticatedPartnersDashboardRoute
   AuthenticatedPartnersNewRoute: typeof AuthenticatedPartnersNewRoute
+  AuthenticatedPricingCampaignsRoute: typeof AuthenticatedPricingCampaignsRoute
+  AuthenticatedPricingCouponsRoute: typeof AuthenticatedPricingCouponsRoute
+  AuthenticatedPricingDiscountRulesRoute: typeof AuthenticatedPricingDiscountRulesRoute
+  AuthenticatedPricingPriceRulesRoute: typeof AuthenticatedPricingPriceRulesRoute
+  AuthenticatedPricingPromotionsRoute: typeof AuthenticatedPricingPromotionsRoute
+  AuthenticatedPricingTaxExemptionsRoute: typeof AuthenticatedPricingTaxExemptionsRoute
+  AuthenticatedPricingTaxGroupsRoute: typeof AuthenticatedPricingTaxGroupsRoute
+  AuthenticatedPricingTaxJurisdictionsRoute: typeof AuthenticatedPricingTaxJurisdictionsRoute
   AuthenticatedProductsIdRoute: typeof AuthenticatedProductsIdRoute
   AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
@@ -1464,6 +1632,17 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPartnersIdRoute: AuthenticatedPartnersIdRoute,
   AuthenticatedPartnersDashboardRoute: AuthenticatedPartnersDashboardRoute,
   AuthenticatedPartnersNewRoute: AuthenticatedPartnersNewRoute,
+  AuthenticatedPricingCampaignsRoute: AuthenticatedPricingCampaignsRoute,
+  AuthenticatedPricingCouponsRoute: AuthenticatedPricingCouponsRoute,
+  AuthenticatedPricingDiscountRulesRoute:
+    AuthenticatedPricingDiscountRulesRoute,
+  AuthenticatedPricingPriceRulesRoute: AuthenticatedPricingPriceRulesRoute,
+  AuthenticatedPricingPromotionsRoute: AuthenticatedPricingPromotionsRoute,
+  AuthenticatedPricingTaxExemptionsRoute:
+    AuthenticatedPricingTaxExemptionsRoute,
+  AuthenticatedPricingTaxGroupsRoute: AuthenticatedPricingTaxGroupsRoute,
+  AuthenticatedPricingTaxJurisdictionsRoute:
+    AuthenticatedPricingTaxJurisdictionsRoute,
   AuthenticatedProductsIdRoute: AuthenticatedProductsIdRoute,
   AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
