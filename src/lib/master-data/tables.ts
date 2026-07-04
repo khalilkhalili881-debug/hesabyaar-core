@@ -27,6 +27,14 @@ export const MASTER_TABLES = [
   "cost_centers",
   "projects",
   "custom_field_definitions",
+  "price_rules",
+  "discount_campaigns",
+  "promotions",
+  "discount_rules",
+  "coupon_codes",
+  "tax_groups",
+  "tax_jurisdictions",
+  "tax_exemptions",
 ] as const;
 
 export type MasterTable = (typeof MASTER_TABLES)[number];

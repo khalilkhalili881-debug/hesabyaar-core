@@ -116,6 +116,7 @@ export type Database = {
           default_tax_rate: number
           fiscal_year_start_month: number
           inventory_method: Database["public"]["Enums"]["inventory_method"]
+          price_approval_threshold_pct: number
           updated_at: string
         }
         Insert: {
@@ -127,6 +128,7 @@ export type Database = {
           default_tax_rate?: number
           fiscal_year_start_month?: number
           inventory_method?: Database["public"]["Enums"]["inventory_method"]
+          price_approval_threshold_pct?: number
           updated_at?: string
         }
         Update: {
@@ -138,6 +140,7 @@ export type Database = {
           default_tax_rate?: number
           fiscal_year_start_month?: number
           inventory_method?: Database["public"]["Enums"]["inventory_method"]
+          price_approval_threshold_pct?: number
           updated_at?: string
         }
         Relationships: [
@@ -982,6 +985,168 @@ export type Database = {
         }
         Relationships: []
       }
+      coupon_codes: {
+        Row: {
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          metadata: Json | null
+          min_amount: number | null
+          partner_id: string | null
+          per_customer_limit: number | null
+          product_id: string | null
+          promotion_id: string | null
+          scope: Database["public"]["Enums"]["coupon_scope"]
+          sort_order: number | null
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+          usage_count: number
+          usage_limit: number | null
+        }
+        Insert: {
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json | null
+          min_amount?: number | null
+          partner_id?: string | null
+          per_customer_limit?: number | null
+          product_id?: string | null
+          promotion_id?: string | null
+          scope?: Database["public"]["Enums"]["coupon_scope"]
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          usage_count?: number
+          usage_limit?: number | null
+        }
+        Update: {
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json | null
+          min_amount?: number | null
+          partner_id?: string | null
+          per_customer_limit?: number | null
+          product_id?: string | null
+          promotion_id?: string | null
+          scope?: Database["public"]["Enums"]["coupon_scope"]
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          usage_count?: number
+          usage_limit?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_codes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_codes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_codes_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_codes_promotion_id_fkey"
+            columns: ["promotion_id"]
+            isOneToOne: false
+            referencedRelation: "promotions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupon_usage: {
+        Row: {
+          company_id: string
+          coupon_id: string
+          currency_code: string | null
+          discount_amount: number | null
+          id: string
+          partner_id: string | null
+          reference_id: string | null
+          reference_module: string | null
+          used_at: string
+          used_by: string | null
+        }
+        Insert: {
+          company_id: string
+          coupon_id: string
+          currency_code?: string | null
+          discount_amount?: number | null
+          id?: string
+          partner_id?: string | null
+          reference_id?: string | null
+          reference_module?: string | null
+          used_at?: string
+          used_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          coupon_id?: string
+          currency_code?: string | null
+          discount_amount?: number | null
+          id?: string
+          partner_id?: string | null
+          reference_id?: string | null
+          reference_module?: string | null
+          used_at?: string
+          used_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_usage_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_usage_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupon_codes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_usage_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       currencies: {
         Row: {
           code: string
@@ -1179,6 +1344,76 @@ export type Database = {
           },
         ]
       }
+      customer_price_lists: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          effective_from: string | null
+          effective_to: string | null
+          id: string
+          is_active: boolean
+          partner_id: string
+          price_list_id: string
+          priority: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id: string
+          price_list_id: string
+          priority?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id?: string
+          price_list_id?: string
+          priority?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_price_lists_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_price_lists_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_price_lists_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           code: string | null
@@ -1238,6 +1473,71 @@ export type Database = {
             columns: ["parent_id"]
             isOneToOne: false
             referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      discount_campaigns: {
+        Row: {
+          budget: number | null
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          metadata: Json | null
+          name: string
+          sort_order: number | null
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          budget?: number | null
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json | null
+          name: string
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          budget?: number | null
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          metadata?: Json | null
+          name?: string
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discount_campaigns_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
             referencedColumns: ["id"]
           },
         ]
@@ -1306,6 +1606,175 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      discount_rules: {
+        Row: {
+          branch_id: string | null
+          brand_id: string | null
+          buy_qty: number | null
+          calc: Database["public"]["Enums"]["discount_calc"]
+          category_id: string | null
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          customer_category_id: string | null
+          deleted_at: string | null
+          ends_at: string | null
+          free_product_id: string | null
+          get_qty: number | null
+          id: string
+          is_active: boolean
+          max_amount: number | null
+          metadata: Json | null
+          min_amount: number | null
+          min_qty: number | null
+          name: string
+          partner_id: string | null
+          priority: number
+          product_id: string | null
+          promotion_id: string | null
+          scope: Database["public"]["Enums"]["discount_scope"]
+          sort_order: number | null
+          stackable: boolean
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+          value: number
+        }
+        Insert: {
+          branch_id?: string | null
+          brand_id?: string | null
+          buy_qty?: number | null
+          calc: Database["public"]["Enums"]["discount_calc"]
+          category_id?: string | null
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_category_id?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          free_product_id?: string | null
+          get_qty?: number | null
+          id?: string
+          is_active?: boolean
+          max_amount?: number | null
+          metadata?: Json | null
+          min_amount?: number | null
+          min_qty?: number | null
+          name: string
+          partner_id?: string | null
+          priority?: number
+          product_id?: string | null
+          promotion_id?: string | null
+          scope: Database["public"]["Enums"]["discount_scope"]
+          sort_order?: number | null
+          stackable?: boolean
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          value?: number
+        }
+        Update: {
+          branch_id?: string | null
+          brand_id?: string | null
+          buy_qty?: number | null
+          calc?: Database["public"]["Enums"]["discount_calc"]
+          category_id?: string | null
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_category_id?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          free_product_id?: string | null
+          get_qty?: number | null
+          id?: string
+          is_active?: boolean
+          max_amount?: number | null
+          metadata?: Json | null
+          min_amount?: number | null
+          min_qty?: number | null
+          name?: string
+          partner_id?: string | null
+          priority?: number
+          product_id?: string | null
+          promotion_id?: string | null
+          scope?: Database["public"]["Enums"]["discount_scope"]
+          sort_order?: number | null
+          stackable?: boolean
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discount_rules_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_customer_category_id_fkey"
+            columns: ["customer_category_id"]
+            isOneToOne: false
+            referencedRelation: "customer_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_free_product_id_fkey"
+            columns: ["free_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "discount_rules_promotion_id_fkey"
+            columns: ["promotion_id"]
+            isOneToOne: false
+            referencedRelation: "promotions"
             referencedColumns: ["id"]
           },
         ]
@@ -3143,6 +3612,265 @@ export type Database = {
           },
         ]
       }
+      price_approvals: {
+        Row: {
+          change_percent: number | null
+          company_id: string
+          created_at: string
+          effective_date: string
+          entity: string
+          entity_id: string
+          field: string
+          id: string
+          new_value: number
+          old_value: number | null
+          price_list_id: string | null
+          product_id: string | null
+          reason: string | null
+          requested_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["price_approval_status"]
+          updated_at: string
+        }
+        Insert: {
+          change_percent?: number | null
+          company_id: string
+          created_at?: string
+          effective_date?: string
+          entity: string
+          entity_id: string
+          field: string
+          id?: string
+          new_value: number
+          old_value?: number | null
+          price_list_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          requested_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["price_approval_status"]
+          updated_at?: string
+        }
+        Update: {
+          change_percent?: number | null
+          company_id?: string
+          created_at?: string
+          effective_date?: string
+          entity?: string
+          entity_id?: string
+          field?: string
+          id?: string
+          new_value?: number
+          old_value?: number | null
+          price_list_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          requested_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["price_approval_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_approvals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_approvals_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_approvals_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_change_history: {
+        Row: {
+          approval_id: string | null
+          changed_by: string | null
+          company_id: string
+          created_at: string
+          currency_code: string | null
+          effective_date: string
+          entity: string
+          entity_id: string
+          field: string
+          id: string
+          new_value: number | null
+          old_value: number | null
+          price_list_id: string | null
+          product_id: string | null
+          reason: string | null
+        }
+        Insert: {
+          approval_id?: string | null
+          changed_by?: string | null
+          company_id: string
+          created_at?: string
+          currency_code?: string | null
+          effective_date?: string
+          entity: string
+          entity_id: string
+          field: string
+          id?: string
+          new_value?: number | null
+          old_value?: number | null
+          price_list_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+        }
+        Update: {
+          approval_id?: string | null
+          changed_by?: string | null
+          company_id?: string
+          created_at?: string
+          currency_code?: string | null
+          effective_date?: string
+          entity?: string
+          entity_id?: string
+          field?: string
+          id?: string
+          new_value?: number | null
+          old_value?: number | null
+          price_list_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_change_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_change_history_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_change_history_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_list_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string | null
+          deleted_at: string | null
+          discount_percent: number
+          effective_from: string | null
+          effective_to: string | null
+          id: string
+          is_active: boolean
+          max_qty: number | null
+          min_qty: number
+          notes: string | null
+          price: number
+          price_list_id: string
+          product_id: string
+          updated_at: string
+          updated_by: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          deleted_at?: string | null
+          discount_percent?: number
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          max_qty?: number | null
+          min_qty?: number
+          notes?: string | null
+          price: number
+          price_list_id: string
+          product_id: string
+          updated_at?: string
+          updated_by?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          deleted_at?: string | null
+          discount_percent?: number
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          max_qty?: number | null
+          min_qty?: number
+          notes?: string | null
+          price?: number
+          price_list_id?: string
+          product_id?: string
+          updated_at?: string
+          updated_by?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_list_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_list_items_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_list_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_list_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       price_lists: {
         Row: {
           code: string | null
@@ -3204,6 +3932,159 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_rules: {
+        Row: {
+          branch_id: string | null
+          brand_id: string | null
+          category_id: string | null
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string | null
+          deleted_at: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          max_price: number | null
+          max_qty: number | null
+          min_price: number | null
+          min_qty: number | null
+          name: string
+          notes: string | null
+          partner_id: string | null
+          price_list_id: string | null
+          priority: number
+          product_id: string | null
+          rule_type: Database["public"]["Enums"]["price_rule_type"]
+          sort_order: number | null
+          starts_at: string | null
+          updated_at: string
+          updated_by: string | null
+          value: number
+          warehouse_id: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_price?: number | null
+          max_qty?: number | null
+          min_price?: number | null
+          min_qty?: number | null
+          name: string
+          notes?: string | null
+          partner_id?: string | null
+          price_list_id?: string | null
+          priority?: number
+          product_id?: string | null
+          rule_type: Database["public"]["Enums"]["price_rule_type"]
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          value?: number
+          warehouse_id?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_price?: number | null
+          max_qty?: number | null
+          min_price?: number | null
+          min_qty?: number | null
+          name?: string
+          notes?: string | null
+          partner_id?: string | null
+          price_list_id?: string | null
+          priority?: number
+          product_id?: string | null
+          rule_type?: Database["public"]["Enums"]["price_rule_type"]
+          sort_order?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          value?: number
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_rules_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_rules_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -4144,6 +5025,99 @@ export type Database = {
           },
         ]
       }
+      promotions: {
+        Row: {
+          applies_to_channel: string | null
+          campaign_id: string | null
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          ends_at: string | null
+          id: string
+          kind: Database["public"]["Enums"]["promotion_kind"]
+          metadata: Json | null
+          name: string
+          priority: number
+          requires_coupon: boolean
+          sort_order: number | null
+          stackable: boolean
+          starts_at: string | null
+          status: Database["public"]["Enums"]["promotion_status"]
+          updated_at: string
+          updated_by: string | null
+          usage_count: number
+          usage_limit: number | null
+        }
+        Insert: {
+          applies_to_channel?: string | null
+          campaign_id?: string | null
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["promotion_kind"]
+          metadata?: Json | null
+          name: string
+          priority?: number
+          requires_coupon?: boolean
+          sort_order?: number | null
+          stackable?: boolean
+          starts_at?: string | null
+          status?: Database["public"]["Enums"]["promotion_status"]
+          updated_at?: string
+          updated_by?: string | null
+          usage_count?: number
+          usage_limit?: number | null
+        }
+        Update: {
+          applies_to_channel?: string | null
+          campaign_id?: string | null
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["promotion_kind"]
+          metadata?: Json | null
+          name?: string
+          priority?: number
+          requires_coupon?: boolean
+          sort_order?: number | null
+          stackable?: boolean
+          starts_at?: string | null
+          status?: Database["public"]["Enums"]["promotion_status"]
+          updated_at?: string
+          updated_by?: string | null
+          usage_count?: number
+          usage_limit?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promotions_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "discount_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promotions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       recently_viewed_products: {
         Row: {
           company_id: string
@@ -4921,6 +5895,76 @@ export type Database = {
           },
         ]
       }
+      supplier_price_lists: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          effective_from: string | null
+          effective_to: string | null
+          id: string
+          is_active: boolean
+          partner_id: string
+          price_list_id: string
+          priority: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id: string
+          price_list_id: string
+          priority?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          effective_from?: string | null
+          effective_to?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id?: string
+          price_list_id?: string
+          priority?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supplier_price_lists_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_price_lists_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_price_lists_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tags: {
         Row: {
           color: string | null
@@ -5017,6 +6061,319 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_exemptions: {
+        Row: {
+          category_id: string | null
+          certificate_number: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          partner_id: string | null
+          product_id: string | null
+          reason: string | null
+          sort_order: number | null
+          starts_at: string | null
+          tax_group_id: string | null
+          tax_rate_id: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          category_id?: string | null
+          certificate_number?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          sort_order?: number | null
+          starts_at?: string | null
+          tax_group_id?: string | null
+          tax_rate_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          category_id?: string | null
+          certificate_number?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          partner_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          sort_order?: number | null
+          starts_at?: string | null
+          tax_group_id?: string | null
+          tax_rate_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_exemptions_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_exemptions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_exemptions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_exemptions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_exemptions_tax_group_id_fkey"
+            columns: ["tax_group_id"]
+            isOneToOne: false
+            referencedRelation: "tax_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_exemptions_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_group_rates: {
+        Row: {
+          company_id: string
+          id: string
+          sequence: number
+          tax_group_id: string
+          tax_rate_id: string
+        }
+        Insert: {
+          company_id: string
+          id?: string
+          sequence?: number
+          tax_group_id: string
+          tax_rate_id: string
+        }
+        Update: {
+          company_id?: string
+          id?: string
+          sequence?: number
+          tax_group_id?: string
+          tax_rate_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_group_rates_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_group_rates_tax_group_id_fkey"
+            columns: ["tax_group_id"]
+            isOneToOne: false
+            referencedRelation: "tax_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_group_rates_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_groups: {
+        Row: {
+          code: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          direction: Database["public"]["Enums"]["tax_direction"]
+          id: string
+          is_active: boolean
+          is_compound: boolean
+          name: string
+          sort_order: number | null
+          tax_kind: Database["public"]["Enums"]["tax_kind"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          code: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          direction?: Database["public"]["Enums"]["tax_direction"]
+          id?: string
+          is_active?: boolean
+          is_compound?: boolean
+          name: string
+          sort_order?: number | null
+          tax_kind?: Database["public"]["Enums"]["tax_kind"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          direction?: Database["public"]["Enums"]["tax_direction"]
+          id?: string
+          is_active?: boolean
+          is_compound?: boolean
+          name?: string
+          sort_order?: number | null
+          tax_kind?: Database["public"]["Enums"]["tax_kind"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_groups_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_jurisdictions: {
+        Row: {
+          city_id: string | null
+          code: string
+          company_id: string
+          country_id: string | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          id: string
+          is_active: boolean
+          level: Database["public"]["Enums"]["jurisdiction_level"]
+          name: string
+          postal_code_pattern: string | null
+          priority: number
+          sort_order: number | null
+          state_id: string | null
+          tax_group_id: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          city_id?: string | null
+          code: string
+          company_id: string
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean
+          level?: Database["public"]["Enums"]["jurisdiction_level"]
+          name: string
+          postal_code_pattern?: string | null
+          priority?: number
+          sort_order?: number | null
+          state_id?: string | null
+          tax_group_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          city_id?: string | null
+          code?: string
+          company_id?: string
+          country_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean
+          level?: Database["public"]["Enums"]["jurisdiction_level"]
+          name?: string
+          postal_code_pattern?: string | null
+          priority?: number
+          sort_order?: number | null
+          state_id?: string | null
+          tax_group_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_jurisdictions_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_jurisdictions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_jurisdictions_country_id_fkey"
+            columns: ["country_id"]
+            isOneToOne: false
+            referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_jurisdictions_state_id_fkey"
+            columns: ["state_id"]
+            isOneToOne: false
+            referencedRelation: "states"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tax_jurisdictions_tax_group_id_fkey"
+            columns: ["tax_group_id"]
+            isOneToOne: false
+            referencedRelation: "tax_groups"
             referencedColumns: ["id"]
           },
         ]
@@ -5776,6 +7133,7 @@ export type Database = {
         | "pharmacy"
         | "services"
         | "other"
+      coupon_scope: "single_use" | "multi_use" | "per_customer"
       custom_field_type:
         | "text"
         | "number"
@@ -5783,6 +7141,18 @@ export type Database = {
         | "checkbox"
         | "dropdown"
         | "multiselect"
+      discount_calc: "percent" | "amount" | "buy_x_get_y" | "free_item" | "tier"
+      discount_scope:
+        | "line"
+        | "invoice"
+        | "product"
+        | "category"
+        | "brand"
+        | "customer"
+        | "supplier"
+        | "seasonal"
+        | "loyalty"
+        | "coupon"
       discount_type: "percentage" | "fixed" | "buy_x_get_y"
       inventory_method: "fifo" | "weighted_average"
       journal_status:
@@ -5793,6 +7163,7 @@ export type Database = {
         | "cancelled"
         | "rejected"
         | "reversed"
+      jurisdiction_level: "country" | "state" | "city" | "zone" | "custom"
       normal_balance: "debit" | "credit"
       partner_activity_kind:
         | "call"
@@ -5836,6 +7207,7 @@ export type Database = {
         | "ngo"
         | "other"
       period_status: "open" | "closed" | "locked" | "future"
+      price_approval_status: "pending" | "approved" | "rejected" | "cancelled"
       price_list_kind:
         | "retail"
         | "wholesale"
@@ -5844,6 +7216,18 @@ export type Database = {
         | "special"
         | "seasonal"
         | "custom"
+      price_rule_type:
+        | "fixed"
+        | "markup_percent"
+        | "markdown_percent"
+        | "cost_plus_margin"
+        | "min_price"
+        | "max_price"
+        | "quantity_break"
+        | "time_based"
+        | "customer_specific"
+        | "branch_specific"
+        | "warehouse_specific"
       price_tier:
         | "cost"
         | "retail"
@@ -5873,6 +7257,14 @@ export type Database = {
         | "bundle"
         | "composite"
         | "variable"
+      promotion_kind: "automatic" | "manual" | "coupon"
+      promotion_status:
+        | "draft"
+        | "scheduled"
+        | "active"
+        | "paused"
+        | "expired"
+        | "archived"
       serial_status:
         | "in_stock"
         | "reserved"
@@ -5906,6 +7298,16 @@ export type Database = {
         | "production_consumption"
         | "production_output"
       tax_calc_type: "inclusive" | "exclusive"
+      tax_direction: "inclusive" | "exclusive"
+      tax_kind:
+        | "vat"
+        | "gst"
+        | "sales"
+        | "purchase"
+        | "service"
+        | "excise"
+        | "withholding"
+        | "custom"
       valuation_method: "fifo" | "wac"
       voucher_type:
         | "general_journal"
@@ -6101,6 +7503,7 @@ export const Constants = {
         "services",
         "other",
       ],
+      coupon_scope: ["single_use", "multi_use", "per_customer"],
       custom_field_type: [
         "text",
         "number",
@@ -6108,6 +7511,19 @@ export const Constants = {
         "checkbox",
         "dropdown",
         "multiselect",
+      ],
+      discount_calc: ["percent", "amount", "buy_x_get_y", "free_item", "tier"],
+      discount_scope: [
+        "line",
+        "invoice",
+        "product",
+        "category",
+        "brand",
+        "customer",
+        "supplier",
+        "seasonal",
+        "loyalty",
+        "coupon",
       ],
       discount_type: ["percentage", "fixed", "buy_x_get_y"],
       inventory_method: ["fifo", "weighted_average"],
@@ -6120,6 +7536,7 @@ export const Constants = {
         "rejected",
         "reversed",
       ],
+      jurisdiction_level: ["country", "state", "city", "zone", "custom"],
       normal_balance: ["debit", "credit"],
       partner_activity_kind: [
         "call",
@@ -6167,6 +7584,7 @@ export const Constants = {
         "other",
       ],
       period_status: ["open", "closed", "locked", "future"],
+      price_approval_status: ["pending", "approved", "rejected", "cancelled"],
       price_list_kind: [
         "retail",
         "wholesale",
@@ -6175,6 +7593,19 @@ export const Constants = {
         "special",
         "seasonal",
         "custom",
+      ],
+      price_rule_type: [
+        "fixed",
+        "markup_percent",
+        "markdown_percent",
+        "cost_plus_margin",
+        "min_price",
+        "max_price",
+        "quantity_break",
+        "time_based",
+        "customer_specific",
+        "branch_specific",
+        "warehouse_specific",
       ],
       price_tier: [
         "cost",
@@ -6208,6 +7639,15 @@ export const Constants = {
         "bundle",
         "composite",
         "variable",
+      ],
+      promotion_kind: ["automatic", "manual", "coupon"],
+      promotion_status: [
+        "draft",
+        "scheduled",
+        "active",
+        "paused",
+        "expired",
+        "archived",
       ],
       serial_status: [
         "in_stock",
@@ -6245,6 +7685,17 @@ export const Constants = {
         "production_output",
       ],
       tax_calc_type: ["inclusive", "exclusive"],
+      tax_direction: ["inclusive", "exclusive"],
+      tax_kind: [
+        "vat",
+        "gst",
+        "sales",
+        "purchase",
+        "service",
+        "excise",
+        "withholding",
+        "custom",
+      ],
       valuation_method: ["fifo", "wac"],
       voucher_type: [
         "general_journal",

@@ -40,6 +40,12 @@ export function useMasterConfig(key: string): MasterDataPageConfig | null {
   const productParentQ = useOptions("product_categories");
   const deptParentQ = useOptions("departments");
   const costParentQ = useOptions("cost_centers");
+  const brandsQ = useOptions("brands");
+  const taxGroupsQ = useOptions("tax_groups");
+  const taxRatesQ = useOptions("tax_rates");
+  const campaignsQ = useOptions("discount_campaigns");
+  const promotionsQ = useOptions("promotions");
+  const customerCatsQ = useOptions("customer_categories");
 
   const yesNoCol = (key: string) => ({
     key, label: "Active",
@@ -519,6 +525,275 @@ export function useMasterConfig(key: string): MasterDataPageConfig | null {
           { name: "is_required", label: "Required", type: "checkbox" },
           { name: "default_value", label: "Default value", type: "text" },
           { name: "help_text", label: "Help text", type: "text" },
+          ...activeSort,
+        ],
+      };
+
+    case "price_rules":
+      return {
+        table: "price_rules",
+        title: "Price Rules",
+        description: "Dynamic pricing rules (markup, markdown, cost+, quantity, time, branch, customer).",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "rule_type", label: "Type" }, { key: "value", label: "Value" },
+          { key: "priority", label: "Priority" }, yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          {
+            name: "rule_type", label: "Rule type", type: "select", required: true, defaultValue: "markup_percent",
+            options: [
+              { value: "fixed", label: "Fixed price" },
+              { value: "markup_percent", label: "Markup %" },
+              { value: "markdown_percent", label: "Markdown %" },
+              { value: "cost_plus_margin", label: "Cost + margin" },
+              { value: "min_price", label: "Min price" },
+              { value: "max_price", label: "Max price" },
+              { value: "quantity_break", label: "Quantity break" },
+              { value: "time_based", label: "Time-based" },
+              { value: "customer_specific", label: "Customer-specific" },
+              { value: "branch_specific", label: "Branch-specific" },
+              { value: "warehouse_specific", label: "Warehouse-specific" },
+            ],
+          },
+          { name: "value", label: "Value", type: "number", required: true, defaultValue: 0 },
+          { name: "price_list_id", label: "Price list", type: "select", options: priceListsQ.data ?? [] },
+          { name: "category_id", label: "Category", type: "select", options: categoriesQ.data ?? [] },
+          { name: "brand_id", label: "Brand", type: "select", options: brandsQ.data ?? [] },
+          { name: "min_qty", label: "Min qty", type: "number" },
+          { name: "max_qty", label: "Max qty", type: "number" },
+          { name: "min_price", label: "Min price", type: "number" },
+          { name: "max_price", label: "Max price", type: "number" },
+          { name: "priority", label: "Priority", type: "number", defaultValue: 100 },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Ends at", type: "date" },
+          { name: "currency_code", label: "Currency", type: "text", placeholder: "USD" },
+          { name: "notes", label: "Notes", type: "textarea" },
+          ...activeSort,
+        ],
+      };
+
+    case "discount_campaigns":
+      return {
+        table: "discount_campaigns",
+        title: "Discount Campaigns",
+        description: "Marketing campaigns that group promotions with a shared budget window.",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "starts_at", label: "Starts" }, { key: "ends_at", label: "Ends" },
+          { key: "budget", label: "Budget" }, yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          { name: "description", label: "Description", type: "textarea" },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Ends at", type: "date" },
+          { name: "budget", label: "Budget", type: "number" },
+          ...activeSort,
+        ],
+      };
+
+    case "promotions":
+      return {
+        table: "promotions",
+        title: "Promotions",
+        description: "Automatic, manual, or coupon-driven promotions.",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "kind", label: "Kind" }, { key: "status", label: "Status" },
+          { key: "priority", label: "Priority" }, yesNoCol("stackable"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          { name: "description", label: "Description", type: "textarea" },
+          { name: "campaign_id", label: "Campaign", type: "select", options: campaignsQ.data ?? [] },
+          {
+            name: "kind", label: "Kind", type: "select", required: true, defaultValue: "automatic",
+            options: [
+              { value: "automatic", label: "Automatic" },
+              { value: "manual", label: "Manual" },
+              { value: "coupon", label: "Coupon" },
+            ],
+          },
+          {
+            name: "status", label: "Status", type: "select", defaultValue: "draft",
+            options: [
+              { value: "draft", label: "Draft" }, { value: "scheduled", label: "Scheduled" },
+              { value: "active", label: "Active" }, { value: "paused", label: "Paused" },
+              { value: "expired", label: "Expired" }, { value: "archived", label: "Archived" },
+            ],
+          },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Ends at", type: "date" },
+          { name: "priority", label: "Priority", type: "number", defaultValue: 100 },
+          { name: "stackable", label: "Stackable", type: "checkbox" },
+          { name: "requires_coupon", label: "Requires coupon", type: "checkbox" },
+          { name: "applies_to_channel", label: "Channel", type: "text", placeholder: "pos|online|wholesale|all" },
+          { name: "usage_limit", label: "Usage limit", type: "number" },
+          ...activeSort,
+        ],
+      };
+
+    case "discount_rules":
+      return {
+        table: "discount_rules",
+        title: "Discount Rules",
+        description: "Rules that resolve into a discount (percent, amount, buy-x-get-y, tier, free item).",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "scope", label: "Scope" }, { key: "calc", label: "Calc" },
+          { key: "value", label: "Value" }, { key: "priority", label: "Priority" }, yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          { name: "promotion_id", label: "Promotion", type: "select", options: promotionsQ.data ?? [] },
+          {
+            name: "scope", label: "Scope", type: "select", required: true, defaultValue: "line",
+            options: [
+              { value: "line", label: "Line" }, { value: "invoice", label: "Invoice" },
+              { value: "product", label: "Product" }, { value: "category", label: "Category" },
+              { value: "brand", label: "Brand" }, { value: "customer", label: "Customer" },
+              { value: "supplier", label: "Supplier" }, { value: "seasonal", label: "Seasonal" },
+              { value: "loyalty", label: "Loyalty" }, { value: "coupon", label: "Coupon" },
+            ],
+          },
+          {
+            name: "calc", label: "Calc", type: "select", required: true, defaultValue: "percent",
+            options: [
+              { value: "percent", label: "Percentage" }, { value: "amount", label: "Fixed amount" },
+              { value: "buy_x_get_y", label: "Buy X get Y" }, { value: "free_item", label: "Free item" },
+              { value: "tier", label: "Tier / volume" },
+            ],
+          },
+          { name: "value", label: "Value", type: "number", required: true, defaultValue: 0 },
+          { name: "min_qty", label: "Min qty", type: "number" },
+          { name: "min_amount", label: "Min amount", type: "number" },
+          { name: "max_amount", label: "Max discount cap", type: "number" },
+          { name: "buy_qty", label: "Buy qty", type: "number" },
+          { name: "get_qty", label: "Get qty", type: "number" },
+          { name: "category_id", label: "Category", type: "select", options: categoriesQ.data ?? [] },
+          { name: "brand_id", label: "Brand", type: "select", options: brandsQ.data ?? [] },
+          { name: "customer_category_id", label: "Customer category", type: "select", options: customerCatsQ.data ?? [] },
+          { name: "priority", label: "Priority", type: "number", defaultValue: 100 },
+          { name: "stackable", label: "Stackable", type: "checkbox" },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Ends at", type: "date" },
+          ...activeSort,
+        ],
+      };
+
+    case "coupon_codes":
+      return {
+        table: "coupon_codes",
+        title: "Coupons",
+        description: "Coupon codes with usage limits, expiry, and per-customer caps.",
+        columns: [
+          { key: "code", label: "Code" }, { key: "scope", label: "Scope" },
+          { key: "usage_limit", label: "Limit" }, { key: "usage_count", label: "Used" },
+          { key: "ends_at", label: "Expires" }, yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true, placeholder: "SUMMER25" },
+          { name: "promotion_id", label: "Promotion", type: "select", options: promotionsQ.data ?? [] },
+          {
+            name: "scope", label: "Scope", type: "select", required: true, defaultValue: "multi_use",
+            options: [
+              { value: "single_use", label: "Single use" }, { value: "multi_use", label: "Multi use" },
+              { value: "per_customer", label: "Per customer" },
+            ],
+          },
+          { name: "usage_limit", label: "Usage limit", type: "number" },
+          { name: "per_customer_limit", label: "Per-customer limit", type: "number" },
+          { name: "min_amount", label: "Min order amount", type: "number" },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Expires at", type: "date" },
+          ...activeSort,
+        ],
+      };
+
+    case "tax_groups":
+      return {
+        table: "tax_groups",
+        title: "Tax Groups",
+        description: "Group multiple tax rates (e.g. VAT + city tax) applied together.",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "tax_kind", label: "Kind" }, { key: "direction", label: "Direction" },
+          yesNoCol("is_compound"), yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          { name: "description", label: "Description", type: "textarea" },
+          {
+            name: "tax_kind", label: "Kind", type: "select", required: true, defaultValue: "vat",
+            options: [
+              { value: "vat", label: "VAT" }, { value: "gst", label: "GST" },
+              { value: "sales", label: "Sales tax" }, { value: "purchase", label: "Purchase tax" },
+              { value: "service", label: "Service tax" }, { value: "excise", label: "Excise" },
+              { value: "withholding", label: "Withholding" }, { value: "custom", label: "Custom" },
+            ],
+          },
+          {
+            name: "direction", label: "Direction", type: "select", required: true, defaultValue: "exclusive",
+            options: [
+              { value: "exclusive", label: "Tax-exclusive" }, { value: "inclusive", label: "Tax-inclusive" },
+            ],
+          },
+          { name: "is_compound", label: "Compound", type: "checkbox", placeholder: "Apply on top of prior taxes" },
+          ...activeSort,
+        ],
+      };
+
+    case "tax_jurisdictions":
+      return {
+        table: "tax_jurisdictions",
+        title: "Tax Jurisdictions",
+        description: "Geographic scope for tax rules (country, state, city, or custom zone).",
+        columns: [
+          { key: "code", label: "Code" }, { key: "name", label: "Name" },
+          { key: "level", label: "Level" }, { key: "priority", label: "Priority" }, yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "code", label: "Code", type: "text", required: true },
+          { name: "name", label: "Name", type: "text", required: true },
+          {
+            name: "level", label: "Level", type: "select", required: true, defaultValue: "country",
+            options: [
+              { value: "country", label: "Country" }, { value: "state", label: "State/Province" },
+              { value: "city", label: "City" }, { value: "zone", label: "Zone" }, { value: "custom", label: "Custom" },
+            ],
+          },
+          { name: "postal_code_pattern", label: "Postal code pattern", type: "text", placeholder: "e.g. 100* or 12345" },
+          { name: "tax_group_id", label: "Tax group", type: "select", options: taxGroupsQ.data ?? [] },
+          { name: "priority", label: "Priority", type: "number", defaultValue: 100 },
+          ...activeSort,
+        ],
+      };
+
+    case "tax_exemptions":
+      return {
+        table: "tax_exemptions",
+        title: "Tax Exemptions",
+        description: "Exempt specific customers, products, or categories from tax.",
+        columns: [
+          { key: "certificate_number", label: "Certificate" }, { key: "reason", label: "Reason" },
+          { key: "starts_at", label: "Starts" }, { key: "ends_at", label: "Ends" },
+          yesNoCol("is_active"),
+        ],
+        fields: [
+          { name: "certificate_number", label: "Certificate #", type: "text" },
+          { name: "reason", label: "Reason", type: "textarea" },
+          { name: "tax_group_id", label: "Tax group", type: "select", options: taxGroupsQ.data ?? [] },
+          { name: "tax_rate_id", label: "Tax rate", type: "select", options: taxRatesQ.data ?? [] },
+          { name: "category_id", label: "Product category", type: "select", options: categoriesQ.data ?? [] },
+          { name: "starts_at", label: "Starts at", type: "date" },
+          { name: "ends_at", label: "Ends at", type: "date" },
           ...activeSort,
         ],
       };
