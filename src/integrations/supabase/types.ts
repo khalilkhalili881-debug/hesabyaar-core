@@ -1002,6 +1002,7 @@ export type Database = {
           product_id: string | null
           promotion_id: string | null
           scope: Database["public"]["Enums"]["coupon_scope"]
+          sort_order: number | null
           starts_at: string | null
           updated_at: string
           updated_by: string | null
@@ -1024,6 +1025,7 @@ export type Database = {
           product_id?: string | null
           promotion_id?: string | null
           scope?: Database["public"]["Enums"]["coupon_scope"]
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -1046,6 +1048,7 @@ export type Database = {
           product_id?: string | null
           promotion_id?: string | null
           scope?: Database["public"]["Enums"]["coupon_scope"]
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -1488,6 +1491,7 @@ export type Database = {
           is_active: boolean
           metadata: Json | null
           name: string
+          sort_order: number | null
           starts_at: string | null
           updated_at: string
           updated_by: string | null
@@ -1505,6 +1509,7 @@ export type Database = {
           is_active?: boolean
           metadata?: Json | null
           name: string
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -1522,6 +1527,7 @@ export type Database = {
           is_active?: boolean
           metadata?: Json | null
           name?: string
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -1632,6 +1638,7 @@ export type Database = {
           product_id: string | null
           promotion_id: string | null
           scope: Database["public"]["Enums"]["discount_scope"]
+          sort_order: number | null
           stackable: boolean
           starts_at: string | null
           updated_at: string
@@ -1665,6 +1672,7 @@ export type Database = {
           product_id?: string | null
           promotion_id?: string | null
           scope: Database["public"]["Enums"]["discount_scope"]
+          sort_order?: number | null
           stackable?: boolean
           starts_at?: string | null
           updated_at?: string
@@ -1698,6 +1706,7 @@ export type Database = {
           product_id?: string | null
           promotion_id?: string | null
           scope?: Database["public"]["Enums"]["discount_scope"]
+          sort_order?: number | null
           stackable?: boolean
           starts_at?: string | null
           updated_at?: string
@@ -3952,6 +3961,7 @@ export type Database = {
           priority: number
           product_id: string | null
           rule_type: Database["public"]["Enums"]["price_rule_type"]
+          sort_order: number | null
           starts_at: string | null
           updated_at: string
           updated_by: string | null
@@ -3982,6 +3992,7 @@ export type Database = {
           priority?: number
           product_id?: string | null
           rule_type: Database["public"]["Enums"]["price_rule_type"]
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -4012,6 +4023,7 @@ export type Database = {
           priority?: number
           product_id?: string | null
           rule_type?: Database["public"]["Enums"]["price_rule_type"]
+          sort_order?: number | null
           starts_at?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -5030,6 +5042,7 @@ export type Database = {
           name: string
           priority: number
           requires_coupon: boolean
+          sort_order: number | null
           stackable: boolean
           starts_at: string | null
           status: Database["public"]["Enums"]["promotion_status"]
@@ -5054,6 +5067,7 @@ export type Database = {
           name: string
           priority?: number
           requires_coupon?: boolean
+          sort_order?: number | null
           stackable?: boolean
           starts_at?: string | null
           status?: Database["public"]["Enums"]["promotion_status"]
@@ -5078,6 +5092,7 @@ export type Database = {
           name?: string
           priority?: number
           requires_coupon?: boolean
+          sort_order?: number | null
           stackable?: boolean
           starts_at?: string | null
           status?: Database["public"]["Enums"]["promotion_status"]
@@ -6064,6 +6079,7 @@ export type Database = {
           partner_id: string | null
           product_id: string | null
           reason: string | null
+          sort_order: number | null
           starts_at: string | null
           tax_group_id: string | null
           tax_rate_id: string | null
@@ -6083,6 +6099,7 @@ export type Database = {
           partner_id?: string | null
           product_id?: string | null
           reason?: string | null
+          sort_order?: number | null
           starts_at?: string | null
           tax_group_id?: string | null
           tax_rate_id?: string | null
@@ -6102,6 +6119,7 @@ export type Database = {
           partner_id?: string | null
           product_id?: string | null
           reason?: string | null
+          sort_order?: number | null
           starts_at?: string | null
           tax_group_id?: string | null
           tax_rate_id?: string | null
@@ -6276,6 +6294,7 @@ export type Database = {
           name: string
           postal_code_pattern: string | null
           priority: number
+          sort_order: number | null
           state_id: string | null
           tax_group_id: string | null
           updated_at: string
@@ -6295,6 +6314,7 @@ export type Database = {
           name: string
           postal_code_pattern?: string | null
           priority?: number
+          sort_order?: number | null
           state_id?: string | null
           tax_group_id?: string | null
           updated_at?: string
@@ -6314,6 +6334,7 @@ export type Database = {
           name?: string
           postal_code_pattern?: string | null
           priority?: number
+          sort_order?: number | null
           state_id?: string | null
           tax_group_id?: string | null
           updated_at?: string
