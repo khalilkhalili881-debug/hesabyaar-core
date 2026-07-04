@@ -40,6 +40,12 @@ export function useMasterConfig(key: string): MasterDataPageConfig | null {
   const productParentQ = useOptions("product_categories");
   const deptParentQ = useOptions("departments");
   const costParentQ = useOptions("cost_centers");
+  const brandsQ = useOptions("brands");
+  const taxGroupsQ = useOptions("tax_groups");
+  const taxRatesQ = useOptions("tax_rates");
+  const campaignsQ = useOptions("discount_campaigns");
+  const promotionsQ = useOptions("promotions");
+  const customerCatsQ = useOptions("customer_categories");
 
   const yesNoCol = (key: string) => ({
     key, label: "Active",
