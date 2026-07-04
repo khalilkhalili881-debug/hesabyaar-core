@@ -197,13 +197,13 @@ export const reviewPriceApproval = createServerFn({ method: "POST" })
         const patch: Record<string, unknown> = {};
         patch[approval.field] = approval.new_value;
         const { error } = await context.supabase
-          .from("products").update(patch).eq("id", approval.entity_id).eq("company_id", data.companyId);
+          .from("products").update(patch as never).eq("id", approval.entity_id).eq("company_id", data.companyId);
         if (error) throw new Error(error.message);
       } else if (approval.entity === "price_list_item") {
         const patch: Record<string, unknown> = {};
         patch[approval.field] = approval.new_value;
         const { error } = await context.supabase
-          .from("price_list_items").update(patch).eq("id", approval.entity_id).eq("company_id", data.companyId);
+          .from("price_list_items").update(patch as never).eq("id", approval.entity_id).eq("company_id", data.companyId);
         if (error) throw new Error(error.message);
       }
       // Log to history
