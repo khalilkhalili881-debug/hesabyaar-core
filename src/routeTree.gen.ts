@@ -14,11 +14,24 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedTradeIndexRouteImport } from './routes/_authenticated/trade/index'
 import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index'
 import { Route as AuthenticatedPricingIndexRouteImport } from './routes/_authenticated/pricing/index'
 import { Route as AuthenticatedPartnersIndexRouteImport } from './routes/_authenticated/partners/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
 import { Route as AuthenticatedInventoryIndexRouteImport } from './routes/_authenticated/inventory/index'
+import { Route as AuthenticatedTradeSalesReturnsRouteImport } from './routes/_authenticated/trade/sales-returns'
+import { Route as AuthenticatedTradeSalesOrdersRouteImport } from './routes/_authenticated/trade/sales-orders'
+import { Route as AuthenticatedTradeSalesInvoicesRouteImport } from './routes/_authenticated/trade/sales-invoices'
+import { Route as AuthenticatedTradeQuotationsRouteImport } from './routes/_authenticated/trade/quotations'
+import { Route as AuthenticatedTradePurchaseReturnsRouteImport } from './routes/_authenticated/trade/purchase-returns'
+import { Route as AuthenticatedTradePurchaseRequestsRouteImport } from './routes/_authenticated/trade/purchase-requests'
+import { Route as AuthenticatedTradePurchaseOrdersRouteImport } from './routes/_authenticated/trade/purchase-orders'
+import { Route as AuthenticatedTradePurchaseInvoicesRouteImport } from './routes/_authenticated/trade/purchase-invoices'
+import { Route as AuthenticatedTradeGoodsReceiptsRouteImport } from './routes/_authenticated/trade/goods-receipts'
+import { Route as AuthenticatedTradeDeliveryNotesRouteImport } from './routes/_authenticated/trade/delivery-notes'
+import { Route as AuthenticatedTradeDebitNotesRouteImport } from './routes/_authenticated/trade/debit-notes'
+import { Route as AuthenticatedTradeCreditNotesRouteImport } from './routes/_authenticated/trade/credit-notes'
 import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
 import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
@@ -81,6 +94,30 @@ import { Route as AuthenticatedAccountingApprovalQueueRouteImport } from './rout
 import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
 import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
 import { Route as AuthenticatedInventoryTransactionsIndexRouteImport } from './routes/_authenticated/inventory/transactions.index'
+import { Route as AuthenticatedTradeSalesReturnsNewRouteImport } from './routes/_authenticated/trade/sales-returns.new'
+import { Route as AuthenticatedTradeSalesReturnsIdRouteImport } from './routes/_authenticated/trade/sales-returns.$id'
+import { Route as AuthenticatedTradeSalesOrdersNewRouteImport } from './routes/_authenticated/trade/sales-orders.new'
+import { Route as AuthenticatedTradeSalesOrdersIdRouteImport } from './routes/_authenticated/trade/sales-orders.$id'
+import { Route as AuthenticatedTradeSalesInvoicesNewRouteImport } from './routes/_authenticated/trade/sales-invoices.new'
+import { Route as AuthenticatedTradeSalesInvoicesIdRouteImport } from './routes/_authenticated/trade/sales-invoices.$id'
+import { Route as AuthenticatedTradeQuotationsNewRouteImport } from './routes/_authenticated/trade/quotations.new'
+import { Route as AuthenticatedTradeQuotationsIdRouteImport } from './routes/_authenticated/trade/quotations.$id'
+import { Route as AuthenticatedTradePurchaseReturnsNewRouteImport } from './routes/_authenticated/trade/purchase-returns.new'
+import { Route as AuthenticatedTradePurchaseReturnsIdRouteImport } from './routes/_authenticated/trade/purchase-returns.$id'
+import { Route as AuthenticatedTradePurchaseRequestsNewRouteImport } from './routes/_authenticated/trade/purchase-requests.new'
+import { Route as AuthenticatedTradePurchaseRequestsIdRouteImport } from './routes/_authenticated/trade/purchase-requests.$id'
+import { Route as AuthenticatedTradePurchaseOrdersNewRouteImport } from './routes/_authenticated/trade/purchase-orders.new'
+import { Route as AuthenticatedTradePurchaseOrdersIdRouteImport } from './routes/_authenticated/trade/purchase-orders.$id'
+import { Route as AuthenticatedTradePurchaseInvoicesNewRouteImport } from './routes/_authenticated/trade/purchase-invoices.new'
+import { Route as AuthenticatedTradePurchaseInvoicesIdRouteImport } from './routes/_authenticated/trade/purchase-invoices.$id'
+import { Route as AuthenticatedTradeGoodsReceiptsNewRouteImport } from './routes/_authenticated/trade/goods-receipts.new'
+import { Route as AuthenticatedTradeGoodsReceiptsIdRouteImport } from './routes/_authenticated/trade/goods-receipts.$id'
+import { Route as AuthenticatedTradeDeliveryNotesNewRouteImport } from './routes/_authenticated/trade/delivery-notes.new'
+import { Route as AuthenticatedTradeDeliveryNotesIdRouteImport } from './routes/_authenticated/trade/delivery-notes.$id'
+import { Route as AuthenticatedTradeDebitNotesNewRouteImport } from './routes/_authenticated/trade/debit-notes.new'
+import { Route as AuthenticatedTradeDebitNotesIdRouteImport } from './routes/_authenticated/trade/debit-notes.$id'
+import { Route as AuthenticatedTradeCreditNotesNewRouteImport } from './routes/_authenticated/trade/credit-notes.new'
+import { Route as AuthenticatedTradeCreditNotesIdRouteImport } from './routes/_authenticated/trade/credit-notes.$id'
 import { Route as AuthenticatedPricingPriceListsIdRouteImport } from './routes/_authenticated/pricing/price-lists.$id'
 import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
 import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
@@ -111,6 +148,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTradeIndexRoute = AuthenticatedTradeIndexRouteImport.update({
+  id: '/trade/',
+  path: '/trade/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProductsIndexRoute =
   AuthenticatedProductsIndexRouteImport.update({
     id: '/products/',
@@ -139,6 +181,78 @@ const AuthenticatedInventoryIndexRoute =
   AuthenticatedInventoryIndexRouteImport.update({
     id: '/inventory/',
     path: '/inventory/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeSalesReturnsRoute =
+  AuthenticatedTradeSalesReturnsRouteImport.update({
+    id: '/trade/sales-returns',
+    path: '/trade/sales-returns',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeSalesOrdersRoute =
+  AuthenticatedTradeSalesOrdersRouteImport.update({
+    id: '/trade/sales-orders',
+    path: '/trade/sales-orders',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeSalesInvoicesRoute =
+  AuthenticatedTradeSalesInvoicesRouteImport.update({
+    id: '/trade/sales-invoices',
+    path: '/trade/sales-invoices',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeQuotationsRoute =
+  AuthenticatedTradeQuotationsRouteImport.update({
+    id: '/trade/quotations',
+    path: '/trade/quotations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradePurchaseReturnsRoute =
+  AuthenticatedTradePurchaseReturnsRouteImport.update({
+    id: '/trade/purchase-returns',
+    path: '/trade/purchase-returns',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradePurchaseRequestsRoute =
+  AuthenticatedTradePurchaseRequestsRouteImport.update({
+    id: '/trade/purchase-requests',
+    path: '/trade/purchase-requests',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradePurchaseOrdersRoute =
+  AuthenticatedTradePurchaseOrdersRouteImport.update({
+    id: '/trade/purchase-orders',
+    path: '/trade/purchase-orders',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradePurchaseInvoicesRoute =
+  AuthenticatedTradePurchaseInvoicesRouteImport.update({
+    id: '/trade/purchase-invoices',
+    path: '/trade/purchase-invoices',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeGoodsReceiptsRoute =
+  AuthenticatedTradeGoodsReceiptsRouteImport.update({
+    id: '/trade/goods-receipts',
+    path: '/trade/goods-receipts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeDeliveryNotesRoute =
+  AuthenticatedTradeDeliveryNotesRouteImport.update({
+    id: '/trade/delivery-notes',
+    path: '/trade/delivery-notes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeDebitNotesRoute =
+  AuthenticatedTradeDebitNotesRouteImport.update({
+    id: '/trade/debit-notes',
+    path: '/trade/debit-notes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTradeCreditNotesRoute =
+  AuthenticatedTradeCreditNotesRouteImport.update({
+    id: '/trade/credit-notes',
+    path: '/trade/credit-notes',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProductsNewRoute =
@@ -511,6 +625,150 @@ const AuthenticatedInventoryTransactionsIndexRoute =
     path: '/inventory/transactions/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTradeSalesReturnsNewRoute =
+  AuthenticatedTradeSalesReturnsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeSalesReturnsRoute,
+  } as any)
+const AuthenticatedTradeSalesReturnsIdRoute =
+  AuthenticatedTradeSalesReturnsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeSalesReturnsRoute,
+  } as any)
+const AuthenticatedTradeSalesOrdersNewRoute =
+  AuthenticatedTradeSalesOrdersNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeSalesOrdersRoute,
+  } as any)
+const AuthenticatedTradeSalesOrdersIdRoute =
+  AuthenticatedTradeSalesOrdersIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeSalesOrdersRoute,
+  } as any)
+const AuthenticatedTradeSalesInvoicesNewRoute =
+  AuthenticatedTradeSalesInvoicesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeSalesInvoicesRoute,
+  } as any)
+const AuthenticatedTradeSalesInvoicesIdRoute =
+  AuthenticatedTradeSalesInvoicesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeSalesInvoicesRoute,
+  } as any)
+const AuthenticatedTradeQuotationsNewRoute =
+  AuthenticatedTradeQuotationsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeQuotationsRoute,
+  } as any)
+const AuthenticatedTradeQuotationsIdRoute =
+  AuthenticatedTradeQuotationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeQuotationsRoute,
+  } as any)
+const AuthenticatedTradePurchaseReturnsNewRoute =
+  AuthenticatedTradePurchaseReturnsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradePurchaseReturnsRoute,
+  } as any)
+const AuthenticatedTradePurchaseReturnsIdRoute =
+  AuthenticatedTradePurchaseReturnsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradePurchaseReturnsRoute,
+  } as any)
+const AuthenticatedTradePurchaseRequestsNewRoute =
+  AuthenticatedTradePurchaseRequestsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradePurchaseRequestsRoute,
+  } as any)
+const AuthenticatedTradePurchaseRequestsIdRoute =
+  AuthenticatedTradePurchaseRequestsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradePurchaseRequestsRoute,
+  } as any)
+const AuthenticatedTradePurchaseOrdersNewRoute =
+  AuthenticatedTradePurchaseOrdersNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradePurchaseOrdersRoute,
+  } as any)
+const AuthenticatedTradePurchaseOrdersIdRoute =
+  AuthenticatedTradePurchaseOrdersIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradePurchaseOrdersRoute,
+  } as any)
+const AuthenticatedTradePurchaseInvoicesNewRoute =
+  AuthenticatedTradePurchaseInvoicesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradePurchaseInvoicesRoute,
+  } as any)
+const AuthenticatedTradePurchaseInvoicesIdRoute =
+  AuthenticatedTradePurchaseInvoicesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradePurchaseInvoicesRoute,
+  } as any)
+const AuthenticatedTradeGoodsReceiptsNewRoute =
+  AuthenticatedTradeGoodsReceiptsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeGoodsReceiptsRoute,
+  } as any)
+const AuthenticatedTradeGoodsReceiptsIdRoute =
+  AuthenticatedTradeGoodsReceiptsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeGoodsReceiptsRoute,
+  } as any)
+const AuthenticatedTradeDeliveryNotesNewRoute =
+  AuthenticatedTradeDeliveryNotesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeDeliveryNotesRoute,
+  } as any)
+const AuthenticatedTradeDeliveryNotesIdRoute =
+  AuthenticatedTradeDeliveryNotesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeDeliveryNotesRoute,
+  } as any)
+const AuthenticatedTradeDebitNotesNewRoute =
+  AuthenticatedTradeDebitNotesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeDebitNotesRoute,
+  } as any)
+const AuthenticatedTradeDebitNotesIdRoute =
+  AuthenticatedTradeDebitNotesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeDebitNotesRoute,
+  } as any)
+const AuthenticatedTradeCreditNotesNewRoute =
+  AuthenticatedTradeCreditNotesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTradeCreditNotesRoute,
+  } as any)
+const AuthenticatedTradeCreditNotesIdRoute =
+  AuthenticatedTradeCreditNotesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTradeCreditNotesRoute,
+  } as any)
 const AuthenticatedPricingPriceListsIdRoute =
   AuthenticatedPricingPriceListsIdRouteImport.update({
     id: '/pricing/price-lists/$id',
@@ -608,16 +866,53 @@ export interface FileRoutesByFullPath {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
+  '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
+  '/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
+  '/trade/goods-receipts': typeof AuthenticatedTradeGoodsReceiptsRouteWithChildren
+  '/trade/purchase-invoices': typeof AuthenticatedTradePurchaseInvoicesRouteWithChildren
+  '/trade/purchase-orders': typeof AuthenticatedTradePurchaseOrdersRouteWithChildren
+  '/trade/purchase-requests': typeof AuthenticatedTradePurchaseRequestsRouteWithChildren
+  '/trade/purchase-returns': typeof AuthenticatedTradePurchaseReturnsRouteWithChildren
+  '/trade/quotations': typeof AuthenticatedTradeQuotationsRouteWithChildren
+  '/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
+  '/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
+  '/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
   '/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/partners/': typeof AuthenticatedPartnersIndexRoute
   '/pricing/': typeof AuthenticatedPricingIndexRoute
   '/products/': typeof AuthenticatedProductsIndexRoute
+  '/trade/': typeof AuthenticatedTradeIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
+  '/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
+  '/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
+  '/trade/debit-notes/new': typeof AuthenticatedTradeDebitNotesNewRoute
+  '/trade/delivery-notes/$id': typeof AuthenticatedTradeDeliveryNotesIdRoute
+  '/trade/delivery-notes/new': typeof AuthenticatedTradeDeliveryNotesNewRoute
+  '/trade/goods-receipts/$id': typeof AuthenticatedTradeGoodsReceiptsIdRoute
+  '/trade/goods-receipts/new': typeof AuthenticatedTradeGoodsReceiptsNewRoute
+  '/trade/purchase-invoices/$id': typeof AuthenticatedTradePurchaseInvoicesIdRoute
+  '/trade/purchase-invoices/new': typeof AuthenticatedTradePurchaseInvoicesNewRoute
+  '/trade/purchase-orders/$id': typeof AuthenticatedTradePurchaseOrdersIdRoute
+  '/trade/purchase-orders/new': typeof AuthenticatedTradePurchaseOrdersNewRoute
+  '/trade/purchase-requests/$id': typeof AuthenticatedTradePurchaseRequestsIdRoute
+  '/trade/purchase-requests/new': typeof AuthenticatedTradePurchaseRequestsNewRoute
+  '/trade/purchase-returns/$id': typeof AuthenticatedTradePurchaseReturnsIdRoute
+  '/trade/purchase-returns/new': typeof AuthenticatedTradePurchaseReturnsNewRoute
+  '/trade/quotations/$id': typeof AuthenticatedTradeQuotationsIdRoute
+  '/trade/quotations/new': typeof AuthenticatedTradeQuotationsNewRoute
+  '/trade/sales-invoices/$id': typeof AuthenticatedTradeSalesInvoicesIdRoute
+  '/trade/sales-invoices/new': typeof AuthenticatedTradeSalesInvoicesNewRoute
+  '/trade/sales-orders/$id': typeof AuthenticatedTradeSalesOrdersIdRoute
+  '/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
+  '/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
+  '/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
   '/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -686,16 +981,53 @@ export interface FileRoutesByTo {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
+  '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
+  '/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
+  '/trade/goods-receipts': typeof AuthenticatedTradeGoodsReceiptsRouteWithChildren
+  '/trade/purchase-invoices': typeof AuthenticatedTradePurchaseInvoicesRouteWithChildren
+  '/trade/purchase-orders': typeof AuthenticatedTradePurchaseOrdersRouteWithChildren
+  '/trade/purchase-requests': typeof AuthenticatedTradePurchaseRequestsRouteWithChildren
+  '/trade/purchase-returns': typeof AuthenticatedTradePurchaseReturnsRouteWithChildren
+  '/trade/quotations': typeof AuthenticatedTradeQuotationsRouteWithChildren
+  '/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
+  '/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
+  '/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
   '/inventory': typeof AuthenticatedInventoryIndexRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/partners': typeof AuthenticatedPartnersIndexRoute
   '/pricing': typeof AuthenticatedPricingIndexRoute
   '/products': typeof AuthenticatedProductsIndexRoute
+  '/trade': typeof AuthenticatedTradeIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
+  '/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
+  '/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
+  '/trade/debit-notes/new': typeof AuthenticatedTradeDebitNotesNewRoute
+  '/trade/delivery-notes/$id': typeof AuthenticatedTradeDeliveryNotesIdRoute
+  '/trade/delivery-notes/new': typeof AuthenticatedTradeDeliveryNotesNewRoute
+  '/trade/goods-receipts/$id': typeof AuthenticatedTradeGoodsReceiptsIdRoute
+  '/trade/goods-receipts/new': typeof AuthenticatedTradeGoodsReceiptsNewRoute
+  '/trade/purchase-invoices/$id': typeof AuthenticatedTradePurchaseInvoicesIdRoute
+  '/trade/purchase-invoices/new': typeof AuthenticatedTradePurchaseInvoicesNewRoute
+  '/trade/purchase-orders/$id': typeof AuthenticatedTradePurchaseOrdersIdRoute
+  '/trade/purchase-orders/new': typeof AuthenticatedTradePurchaseOrdersNewRoute
+  '/trade/purchase-requests/$id': typeof AuthenticatedTradePurchaseRequestsIdRoute
+  '/trade/purchase-requests/new': typeof AuthenticatedTradePurchaseRequestsNewRoute
+  '/trade/purchase-returns/$id': typeof AuthenticatedTradePurchaseReturnsIdRoute
+  '/trade/purchase-returns/new': typeof AuthenticatedTradePurchaseReturnsNewRoute
+  '/trade/quotations/$id': typeof AuthenticatedTradeQuotationsIdRoute
+  '/trade/quotations/new': typeof AuthenticatedTradeQuotationsNewRoute
+  '/trade/sales-invoices/$id': typeof AuthenticatedTradeSalesInvoicesIdRoute
+  '/trade/sales-invoices/new': typeof AuthenticatedTradeSalesInvoicesNewRoute
+  '/trade/sales-orders/$id': typeof AuthenticatedTradeSalesOrdersIdRoute
+  '/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
+  '/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
+  '/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
   '/inventory/transactions': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesById {
@@ -766,16 +1098,53 @@ export interface FileRoutesById {
   '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
+  '/_authenticated/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
+  '/_authenticated/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
+  '/_authenticated/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
+  '/_authenticated/trade/goods-receipts': typeof AuthenticatedTradeGoodsReceiptsRouteWithChildren
+  '/_authenticated/trade/purchase-invoices': typeof AuthenticatedTradePurchaseInvoicesRouteWithChildren
+  '/_authenticated/trade/purchase-orders': typeof AuthenticatedTradePurchaseOrdersRouteWithChildren
+  '/_authenticated/trade/purchase-requests': typeof AuthenticatedTradePurchaseRequestsRouteWithChildren
+  '/_authenticated/trade/purchase-returns': typeof AuthenticatedTradePurchaseReturnsRouteWithChildren
+  '/_authenticated/trade/quotations': typeof AuthenticatedTradeQuotationsRouteWithChildren
+  '/_authenticated/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
+  '/_authenticated/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
+  '/_authenticated/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
   '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/partners/': typeof AuthenticatedPartnersIndexRoute
   '/_authenticated/pricing/': typeof AuthenticatedPricingIndexRoute
   '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
+  '/_authenticated/trade/': typeof AuthenticatedTradeIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/_authenticated/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/_authenticated/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
+  '/_authenticated/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
+  '/_authenticated/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
+  '/_authenticated/trade/debit-notes/new': typeof AuthenticatedTradeDebitNotesNewRoute
+  '/_authenticated/trade/delivery-notes/$id': typeof AuthenticatedTradeDeliveryNotesIdRoute
+  '/_authenticated/trade/delivery-notes/new': typeof AuthenticatedTradeDeliveryNotesNewRoute
+  '/_authenticated/trade/goods-receipts/$id': typeof AuthenticatedTradeGoodsReceiptsIdRoute
+  '/_authenticated/trade/goods-receipts/new': typeof AuthenticatedTradeGoodsReceiptsNewRoute
+  '/_authenticated/trade/purchase-invoices/$id': typeof AuthenticatedTradePurchaseInvoicesIdRoute
+  '/_authenticated/trade/purchase-invoices/new': typeof AuthenticatedTradePurchaseInvoicesNewRoute
+  '/_authenticated/trade/purchase-orders/$id': typeof AuthenticatedTradePurchaseOrdersIdRoute
+  '/_authenticated/trade/purchase-orders/new': typeof AuthenticatedTradePurchaseOrdersNewRoute
+  '/_authenticated/trade/purchase-requests/$id': typeof AuthenticatedTradePurchaseRequestsIdRoute
+  '/_authenticated/trade/purchase-requests/new': typeof AuthenticatedTradePurchaseRequestsNewRoute
+  '/_authenticated/trade/purchase-returns/$id': typeof AuthenticatedTradePurchaseReturnsIdRoute
+  '/_authenticated/trade/purchase-returns/new': typeof AuthenticatedTradePurchaseReturnsNewRoute
+  '/_authenticated/trade/quotations/$id': typeof AuthenticatedTradeQuotationsIdRoute
+  '/_authenticated/trade/quotations/new': typeof AuthenticatedTradeQuotationsNewRoute
+  '/_authenticated/trade/sales-invoices/$id': typeof AuthenticatedTradeSalesInvoicesIdRoute
+  '/_authenticated/trade/sales-invoices/new': typeof AuthenticatedTradeSalesInvoicesNewRoute
+  '/_authenticated/trade/sales-orders/$id': typeof AuthenticatedTradeSalesOrdersIdRoute
+  '/_authenticated/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
+  '/_authenticated/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
+  '/_authenticated/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
   '/_authenticated/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRouteTypes {
@@ -846,16 +1215,53 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/trade/credit-notes'
+    | '/trade/debit-notes'
+    | '/trade/delivery-notes'
+    | '/trade/goods-receipts'
+    | '/trade/purchase-invoices'
+    | '/trade/purchase-orders'
+    | '/trade/purchase-requests'
+    | '/trade/purchase-returns'
+    | '/trade/quotations'
+    | '/trade/sales-invoices'
+    | '/trade/sales-orders'
+    | '/trade/sales-returns'
     | '/inventory/'
     | '/master-data/'
     | '/partners/'
     | '/pricing/'
     | '/products/'
+    | '/trade/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
+    | '/trade/credit-notes/$id'
+    | '/trade/credit-notes/new'
+    | '/trade/debit-notes/$id'
+    | '/trade/debit-notes/new'
+    | '/trade/delivery-notes/$id'
+    | '/trade/delivery-notes/new'
+    | '/trade/goods-receipts/$id'
+    | '/trade/goods-receipts/new'
+    | '/trade/purchase-invoices/$id'
+    | '/trade/purchase-invoices/new'
+    | '/trade/purchase-orders/$id'
+    | '/trade/purchase-orders/new'
+    | '/trade/purchase-requests/$id'
+    | '/trade/purchase-requests/new'
+    | '/trade/purchase-returns/$id'
+    | '/trade/purchase-returns/new'
+    | '/trade/quotations/$id'
+    | '/trade/quotations/new'
+    | '/trade/sales-invoices/$id'
+    | '/trade/sales-invoices/new'
+    | '/trade/sales-orders/$id'
+    | '/trade/sales-orders/new'
+    | '/trade/sales-returns/$id'
+    | '/trade/sales-returns/new'
     | '/inventory/transactions/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -924,16 +1330,53 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/trade/credit-notes'
+    | '/trade/debit-notes'
+    | '/trade/delivery-notes'
+    | '/trade/goods-receipts'
+    | '/trade/purchase-invoices'
+    | '/trade/purchase-orders'
+    | '/trade/purchase-requests'
+    | '/trade/purchase-returns'
+    | '/trade/quotations'
+    | '/trade/sales-invoices'
+    | '/trade/sales-orders'
+    | '/trade/sales-returns'
     | '/inventory'
     | '/master-data'
     | '/partners'
     | '/pricing'
     | '/products'
+    | '/trade'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
+    | '/trade/credit-notes/$id'
+    | '/trade/credit-notes/new'
+    | '/trade/debit-notes/$id'
+    | '/trade/debit-notes/new'
+    | '/trade/delivery-notes/$id'
+    | '/trade/delivery-notes/new'
+    | '/trade/goods-receipts/$id'
+    | '/trade/goods-receipts/new'
+    | '/trade/purchase-invoices/$id'
+    | '/trade/purchase-invoices/new'
+    | '/trade/purchase-orders/$id'
+    | '/trade/purchase-orders/new'
+    | '/trade/purchase-requests/$id'
+    | '/trade/purchase-requests/new'
+    | '/trade/purchase-returns/$id'
+    | '/trade/purchase-returns/new'
+    | '/trade/quotations/$id'
+    | '/trade/quotations/new'
+    | '/trade/sales-invoices/$id'
+    | '/trade/sales-invoices/new'
+    | '/trade/sales-orders/$id'
+    | '/trade/sales-orders/new'
+    | '/trade/sales-returns/$id'
+    | '/trade/sales-returns/new'
     | '/inventory/transactions'
   id:
     | '__root__'
@@ -1003,16 +1446,53 @@ export interface FileRouteTypes {
     | '/_authenticated/products/barcodes'
     | '/_authenticated/products/dashboard'
     | '/_authenticated/products/new'
+    | '/_authenticated/trade/credit-notes'
+    | '/_authenticated/trade/debit-notes'
+    | '/_authenticated/trade/delivery-notes'
+    | '/_authenticated/trade/goods-receipts'
+    | '/_authenticated/trade/purchase-invoices'
+    | '/_authenticated/trade/purchase-orders'
+    | '/_authenticated/trade/purchase-requests'
+    | '/_authenticated/trade/purchase-returns'
+    | '/_authenticated/trade/quotations'
+    | '/_authenticated/trade/sales-invoices'
+    | '/_authenticated/trade/sales-orders'
+    | '/_authenticated/trade/sales-returns'
     | '/_authenticated/inventory/'
     | '/_authenticated/master-data/'
     | '/_authenticated/partners/'
     | '/_authenticated/pricing/'
     | '/_authenticated/products/'
+    | '/_authenticated/trade/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
     | '/_authenticated/inventory/transactions/$id'
     | '/_authenticated/inventory/transactions/new'
     | '/_authenticated/pricing/price-lists/$id'
+    | '/_authenticated/trade/credit-notes/$id'
+    | '/_authenticated/trade/credit-notes/new'
+    | '/_authenticated/trade/debit-notes/$id'
+    | '/_authenticated/trade/debit-notes/new'
+    | '/_authenticated/trade/delivery-notes/$id'
+    | '/_authenticated/trade/delivery-notes/new'
+    | '/_authenticated/trade/goods-receipts/$id'
+    | '/_authenticated/trade/goods-receipts/new'
+    | '/_authenticated/trade/purchase-invoices/$id'
+    | '/_authenticated/trade/purchase-invoices/new'
+    | '/_authenticated/trade/purchase-orders/$id'
+    | '/_authenticated/trade/purchase-orders/new'
+    | '/_authenticated/trade/purchase-requests/$id'
+    | '/_authenticated/trade/purchase-requests/new'
+    | '/_authenticated/trade/purchase-returns/$id'
+    | '/_authenticated/trade/purchase-returns/new'
+    | '/_authenticated/trade/quotations/$id'
+    | '/_authenticated/trade/quotations/new'
+    | '/_authenticated/trade/sales-invoices/$id'
+    | '/_authenticated/trade/sales-invoices/new'
+    | '/_authenticated/trade/sales-orders/$id'
+    | '/_authenticated/trade/sales-orders/new'
+    | '/_authenticated/trade/sales-returns/$id'
+    | '/_authenticated/trade/sales-returns/new'
     | '/_authenticated/inventory/transactions/'
   fileRoutesById: FileRoutesById
 }
@@ -1059,6 +1539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/trade/': {
+      id: '/_authenticated/trade/'
+      path: '/trade'
+      fullPath: '/trade/'
+      preLoaderRoute: typeof AuthenticatedTradeIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/products/': {
       id: '/_authenticated/products/'
       path: '/products'
@@ -1092,6 +1579,90 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory/'
       preLoaderRoute: typeof AuthenticatedInventoryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/sales-returns': {
+      id: '/_authenticated/trade/sales-returns'
+      path: '/trade/sales-returns'
+      fullPath: '/trade/sales-returns'
+      preLoaderRoute: typeof AuthenticatedTradeSalesReturnsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/sales-orders': {
+      id: '/_authenticated/trade/sales-orders'
+      path: '/trade/sales-orders'
+      fullPath: '/trade/sales-orders'
+      preLoaderRoute: typeof AuthenticatedTradeSalesOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/sales-invoices': {
+      id: '/_authenticated/trade/sales-invoices'
+      path: '/trade/sales-invoices'
+      fullPath: '/trade/sales-invoices'
+      preLoaderRoute: typeof AuthenticatedTradeSalesInvoicesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/quotations': {
+      id: '/_authenticated/trade/quotations'
+      path: '/trade/quotations'
+      fullPath: '/trade/quotations'
+      preLoaderRoute: typeof AuthenticatedTradeQuotationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/purchase-returns': {
+      id: '/_authenticated/trade/purchase-returns'
+      path: '/trade/purchase-returns'
+      fullPath: '/trade/purchase-returns'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseReturnsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/purchase-requests': {
+      id: '/_authenticated/trade/purchase-requests'
+      path: '/trade/purchase-requests'
+      fullPath: '/trade/purchase-requests'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseRequestsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/purchase-orders': {
+      id: '/_authenticated/trade/purchase-orders'
+      path: '/trade/purchase-orders'
+      fullPath: '/trade/purchase-orders'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/purchase-invoices': {
+      id: '/_authenticated/trade/purchase-invoices'
+      path: '/trade/purchase-invoices'
+      fullPath: '/trade/purchase-invoices'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseInvoicesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/goods-receipts': {
+      id: '/_authenticated/trade/goods-receipts'
+      path: '/trade/goods-receipts'
+      fullPath: '/trade/goods-receipts'
+      preLoaderRoute: typeof AuthenticatedTradeGoodsReceiptsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/delivery-notes': {
+      id: '/_authenticated/trade/delivery-notes'
+      path: '/trade/delivery-notes'
+      fullPath: '/trade/delivery-notes'
+      preLoaderRoute: typeof AuthenticatedTradeDeliveryNotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/debit-notes': {
+      id: '/_authenticated/trade/debit-notes'
+      path: '/trade/debit-notes'
+      fullPath: '/trade/debit-notes'
+      preLoaderRoute: typeof AuthenticatedTradeDebitNotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trade/credit-notes': {
+      id: '/_authenticated/trade/credit-notes'
+      path: '/trade/credit-notes'
+      fullPath: '/trade/credit-notes'
+      preLoaderRoute: typeof AuthenticatedTradeCreditNotesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products/new': {
@@ -1528,6 +2099,174 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryTransactionsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/trade/sales-returns/new': {
+      id: '/_authenticated/trade/sales-returns/new'
+      path: '/new'
+      fullPath: '/trade/sales-returns/new'
+      preLoaderRoute: typeof AuthenticatedTradeSalesReturnsNewRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesReturnsRoute
+    }
+    '/_authenticated/trade/sales-returns/$id': {
+      id: '/_authenticated/trade/sales-returns/$id'
+      path: '/$id'
+      fullPath: '/trade/sales-returns/$id'
+      preLoaderRoute: typeof AuthenticatedTradeSalesReturnsIdRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesReturnsRoute
+    }
+    '/_authenticated/trade/sales-orders/new': {
+      id: '/_authenticated/trade/sales-orders/new'
+      path: '/new'
+      fullPath: '/trade/sales-orders/new'
+      preLoaderRoute: typeof AuthenticatedTradeSalesOrdersNewRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesOrdersRoute
+    }
+    '/_authenticated/trade/sales-orders/$id': {
+      id: '/_authenticated/trade/sales-orders/$id'
+      path: '/$id'
+      fullPath: '/trade/sales-orders/$id'
+      preLoaderRoute: typeof AuthenticatedTradeSalesOrdersIdRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesOrdersRoute
+    }
+    '/_authenticated/trade/sales-invoices/new': {
+      id: '/_authenticated/trade/sales-invoices/new'
+      path: '/new'
+      fullPath: '/trade/sales-invoices/new'
+      preLoaderRoute: typeof AuthenticatedTradeSalesInvoicesNewRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesInvoicesRoute
+    }
+    '/_authenticated/trade/sales-invoices/$id': {
+      id: '/_authenticated/trade/sales-invoices/$id'
+      path: '/$id'
+      fullPath: '/trade/sales-invoices/$id'
+      preLoaderRoute: typeof AuthenticatedTradeSalesInvoicesIdRouteImport
+      parentRoute: typeof AuthenticatedTradeSalesInvoicesRoute
+    }
+    '/_authenticated/trade/quotations/new': {
+      id: '/_authenticated/trade/quotations/new'
+      path: '/new'
+      fullPath: '/trade/quotations/new'
+      preLoaderRoute: typeof AuthenticatedTradeQuotationsNewRouteImport
+      parentRoute: typeof AuthenticatedTradeQuotationsRoute
+    }
+    '/_authenticated/trade/quotations/$id': {
+      id: '/_authenticated/trade/quotations/$id'
+      path: '/$id'
+      fullPath: '/trade/quotations/$id'
+      preLoaderRoute: typeof AuthenticatedTradeQuotationsIdRouteImport
+      parentRoute: typeof AuthenticatedTradeQuotationsRoute
+    }
+    '/_authenticated/trade/purchase-returns/new': {
+      id: '/_authenticated/trade/purchase-returns/new'
+      path: '/new'
+      fullPath: '/trade/purchase-returns/new'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseReturnsNewRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseReturnsRoute
+    }
+    '/_authenticated/trade/purchase-returns/$id': {
+      id: '/_authenticated/trade/purchase-returns/$id'
+      path: '/$id'
+      fullPath: '/trade/purchase-returns/$id'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseReturnsIdRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseReturnsRoute
+    }
+    '/_authenticated/trade/purchase-requests/new': {
+      id: '/_authenticated/trade/purchase-requests/new'
+      path: '/new'
+      fullPath: '/trade/purchase-requests/new'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseRequestsNewRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseRequestsRoute
+    }
+    '/_authenticated/trade/purchase-requests/$id': {
+      id: '/_authenticated/trade/purchase-requests/$id'
+      path: '/$id'
+      fullPath: '/trade/purchase-requests/$id'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseRequestsRoute
+    }
+    '/_authenticated/trade/purchase-orders/new': {
+      id: '/_authenticated/trade/purchase-orders/new'
+      path: '/new'
+      fullPath: '/trade/purchase-orders/new'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseOrdersNewRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseOrdersRoute
+    }
+    '/_authenticated/trade/purchase-orders/$id': {
+      id: '/_authenticated/trade/purchase-orders/$id'
+      path: '/$id'
+      fullPath: '/trade/purchase-orders/$id'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseOrdersIdRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseOrdersRoute
+    }
+    '/_authenticated/trade/purchase-invoices/new': {
+      id: '/_authenticated/trade/purchase-invoices/new'
+      path: '/new'
+      fullPath: '/trade/purchase-invoices/new'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseInvoicesNewRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseInvoicesRoute
+    }
+    '/_authenticated/trade/purchase-invoices/$id': {
+      id: '/_authenticated/trade/purchase-invoices/$id'
+      path: '/$id'
+      fullPath: '/trade/purchase-invoices/$id'
+      preLoaderRoute: typeof AuthenticatedTradePurchaseInvoicesIdRouteImport
+      parentRoute: typeof AuthenticatedTradePurchaseInvoicesRoute
+    }
+    '/_authenticated/trade/goods-receipts/new': {
+      id: '/_authenticated/trade/goods-receipts/new'
+      path: '/new'
+      fullPath: '/trade/goods-receipts/new'
+      preLoaderRoute: typeof AuthenticatedTradeGoodsReceiptsNewRouteImport
+      parentRoute: typeof AuthenticatedTradeGoodsReceiptsRoute
+    }
+    '/_authenticated/trade/goods-receipts/$id': {
+      id: '/_authenticated/trade/goods-receipts/$id'
+      path: '/$id'
+      fullPath: '/trade/goods-receipts/$id'
+      preLoaderRoute: typeof AuthenticatedTradeGoodsReceiptsIdRouteImport
+      parentRoute: typeof AuthenticatedTradeGoodsReceiptsRoute
+    }
+    '/_authenticated/trade/delivery-notes/new': {
+      id: '/_authenticated/trade/delivery-notes/new'
+      path: '/new'
+      fullPath: '/trade/delivery-notes/new'
+      preLoaderRoute: typeof AuthenticatedTradeDeliveryNotesNewRouteImport
+      parentRoute: typeof AuthenticatedTradeDeliveryNotesRoute
+    }
+    '/_authenticated/trade/delivery-notes/$id': {
+      id: '/_authenticated/trade/delivery-notes/$id'
+      path: '/$id'
+      fullPath: '/trade/delivery-notes/$id'
+      preLoaderRoute: typeof AuthenticatedTradeDeliveryNotesIdRouteImport
+      parentRoute: typeof AuthenticatedTradeDeliveryNotesRoute
+    }
+    '/_authenticated/trade/debit-notes/new': {
+      id: '/_authenticated/trade/debit-notes/new'
+      path: '/new'
+      fullPath: '/trade/debit-notes/new'
+      preLoaderRoute: typeof AuthenticatedTradeDebitNotesNewRouteImport
+      parentRoute: typeof AuthenticatedTradeDebitNotesRoute
+    }
+    '/_authenticated/trade/debit-notes/$id': {
+      id: '/_authenticated/trade/debit-notes/$id'
+      path: '/$id'
+      fullPath: '/trade/debit-notes/$id'
+      preLoaderRoute: typeof AuthenticatedTradeDebitNotesIdRouteImport
+      parentRoute: typeof AuthenticatedTradeDebitNotesRoute
+    }
+    '/_authenticated/trade/credit-notes/new': {
+      id: '/_authenticated/trade/credit-notes/new'
+      path: '/new'
+      fullPath: '/trade/credit-notes/new'
+      preLoaderRoute: typeof AuthenticatedTradeCreditNotesNewRouteImport
+      parentRoute: typeof AuthenticatedTradeCreditNotesRoute
+    }
+    '/_authenticated/trade/credit-notes/$id': {
+      id: '/_authenticated/trade/credit-notes/$id'
+      path: '/$id'
+      fullPath: '/trade/credit-notes/$id'
+      preLoaderRoute: typeof AuthenticatedTradeCreditNotesIdRouteImport
+      parentRoute: typeof AuthenticatedTradeCreditNotesRoute
+    }
     '/_authenticated/pricing/price-lists/$id': {
       id: '/_authenticated/pricing/price-lists/$id'
       path: '/pricing/price-lists/$id'
@@ -1582,6 +2321,216 @@ const AuthenticatedAccountingJournalEntriesRouteChildren: AuthenticatedAccountin
 const AuthenticatedAccountingJournalEntriesRouteWithChildren =
   AuthenticatedAccountingJournalEntriesRoute._addFileChildren(
     AuthenticatedAccountingJournalEntriesRouteChildren,
+  )
+
+interface AuthenticatedTradeCreditNotesRouteChildren {
+  AuthenticatedTradeCreditNotesIdRoute: typeof AuthenticatedTradeCreditNotesIdRoute
+  AuthenticatedTradeCreditNotesNewRoute: typeof AuthenticatedTradeCreditNotesNewRoute
+}
+
+const AuthenticatedTradeCreditNotesRouteChildren: AuthenticatedTradeCreditNotesRouteChildren =
+  {
+    AuthenticatedTradeCreditNotesIdRoute: AuthenticatedTradeCreditNotesIdRoute,
+    AuthenticatedTradeCreditNotesNewRoute:
+      AuthenticatedTradeCreditNotesNewRoute,
+  }
+
+const AuthenticatedTradeCreditNotesRouteWithChildren =
+  AuthenticatedTradeCreditNotesRoute._addFileChildren(
+    AuthenticatedTradeCreditNotesRouteChildren,
+  )
+
+interface AuthenticatedTradeDebitNotesRouteChildren {
+  AuthenticatedTradeDebitNotesIdRoute: typeof AuthenticatedTradeDebitNotesIdRoute
+  AuthenticatedTradeDebitNotesNewRoute: typeof AuthenticatedTradeDebitNotesNewRoute
+}
+
+const AuthenticatedTradeDebitNotesRouteChildren: AuthenticatedTradeDebitNotesRouteChildren =
+  {
+    AuthenticatedTradeDebitNotesIdRoute: AuthenticatedTradeDebitNotesIdRoute,
+    AuthenticatedTradeDebitNotesNewRoute: AuthenticatedTradeDebitNotesNewRoute,
+  }
+
+const AuthenticatedTradeDebitNotesRouteWithChildren =
+  AuthenticatedTradeDebitNotesRoute._addFileChildren(
+    AuthenticatedTradeDebitNotesRouteChildren,
+  )
+
+interface AuthenticatedTradeDeliveryNotesRouteChildren {
+  AuthenticatedTradeDeliveryNotesIdRoute: typeof AuthenticatedTradeDeliveryNotesIdRoute
+  AuthenticatedTradeDeliveryNotesNewRoute: typeof AuthenticatedTradeDeliveryNotesNewRoute
+}
+
+const AuthenticatedTradeDeliveryNotesRouteChildren: AuthenticatedTradeDeliveryNotesRouteChildren =
+  {
+    AuthenticatedTradeDeliveryNotesIdRoute:
+      AuthenticatedTradeDeliveryNotesIdRoute,
+    AuthenticatedTradeDeliveryNotesNewRoute:
+      AuthenticatedTradeDeliveryNotesNewRoute,
+  }
+
+const AuthenticatedTradeDeliveryNotesRouteWithChildren =
+  AuthenticatedTradeDeliveryNotesRoute._addFileChildren(
+    AuthenticatedTradeDeliveryNotesRouteChildren,
+  )
+
+interface AuthenticatedTradeGoodsReceiptsRouteChildren {
+  AuthenticatedTradeGoodsReceiptsIdRoute: typeof AuthenticatedTradeGoodsReceiptsIdRoute
+  AuthenticatedTradeGoodsReceiptsNewRoute: typeof AuthenticatedTradeGoodsReceiptsNewRoute
+}
+
+const AuthenticatedTradeGoodsReceiptsRouteChildren: AuthenticatedTradeGoodsReceiptsRouteChildren =
+  {
+    AuthenticatedTradeGoodsReceiptsIdRoute:
+      AuthenticatedTradeGoodsReceiptsIdRoute,
+    AuthenticatedTradeGoodsReceiptsNewRoute:
+      AuthenticatedTradeGoodsReceiptsNewRoute,
+  }
+
+const AuthenticatedTradeGoodsReceiptsRouteWithChildren =
+  AuthenticatedTradeGoodsReceiptsRoute._addFileChildren(
+    AuthenticatedTradeGoodsReceiptsRouteChildren,
+  )
+
+interface AuthenticatedTradePurchaseInvoicesRouteChildren {
+  AuthenticatedTradePurchaseInvoicesIdRoute: typeof AuthenticatedTradePurchaseInvoicesIdRoute
+  AuthenticatedTradePurchaseInvoicesNewRoute: typeof AuthenticatedTradePurchaseInvoicesNewRoute
+}
+
+const AuthenticatedTradePurchaseInvoicesRouteChildren: AuthenticatedTradePurchaseInvoicesRouteChildren =
+  {
+    AuthenticatedTradePurchaseInvoicesIdRoute:
+      AuthenticatedTradePurchaseInvoicesIdRoute,
+    AuthenticatedTradePurchaseInvoicesNewRoute:
+      AuthenticatedTradePurchaseInvoicesNewRoute,
+  }
+
+const AuthenticatedTradePurchaseInvoicesRouteWithChildren =
+  AuthenticatedTradePurchaseInvoicesRoute._addFileChildren(
+    AuthenticatedTradePurchaseInvoicesRouteChildren,
+  )
+
+interface AuthenticatedTradePurchaseOrdersRouteChildren {
+  AuthenticatedTradePurchaseOrdersIdRoute: typeof AuthenticatedTradePurchaseOrdersIdRoute
+  AuthenticatedTradePurchaseOrdersNewRoute: typeof AuthenticatedTradePurchaseOrdersNewRoute
+}
+
+const AuthenticatedTradePurchaseOrdersRouteChildren: AuthenticatedTradePurchaseOrdersRouteChildren =
+  {
+    AuthenticatedTradePurchaseOrdersIdRoute:
+      AuthenticatedTradePurchaseOrdersIdRoute,
+    AuthenticatedTradePurchaseOrdersNewRoute:
+      AuthenticatedTradePurchaseOrdersNewRoute,
+  }
+
+const AuthenticatedTradePurchaseOrdersRouteWithChildren =
+  AuthenticatedTradePurchaseOrdersRoute._addFileChildren(
+    AuthenticatedTradePurchaseOrdersRouteChildren,
+  )
+
+interface AuthenticatedTradePurchaseRequestsRouteChildren {
+  AuthenticatedTradePurchaseRequestsIdRoute: typeof AuthenticatedTradePurchaseRequestsIdRoute
+  AuthenticatedTradePurchaseRequestsNewRoute: typeof AuthenticatedTradePurchaseRequestsNewRoute
+}
+
+const AuthenticatedTradePurchaseRequestsRouteChildren: AuthenticatedTradePurchaseRequestsRouteChildren =
+  {
+    AuthenticatedTradePurchaseRequestsIdRoute:
+      AuthenticatedTradePurchaseRequestsIdRoute,
+    AuthenticatedTradePurchaseRequestsNewRoute:
+      AuthenticatedTradePurchaseRequestsNewRoute,
+  }
+
+const AuthenticatedTradePurchaseRequestsRouteWithChildren =
+  AuthenticatedTradePurchaseRequestsRoute._addFileChildren(
+    AuthenticatedTradePurchaseRequestsRouteChildren,
+  )
+
+interface AuthenticatedTradePurchaseReturnsRouteChildren {
+  AuthenticatedTradePurchaseReturnsIdRoute: typeof AuthenticatedTradePurchaseReturnsIdRoute
+  AuthenticatedTradePurchaseReturnsNewRoute: typeof AuthenticatedTradePurchaseReturnsNewRoute
+}
+
+const AuthenticatedTradePurchaseReturnsRouteChildren: AuthenticatedTradePurchaseReturnsRouteChildren =
+  {
+    AuthenticatedTradePurchaseReturnsIdRoute:
+      AuthenticatedTradePurchaseReturnsIdRoute,
+    AuthenticatedTradePurchaseReturnsNewRoute:
+      AuthenticatedTradePurchaseReturnsNewRoute,
+  }
+
+const AuthenticatedTradePurchaseReturnsRouteWithChildren =
+  AuthenticatedTradePurchaseReturnsRoute._addFileChildren(
+    AuthenticatedTradePurchaseReturnsRouteChildren,
+  )
+
+interface AuthenticatedTradeQuotationsRouteChildren {
+  AuthenticatedTradeQuotationsIdRoute: typeof AuthenticatedTradeQuotationsIdRoute
+  AuthenticatedTradeQuotationsNewRoute: typeof AuthenticatedTradeQuotationsNewRoute
+}
+
+const AuthenticatedTradeQuotationsRouteChildren: AuthenticatedTradeQuotationsRouteChildren =
+  {
+    AuthenticatedTradeQuotationsIdRoute: AuthenticatedTradeQuotationsIdRoute,
+    AuthenticatedTradeQuotationsNewRoute: AuthenticatedTradeQuotationsNewRoute,
+  }
+
+const AuthenticatedTradeQuotationsRouteWithChildren =
+  AuthenticatedTradeQuotationsRoute._addFileChildren(
+    AuthenticatedTradeQuotationsRouteChildren,
+  )
+
+interface AuthenticatedTradeSalesInvoicesRouteChildren {
+  AuthenticatedTradeSalesInvoicesIdRoute: typeof AuthenticatedTradeSalesInvoicesIdRoute
+  AuthenticatedTradeSalesInvoicesNewRoute: typeof AuthenticatedTradeSalesInvoicesNewRoute
+}
+
+const AuthenticatedTradeSalesInvoicesRouteChildren: AuthenticatedTradeSalesInvoicesRouteChildren =
+  {
+    AuthenticatedTradeSalesInvoicesIdRoute:
+      AuthenticatedTradeSalesInvoicesIdRoute,
+    AuthenticatedTradeSalesInvoicesNewRoute:
+      AuthenticatedTradeSalesInvoicesNewRoute,
+  }
+
+const AuthenticatedTradeSalesInvoicesRouteWithChildren =
+  AuthenticatedTradeSalesInvoicesRoute._addFileChildren(
+    AuthenticatedTradeSalesInvoicesRouteChildren,
+  )
+
+interface AuthenticatedTradeSalesOrdersRouteChildren {
+  AuthenticatedTradeSalesOrdersIdRoute: typeof AuthenticatedTradeSalesOrdersIdRoute
+  AuthenticatedTradeSalesOrdersNewRoute: typeof AuthenticatedTradeSalesOrdersNewRoute
+}
+
+const AuthenticatedTradeSalesOrdersRouteChildren: AuthenticatedTradeSalesOrdersRouteChildren =
+  {
+    AuthenticatedTradeSalesOrdersIdRoute: AuthenticatedTradeSalesOrdersIdRoute,
+    AuthenticatedTradeSalesOrdersNewRoute:
+      AuthenticatedTradeSalesOrdersNewRoute,
+  }
+
+const AuthenticatedTradeSalesOrdersRouteWithChildren =
+  AuthenticatedTradeSalesOrdersRoute._addFileChildren(
+    AuthenticatedTradeSalesOrdersRouteChildren,
+  )
+
+interface AuthenticatedTradeSalesReturnsRouteChildren {
+  AuthenticatedTradeSalesReturnsIdRoute: typeof AuthenticatedTradeSalesReturnsIdRoute
+  AuthenticatedTradeSalesReturnsNewRoute: typeof AuthenticatedTradeSalesReturnsNewRoute
+}
+
+const AuthenticatedTradeSalesReturnsRouteChildren: AuthenticatedTradeSalesReturnsRouteChildren =
+  {
+    AuthenticatedTradeSalesReturnsIdRoute:
+      AuthenticatedTradeSalesReturnsIdRoute,
+    AuthenticatedTradeSalesReturnsNewRoute:
+      AuthenticatedTradeSalesReturnsNewRoute,
+  }
+
+const AuthenticatedTradeSalesReturnsRouteWithChildren =
+  AuthenticatedTradeSalesReturnsRoute._addFileChildren(
+    AuthenticatedTradeSalesReturnsRouteChildren,
   )
 
 interface AuthenticatedRouteRouteChildren {
@@ -1648,11 +2597,24 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
   AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
+  AuthenticatedTradeCreditNotesRoute: typeof AuthenticatedTradeCreditNotesRouteWithChildren
+  AuthenticatedTradeDebitNotesRoute: typeof AuthenticatedTradeDebitNotesRouteWithChildren
+  AuthenticatedTradeDeliveryNotesRoute: typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
+  AuthenticatedTradeGoodsReceiptsRoute: typeof AuthenticatedTradeGoodsReceiptsRouteWithChildren
+  AuthenticatedTradePurchaseInvoicesRoute: typeof AuthenticatedTradePurchaseInvoicesRouteWithChildren
+  AuthenticatedTradePurchaseOrdersRoute: typeof AuthenticatedTradePurchaseOrdersRouteWithChildren
+  AuthenticatedTradePurchaseRequestsRoute: typeof AuthenticatedTradePurchaseRequestsRouteWithChildren
+  AuthenticatedTradePurchaseReturnsRoute: typeof AuthenticatedTradePurchaseReturnsRouteWithChildren
+  AuthenticatedTradeQuotationsRoute: typeof AuthenticatedTradeQuotationsRouteWithChildren
+  AuthenticatedTradeSalesInvoicesRoute: typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
+  AuthenticatedTradeSalesOrdersRoute: typeof AuthenticatedTradeSalesOrdersRouteWithChildren
+  AuthenticatedTradeSalesReturnsRoute: typeof AuthenticatedTradeSalesReturnsRouteWithChildren
   AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
   AuthenticatedPartnersIndexRoute: typeof AuthenticatedPartnersIndexRoute
   AuthenticatedPricingIndexRoute: typeof AuthenticatedPricingIndexRoute
   AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
+  AuthenticatedTradeIndexRoute: typeof AuthenticatedTradeIndexRoute
   AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
   AuthenticatedInventoryTransactionsNewRoute: typeof AuthenticatedInventoryTransactionsNewRoute
   AuthenticatedPricingPriceListsIdRoute: typeof AuthenticatedPricingPriceListsIdRoute
@@ -1755,11 +2717,36 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
   AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
+  AuthenticatedTradeCreditNotesRoute:
+    AuthenticatedTradeCreditNotesRouteWithChildren,
+  AuthenticatedTradeDebitNotesRoute:
+    AuthenticatedTradeDebitNotesRouteWithChildren,
+  AuthenticatedTradeDeliveryNotesRoute:
+    AuthenticatedTradeDeliveryNotesRouteWithChildren,
+  AuthenticatedTradeGoodsReceiptsRoute:
+    AuthenticatedTradeGoodsReceiptsRouteWithChildren,
+  AuthenticatedTradePurchaseInvoicesRoute:
+    AuthenticatedTradePurchaseInvoicesRouteWithChildren,
+  AuthenticatedTradePurchaseOrdersRoute:
+    AuthenticatedTradePurchaseOrdersRouteWithChildren,
+  AuthenticatedTradePurchaseRequestsRoute:
+    AuthenticatedTradePurchaseRequestsRouteWithChildren,
+  AuthenticatedTradePurchaseReturnsRoute:
+    AuthenticatedTradePurchaseReturnsRouteWithChildren,
+  AuthenticatedTradeQuotationsRoute:
+    AuthenticatedTradeQuotationsRouteWithChildren,
+  AuthenticatedTradeSalesInvoicesRoute:
+    AuthenticatedTradeSalesInvoicesRouteWithChildren,
+  AuthenticatedTradeSalesOrdersRoute:
+    AuthenticatedTradeSalesOrdersRouteWithChildren,
+  AuthenticatedTradeSalesReturnsRoute:
+    AuthenticatedTradeSalesReturnsRouteWithChildren,
   AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
   AuthenticatedPartnersIndexRoute: AuthenticatedPartnersIndexRoute,
   AuthenticatedPricingIndexRoute: AuthenticatedPricingIndexRoute,
   AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
+  AuthenticatedTradeIndexRoute: AuthenticatedTradeIndexRoute,
   AuthenticatedInventoryTransactionsIdRoute:
     AuthenticatedInventoryTransactionsIdRoute,
   AuthenticatedInventoryTransactionsNewRoute:

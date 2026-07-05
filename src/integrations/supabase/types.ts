@@ -1147,6 +1147,136 @@ export type Database = {
           },
         ]
       }
+      credit_notes: {
+        Row: {
+          amount: number
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reason: string | null
+          sales_invoice_id: string | null
+          sales_return_id: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          amount?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reason?: string | null
+          sales_invoice_id?: string | null
+          sales_return_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reason?: string | null
+          sales_invoice_id?: string | null
+          sales_return_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_notes_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credit_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credit_notes_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credit_notes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credit_notes_sales_invoice_id_fkey"
+            columns: ["sales_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credit_notes_sales_return_id_fkey"
+            columns: ["sales_return_id"]
+            isOneToOne: false
+            referencedRelation: "sales_returns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       currencies: {
         Row: {
           code: string
@@ -1410,6 +1540,351 @@ export type Database = {
             columns: ["price_list_id"]
             isOneToOne: false
             referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      debit_notes: {
+        Row: {
+          amount: number
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          purchase_invoice_id: string | null
+          purchase_return_id: string | null
+          reason: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          amount?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_invoice_id?: string | null
+          purchase_return_id?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_invoice_id?: string | null
+          purchase_return_id?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "debit_notes_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debit_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debit_notes_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debit_notes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debit_notes_purchase_invoice_id_fkey"
+            columns: ["purchase_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "debit_notes_purchase_return_id_fkey"
+            columns: ["purchase_return_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_returns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      delivery_note_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          doc_id: string
+          id: string
+          line_no: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          sales_order_item_id: string | null
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          doc_id: string
+          id?: string
+          line_no: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          sales_order_item_id?: string | null
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          doc_id?: string
+          id?: string
+          line_no?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          sales_order_item_id?: string | null
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_note_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_note_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_notes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_note_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_note_items_sales_order_item_id_fkey"
+            columns: ["sales_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "sales_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_note_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_note_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      delivery_notes: {
+        Row: {
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          driver: string | null
+          id: string
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reference: string | null
+          sales_order_id: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id: string | null
+          updated_at: string
+          updated_by: string | null
+          vehicle: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          driver?: string | null
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference?: string | null
+          sales_order_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          vehicle?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          driver?: string | null
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference?: string | null
+          sales_order_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          vehicle?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_notes_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_notes_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_notes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_notes_sales_order_id_fkey"
+            columns: ["sales_order_id"]
+            isOneToOne: false
+            referencedRelation: "sales_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_notes_stock_txn_id_fkey"
+            columns: ["stock_txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_notes_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -1976,6 +2451,218 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goods_receipt_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          doc_id: string
+          id: string
+          line_no: number
+          notes: string | null
+          product_id: string | null
+          purchase_order_item_id: string | null
+          quantity: number
+          unit_cost: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          doc_id: string
+          id?: string
+          line_no: number
+          notes?: string | null
+          product_id?: string | null
+          purchase_order_item_id?: string | null
+          quantity?: number
+          unit_cost?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          doc_id?: string
+          id?: string
+          line_no?: number
+          notes?: string | null
+          product_id?: string | null
+          purchase_order_item_id?: string | null
+          quantity?: number
+          unit_cost?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goods_receipt_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "goods_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_purchase_order_item_id_fkey"
+            columns: ["purchase_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goods_receipts: {
+        Row: {
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          id: string
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          purchase_order_id: string | null
+          reference: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id: string | null
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_order_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_order_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goods_receipts_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_stock_txn_id_fkey"
+            columns: ["stock_txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -5118,6 +5805,1006 @@ export type Database = {
           },
         ]
       }
+      purchase_invoice_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          discount_amount: number
+          discount_percent: number
+          doc_id: string
+          id: string
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          purchase_order_item_id: string | null
+          quantity: number
+          tax_amount: number
+          tax_rate: number
+          tax_rate_id: string | null
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id: string
+          id?: string
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          purchase_order_item_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id?: string
+          id?: string
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          purchase_order_item_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_invoice_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_purchase_order_item_id_fkey"
+            columns: ["purchase_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoice_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_invoices: {
+        Row: {
+          balance_due: number
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          discount_total: number
+          doc_date: string
+          doc_no: string
+          due_date: string | null
+          exchange_rate: number
+          goods_receipt_id: string | null
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          paid_amount: number
+          partner_id: string | null
+          partner_name: string | null
+          payment_term_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          purchase_order_id: string | null
+          reference: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal: number
+          supplier_invoice_no: string | null
+          tax_inclusive: boolean
+          tax_total: number
+          terms: string | null
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          balance_due?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no: string
+          due_date?: string | null
+          exchange_rate?: number
+          goods_receipt_id?: string | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_order_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          supplier_invoice_no?: string | null
+          tax_inclusive?: boolean
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          balance_due?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no?: string
+          due_date?: string | null
+          exchange_rate?: number
+          goods_receipt_id?: string | null
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_order_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          supplier_invoice_no?: string | null
+          tax_inclusive?: boolean
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_invoices_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_goods_receipt_id_fkey"
+            columns: ["goods_receipt_id"]
+            isOneToOne: false
+            referencedRelation: "goods_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_payment_term_id_fkey"
+            columns: ["payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_invoices_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_order_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          discount_amount: number
+          discount_percent: number
+          doc_id: string
+          id: string
+          invoiced_qty: number
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          received_qty: number
+          tax_amount: number
+          tax_rate: number
+          tax_rate_id: string | null
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id: string
+          id?: string
+          invoiced_qty?: number
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          received_qty?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id?: string
+          id?: string
+          invoiced_qty?: number
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          received_qty?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_order_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_orders: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          discount_total: number
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          expected_date: string | null
+          id: string
+          invoiced_qty_total: number
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          payment_term_id: string | null
+          purchase_request_id: string | null
+          received_qty_total: number
+          reference: string | null
+          shipping_method_id: string | null
+          shipping_total: number
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal: number
+          tax_total: number
+          terms: string | null
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          expected_date?: string | null
+          id?: string
+          invoiced_qty_total?: number
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          purchase_request_id?: string | null
+          received_qty_total?: number
+          reference?: string | null
+          shipping_method_id?: string | null
+          shipping_total?: number
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          expected_date?: string | null
+          id?: string
+          invoiced_qty_total?: number
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          purchase_request_id?: string | null
+          received_qty_total?: number
+          reference?: string | null
+          shipping_method_id?: string | null
+          shipping_total?: number
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_orders_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_payment_term_id_fkey"
+            columns: ["payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_purchase_request_id_fkey"
+            columns: ["purchase_request_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_shipping_method_id_fkey"
+            columns: ["shipping_method_id"]
+            isOneToOne: false
+            referencedRelation: "shipping_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_request_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          doc_id: string
+          estimated_price: number
+          id: string
+          line_no: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          doc_id: string
+          estimated_price?: number
+          id?: string
+          line_no: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          doc_id?: string
+          estimated_price?: number
+          id?: string
+          line_no?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_request_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_request_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_request_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_request_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_request_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_requests: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          department_id: string | null
+          doc_date: string
+          doc_no: string
+          id: string
+          notes: string | null
+          reference: string | null
+          requested_by_user: string | null
+          required_by: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          department_id?: string | null
+          doc_date?: string
+          doc_no: string
+          id?: string
+          notes?: string | null
+          reference?: string | null
+          requested_by_user?: string | null
+          required_by?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          department_id?: string | null
+          doc_date?: string
+          doc_no?: string
+          id?: string
+          notes?: string | null
+          reference?: string | null
+          requested_by_user?: string | null
+          required_by?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_requests_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requests_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requests_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requests_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_return_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          doc_id: string
+          id: string
+          invoice_item_id: string | null
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          tax_amount: number
+          tax_rate: number
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          doc_id: string
+          id?: string
+          invoice_item_id?: string | null
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          doc_id?: string
+          id?: string
+          invoice_item_id?: string | null
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_return_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_return_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_returns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_return_items_invoice_item_id_fkey"
+            columns: ["invoice_item_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_invoice_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_return_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_return_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_return_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_returns: {
+        Row: {
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          purchase_invoice_id: string | null
+          reason: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id: string | null
+          subtotal: number
+          tax_total: number
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_invoice_id?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          subtotal?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          purchase_invoice_id?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          subtotal?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_returns_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_purchase_invoice_id_fkey"
+            columns: ["purchase_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_stock_txn_id_fkey"
+            columns: ["stock_txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       recently_viewed_products: {
         Row: {
           company_id: string
@@ -5153,6 +6840,1108 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_invoice_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          discount_amount: number
+          discount_percent: number
+          doc_id: string
+          id: string
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          sales_order_item_id: string | null
+          tax_amount: number
+          tax_rate: number
+          tax_rate_id: string | null
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id: string
+          id?: string
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          sales_order_item_id?: string | null
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id?: string
+          id?: string
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          sales_order_item_id?: string | null
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_invoice_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_sales_order_item_id_fkey"
+            columns: ["sales_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "sales_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoice_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_invoices: {
+        Row: {
+          balance_due: number
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          delivery_note_id: string | null
+          discount_total: number
+          doc_date: string
+          doc_no: string
+          due_date: string | null
+          exchange_rate: number
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          paid_amount: number
+          partner_id: string | null
+          partner_name: string | null
+          payment_term_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          price_list_id: string | null
+          reference: string | null
+          sales_order_id: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal: number
+          tax_inclusive: boolean
+          tax_total: number
+          terms: string | null
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          balance_due?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          delivery_note_id?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no: string
+          due_date?: string | null
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          price_list_id?: string | null
+          reference?: string | null
+          sales_order_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_inclusive?: boolean
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          balance_due?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          delivery_note_id?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no?: string
+          due_date?: string | null
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          paid_amount?: number
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          price_list_id?: string | null
+          reference?: string | null
+          sales_order_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_inclusive?: boolean
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_invoices_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_delivery_note_id_fkey"
+            columns: ["delivery_note_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_notes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_payment_term_id_fkey"
+            columns: ["payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_sales_order_id_fkey"
+            columns: ["sales_order_id"]
+            isOneToOne: false
+            referencedRelation: "sales_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_invoices_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_order_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          delivered_qty: number
+          description: string | null
+          discount_amount: number
+          discount_percent: number
+          doc_id: string
+          id: string
+          invoiced_qty: number
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          reservation_id: string | null
+          tax_amount: number
+          tax_rate: number
+          tax_rate_id: string | null
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          delivered_qty?: number
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id: string
+          id?: string
+          invoiced_qty?: number
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          reservation_id?: string | null
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          delivered_qty?: number
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id?: string
+          id?: string
+          invoiced_qty?: number
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          reservation_id?: string | null
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_order_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_order_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "sales_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_order_items_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_order_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_orders: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          delivered_qty_total: number
+          delivery_date: string | null
+          discount_total: number
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          invoiced_qty_total: number
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          payment_term_id: string | null
+          price_list_id: string | null
+          quotation_id: string | null
+          reference: string | null
+          shipping_address: Json | null
+          shipping_method_id: string | null
+          shipping_total: number
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal: number
+          tax_total: number
+          terms: string | null
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          delivered_qty_total?: number
+          delivery_date?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          invoiced_qty_total?: number
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          price_list_id?: string | null
+          quotation_id?: string | null
+          reference?: string | null
+          shipping_address?: Json | null
+          shipping_method_id?: string | null
+          shipping_total?: number
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          delivered_qty_total?: number
+          delivery_date?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          invoiced_qty_total?: number
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          price_list_id?: string | null
+          quotation_id?: string | null
+          reference?: string | null
+          shipping_address?: Json | null
+          shipping_method_id?: string | null
+          shipping_total?: number
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_orders_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_payment_term_id_fkey"
+            columns: ["payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_quotation_id_fkey"
+            columns: ["quotation_id"]
+            isOneToOne: false
+            referencedRelation: "sales_quotations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_shipping_method_id_fkey"
+            columns: ["shipping_method_id"]
+            isOneToOne: false
+            referencedRelation: "shipping_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_orders_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_quotation_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          discount_amount: number
+          discount_percent: number
+          doc_id: string
+          id: string
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          tax_amount: number
+          tax_rate: number
+          tax_rate_id: string | null
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id: string
+          id?: string
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
+          doc_id?: string
+          id?: string
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          tax_rate_id?: string | null
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_quotation_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotation_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "sales_quotations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotation_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotation_items_tax_rate_id_fkey"
+            columns: ["tax_rate_id"]
+            isOneToOne: false
+            referencedRelation: "tax_rates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotation_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotation_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_quotations: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          contact_id: string | null
+          converted_to_order_id: string | null
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          discount_total: number
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          payment_term_id: string | null
+          price_list_id: string | null
+          reference: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal: number
+          tax_total: number
+          terms: string | null
+          total: number
+          updated_at: string
+          updated_by: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          contact_id?: string | null
+          converted_to_order_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          price_list_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          contact_id?: string | null
+          converted_to_order_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          discount_total?: number
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          payment_term_id?: string | null
+          price_list_id?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          subtotal?: number
+          tax_total?: number
+          terms?: string | null
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_quotations_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotations_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotations_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotations_payment_term_id_fkey"
+            columns: ["payment_term_id"]
+            isOneToOne: false
+            referencedRelation: "payment_terms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_quotations_price_list_id_fkey"
+            columns: ["price_list_id"]
+            isOneToOne: false
+            referencedRelation: "price_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_return_items: {
+        Row: {
+          company_id: string
+          created_at: string
+          description: string | null
+          doc_id: string
+          id: string
+          invoice_item_id: string | null
+          line_no: number
+          line_total: number
+          notes: string | null
+          product_id: string | null
+          quantity: number
+          tax_amount: number
+          tax_rate: number
+          unit_price: number
+          uom_id: string | null
+          variant_id: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          description?: string | null
+          doc_id: string
+          id?: string
+          invoice_item_id?: string | null
+          line_no: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          doc_id?: string
+          id?: string
+          invoice_item_id?: string | null
+          line_no?: number
+          line_total?: number
+          notes?: string | null
+          product_id?: string | null
+          quantity?: number
+          tax_amount?: number
+          tax_rate?: number
+          unit_price?: number
+          uom_id?: string | null
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_return_items_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_return_items_doc_id_fkey"
+            columns: ["doc_id"]
+            isOneToOne: false
+            referencedRelation: "sales_returns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_return_items_invoice_item_id_fkey"
+            columns: ["invoice_item_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoice_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_return_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_return_items_uom_id_fkey"
+            columns: ["uom_id"]
+            isOneToOne: false
+            referencedRelation: "units_of_measure"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_return_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sales_returns: {
+        Row: {
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          doc_date: string
+          doc_no: string
+          exchange_rate: number
+          id: string
+          journal_entry_id: string | null
+          notes: string | null
+          partner_id: string | null
+          partner_name: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reason: string | null
+          sales_invoice_id: string | null
+          status: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id: string | null
+          subtotal: number
+          tax_total: number
+          total: number
+          updated_at: string
+          updated_by: string | null
+          warehouse_id: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reason?: string | null
+          sales_invoice_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          subtotal?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          doc_date?: string
+          doc_no?: string
+          exchange_rate?: number
+          id?: string
+          journal_entry_id?: string | null
+          notes?: string | null
+          partner_id?: string | null
+          partner_name?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reason?: string | null
+          sales_invoice_id?: string | null
+          status?: Database["public"]["Enums"]["trade_doc_status"]
+          stock_txn_id?: string | null
+          subtotal?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          updated_by?: string | null
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_returns_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_sales_invoice_id_fkey"
+            columns: ["sales_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sales_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_stock_txn_id_fkey"
+            columns: ["stock_txn_id"]
+            isOneToOne: false
+            referencedRelation: "stock_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -6469,6 +9258,194 @@ export type Database = {
           },
         ]
       }
+      trade_approvals: {
+        Row: {
+          company_id: string
+          created_at: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id: string
+          notes: string | null
+          requested_by: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          step: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          notes?: string | null
+          requested_by?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          step?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          doc_id?: string
+          doc_type?: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          notes?: string | null
+          requested_by?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          step?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_approvals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trade_attachments: {
+        Row: {
+          company_id: string
+          created_at: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id: string
+          mime_type: string | null
+          name: string
+          size_bytes: number | null
+          uploaded_by: string | null
+          url: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          mime_type?: string | null
+          name: string
+          size_bytes?: number | null
+          uploaded_by?: string | null
+          url: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          doc_id?: string
+          doc_type?: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          mime_type?: string | null
+          name?: string
+          size_bytes?: number | null
+          uploaded_by?: string | null
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_attachments_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trade_doc_series: {
+        Row: {
+          company_id: string
+          created_at: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id: string
+          next_number: number
+          padding: number
+          prefix: string
+          updated_at: string
+          year_cursor: number | null
+          yearly_reset: boolean
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          next_number?: number
+          padding?: number
+          prefix: string
+          updated_at?: string
+          year_cursor?: number | null
+          yearly_reset?: boolean
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          doc_type?: Database["public"]["Enums"]["trade_doc_type"]
+          id?: string
+          next_number?: number
+          padding?: number
+          prefix?: string
+          updated_at?: string
+          year_cursor?: number | null
+          yearly_reset?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_doc_series_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trade_status_history: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          company_id: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          from_status: Database["public"]["Enums"]["trade_doc_status"] | null
+          id: string
+          notes: string | null
+          to_status: Database["public"]["Enums"]["trade_doc_status"]
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id: string
+          doc_id: string
+          doc_type: Database["public"]["Enums"]["trade_doc_type"]
+          from_status?: Database["public"]["Enums"]["trade_doc_status"] | null
+          id?: string
+          notes?: string | null
+          to_status: Database["public"]["Enums"]["trade_doc_status"]
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          company_id?: string
+          doc_id?: string
+          doc_type?: Database["public"]["Enums"]["trade_doc_type"]
+          from_status?: Database["public"]["Enums"]["trade_doc_status"] | null
+          id?: string
+          notes?: string | null
+          to_status?: Database["public"]["Enums"]["trade_doc_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_status_history_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       unit_conversions: {
         Row: {
           company_id: string
@@ -6864,6 +9841,13 @@ export type Database = {
         Args: {
           _company: string
           _type: Database["public"]["Enums"]["stock_txn_type"]
+        }
+        Returns: string
+      }
+      next_trade_doc_no: {
+        Args: {
+          _company: string
+          _type: Database["public"]["Enums"]["trade_doc_type"]
         }
         Returns: string
       }
@@ -7308,6 +10292,36 @@ export type Database = {
         | "excise"
         | "withholding"
         | "custom"
+      trade_doc_status:
+        | "draft"
+        | "pending_approval"
+        | "approved"
+        | "rejected"
+        | "ordered"
+        | "picking"
+        | "delivered"
+        | "received"
+        | "invoiced"
+        | "partially_invoiced"
+        | "partially_delivered"
+        | "partially_received"
+        | "completed"
+        | "converted"
+        | "cancelled"
+        | "returned"
+      trade_doc_type:
+        | "sales_quotation"
+        | "sales_order"
+        | "delivery_note"
+        | "sales_invoice"
+        | "sales_return"
+        | "credit_note"
+        | "purchase_request"
+        | "purchase_order"
+        | "goods_receipt"
+        | "purchase_invoice"
+        | "purchase_return"
+        | "debit_note"
       valuation_method: "fifo" | "wac"
       voucher_type:
         | "general_journal"
@@ -7695,6 +10709,38 @@ export const Constants = {
         "excise",
         "withholding",
         "custom",
+      ],
+      trade_doc_status: [
+        "draft",
+        "pending_approval",
+        "approved",
+        "rejected",
+        "ordered",
+        "picking",
+        "delivered",
+        "received",
+        "invoiced",
+        "partially_invoiced",
+        "partially_delivered",
+        "partially_received",
+        "completed",
+        "converted",
+        "cancelled",
+        "returned",
+      ],
+      trade_doc_type: [
+        "sales_quotation",
+        "sales_order",
+        "delivery_note",
+        "sales_invoice",
+        "sales_return",
+        "credit_note",
+        "purchase_request",
+        "purchase_order",
+        "goods_receipt",
+        "purchase_invoice",
+        "purchase_return",
+        "debit_note",
       ],
       valuation_method: ["fifo", "wac"],
       voucher_type: [
