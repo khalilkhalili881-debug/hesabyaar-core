@@ -78,7 +78,7 @@ const NAV = [
   { to: "/accounting/currencies", icon: CircleDollarSign, label: "Currencies" },
   { to: "/accounting/settings", icon: Settings, label: "Settings" },
 ] as const;
-void FileText;
+
 
 function SidebarContent({ onNav }: { onNav?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
