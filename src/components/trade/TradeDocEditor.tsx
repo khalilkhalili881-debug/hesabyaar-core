@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useActiveCompany } from "@/lib/active-company";
 import { TRADE_DOCS, type TradeDocType } from "@/lib/trade/config";
 import { getTradeDoc, saveTradeDoc } from "@/lib/trade/trade.functions";
-import { usePartnersOptions } from "@/lib/partners/hooks";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
