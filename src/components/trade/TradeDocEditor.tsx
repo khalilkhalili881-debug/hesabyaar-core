@@ -23,7 +23,7 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
   const { companyId } = useActiveCompany();
   const nav = useNavigate();
   const qc = useQueryClient();
-  const partners = usePartnersOptions(cfg.side === "sales" ? "customer" : "supplier");
+  const partners = { data: [] as { id: string; label: string }[] };
 
   const [header, setHeader] = useState<Record<string, any>>({
     doc_date: new Date().toISOString().slice(0, 10),
