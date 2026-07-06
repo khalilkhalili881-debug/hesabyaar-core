@@ -10097,6 +10097,9 @@ export type Database = {
         | "warehouse_manager"
         | "inventory_clerk"
         | "auditor"
+        | "finance_manager"
+        | "treasurer"
+        | "cashier"
       barcode_kind:
         | "barcode"
         | "qr"
@@ -10494,6 +10497,9 @@ export const Constants = {
         "warehouse_manager",
         "inventory_clerk",
         "auditor",
+        "finance_manager",
+        "treasurer",
+        "cashier",
       ],
       barcode_kind: [
         "barcode",
