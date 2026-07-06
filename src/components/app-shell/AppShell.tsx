@@ -28,6 +28,11 @@ import {
   Percent,
   Ticket,
   Calculator,
+  Wallet,
+  Banknote,
+  ArrowRightLeft,
+  Coins,
+  ScrollText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
