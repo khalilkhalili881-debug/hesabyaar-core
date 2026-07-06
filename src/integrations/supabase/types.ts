@@ -623,6 +623,88 @@ export type Database = {
           },
         ]
       }
+      cash_sessions: {
+        Row: {
+          account_id: string
+          branch_id: string | null
+          closed_at: string | null
+          closed_by: string | null
+          closing_amount: number | null
+          company_id: string
+          counted_amount: number | null
+          created_at: string
+          id: string
+          notes: string | null
+          opened_at: string
+          opened_by: string
+          opening_amount: number
+          session_no: string | null
+          status: Database["public"]["Enums"]["cash_session_status"]
+          updated_at: string
+          variance: number
+        }
+        Insert: {
+          account_id: string
+          branch_id?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          closing_amount?: number | null
+          company_id: string
+          counted_amount?: number | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          opened_at?: string
+          opened_by: string
+          opening_amount?: number
+          session_no?: string | null
+          status?: Database["public"]["Enums"]["cash_session_status"]
+          updated_at?: string
+          variance?: number
+        }
+        Update: {
+          account_id?: string
+          branch_id?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          closing_amount?: number | null
+          company_id?: string
+          counted_amount?: number | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          opened_at?: string
+          opened_by?: string
+          opening_amount?: number
+          session_no?: string | null
+          status?: Database["public"]["Enums"]["cash_session_status"]
+          updated_at?: string
+          variance?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_sessions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_sessions_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_sessions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chart_of_accounts: {
         Row: {
           account_class: Database["public"]["Enums"]["account_class"]
@@ -704,6 +786,206 @@ export type Database = {
             columns: ["parent_id"]
             isOneToOne: false
             referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cheque_books: {
+        Row: {
+          account_id: string | null
+          book_no: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          direction: Database["public"]["Enums"]["cheque_direction"]
+          end_no: number
+          id: string
+          is_active: boolean
+          next_no: number
+          notes: string | null
+          prefix: string | null
+          start_no: number
+          updated_at: string
+        }
+        Insert: {
+          account_id?: string | null
+          book_no: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          direction: Database["public"]["Enums"]["cheque_direction"]
+          end_no: number
+          id?: string
+          is_active?: boolean
+          next_no?: number
+          notes?: string | null
+          prefix?: string | null
+          start_no?: number
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string | null
+          book_no?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          direction?: Database["public"]["Enums"]["cheque_direction"]
+          end_no?: number
+          id?: string
+          is_active?: boolean
+          next_no?: number
+          notes?: string | null
+          prefix?: string | null
+          start_no?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cheque_books_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheque_books_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cheques: {
+        Row: {
+          account_id: string | null
+          amount: number
+          bank_name: string | null
+          book_id: string | null
+          bounce_reason: string | null
+          bounced_at: string | null
+          branch_id: string | null
+          cheque_no: string
+          clear_txn_id: string | null
+          cleared_at: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          direction: Database["public"]["Enums"]["cheque_direction"]
+          due_date: string | null
+          id: string
+          issue_date: string
+          notes: string | null
+          partner_id: string | null
+          status: Database["public"]["Enums"]["cheque_status"]
+          treasury_txn_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_id?: string | null
+          amount: number
+          bank_name?: string | null
+          book_id?: string | null
+          bounce_reason?: string | null
+          bounced_at?: string | null
+          branch_id?: string | null
+          cheque_no: string
+          clear_txn_id?: string | null
+          cleared_at?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          direction: Database["public"]["Enums"]["cheque_direction"]
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          notes?: string | null
+          partner_id?: string | null
+          status?: Database["public"]["Enums"]["cheque_status"]
+          treasury_txn_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string | null
+          amount?: number
+          bank_name?: string | null
+          book_id?: string | null
+          bounce_reason?: string | null
+          bounced_at?: string | null
+          branch_id?: string | null
+          cheque_no?: string
+          clear_txn_id?: string | null
+          cleared_at?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          direction?: Database["public"]["Enums"]["cheque_direction"]
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          notes?: string | null
+          partner_id?: string | null
+          status?: Database["public"]["Enums"]["cheque_status"]
+          treasury_txn_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cheques_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_book_id_fkey"
+            columns: ["book_id"]
+            isOneToOne: false
+            referencedRelation: "cheque_books"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_clear_txn_id_fkey"
+            columns: ["clear_txn_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cheques_treasury_txn_id_fkey"
+            columns: ["treasury_txn_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_transactions"
             referencedColumns: ["id"]
           },
         ]
@@ -4103,6 +4385,63 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_allocations: {
+        Row: {
+          amount: number
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          id: string
+          notes: string | null
+          target_id: string
+          target_type: Database["public"]["Enums"]["allocation_target"]
+          treasury_txn_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          id?: string
+          notes?: string | null
+          target_id: string
+          target_type: Database["public"]["Enums"]["allocation_target"]
+          treasury_txn_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          id?: string
+          notes?: string | null
+          target_id?: string
+          target_type?: Database["public"]["Enums"]["allocation_target"]
+          treasury_txn_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_allocations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_treasury_txn_id_fkey"
+            columns: ["treasury_txn_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_transactions"
             referencedColumns: ["id"]
           },
         ]
@@ -9446,6 +9785,337 @@ export type Database = {
           },
         ]
       }
+      treasury_accounts: {
+        Row: {
+          account_number: string | null
+          account_type: Database["public"]["Enums"]["treasury_account_type"]
+          bank_branch: string | null
+          bank_name: string | null
+          branch_id: string | null
+          code: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          gl_account_id: string | null
+          iban: string | null
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          opening_balance: number
+          swift: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_number?: string | null
+          account_type: Database["public"]["Enums"]["treasury_account_type"]
+          bank_branch?: string | null
+          bank_name?: string | null
+          branch_id?: string | null
+          code?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          gl_account_id?: string | null
+          iban?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          opening_balance?: number
+          swift?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_number?: string | null
+          account_type?: Database["public"]["Enums"]["treasury_account_type"]
+          bank_branch?: string | null
+          bank_name?: string | null
+          branch_id?: string | null
+          code?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          gl_account_id?: string | null
+          iban?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          opening_balance?: number
+          swift?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_accounts_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_accounts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_accounts_gl_account_id_fkey"
+            columns: ["gl_account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treasury_attachments: {
+        Row: {
+          company_id: string
+          created_at: string
+          entity: string
+          entity_id: string
+          file_name: string
+          file_path: string
+          file_size: number | null
+          id: string
+          mime_type: string | null
+          uploaded_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          entity: string
+          entity_id: string
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          mime_type?: string | null
+          uploaded_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          mime_type?: string | null
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_attachments_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treasury_doc_series: {
+        Row: {
+          company_id: string
+          created_at: string
+          doc_type: Database["public"]["Enums"]["treasury_doc_type"]
+          id: string
+          next_number: number
+          padding: number
+          prefix: string
+          updated_at: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          doc_type: Database["public"]["Enums"]["treasury_doc_type"]
+          id?: string
+          next_number?: number
+          padding?: number
+          prefix: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          doc_type?: Database["public"]["Enums"]["treasury_doc_type"]
+          id?: string
+          next_number?: number
+          padding?: number
+          prefix?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_doc_series_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treasury_transactions: {
+        Row: {
+          amount: number
+          amount_base: number
+          branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          cheque_id: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          description: string | null
+          doc_date: string
+          doc_no: string
+          doc_type: Database["public"]["Enums"]["treasury_doc_type"]
+          exchange_rate: number
+          from_account_id: string | null
+          fx_gain_loss: number
+          id: string
+          journal_entry_id: string | null
+          partner_id: string | null
+          payment_method_id: string | null
+          posted_at: string | null
+          posted_by: string | null
+          reference: string | null
+          status: Database["public"]["Enums"]["treasury_status"]
+          to_account_id: string | null
+          to_amount: number | null
+          to_exchange_rate: number | null
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          amount_base?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          cheque_id?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          description?: string | null
+          doc_date?: string
+          doc_no: string
+          doc_type: Database["public"]["Enums"]["treasury_doc_type"]
+          exchange_rate?: number
+          from_account_id?: string | null
+          fx_gain_loss?: number
+          id?: string
+          journal_entry_id?: string | null
+          partner_id?: string | null
+          payment_method_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["treasury_status"]
+          to_account_id?: string | null
+          to_amount?: number | null
+          to_exchange_rate?: number | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          amount_base?: number
+          branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          cheque_id?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          description?: string | null
+          doc_date?: string
+          doc_no?: string
+          doc_type?: Database["public"]["Enums"]["treasury_doc_type"]
+          exchange_rate?: number
+          from_account_id?: string | null
+          fx_gain_loss?: number
+          id?: string
+          journal_entry_id?: string | null
+          partner_id?: string | null
+          payment_method_id?: string | null
+          posted_at?: string | null
+          posted_by?: string | null
+          reference?: string | null
+          status?: Database["public"]["Enums"]["treasury_status"]
+          to_account_id?: string | null
+          to_amount?: number | null
+          to_exchange_rate?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treasury_transactions_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "business_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treasury_transactions_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "treasury_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       unit_conversions: {
         Row: {
           company_id: string
@@ -9851,6 +10521,13 @@ export type Database = {
         }
         Returns: string
       }
+      next_treasury_doc_no: {
+        Args: {
+          _company: string
+          _type: Database["public"]["Enums"]["treasury_doc_type"]
+        }
+        Returns: string
+      }
       next_voucher_number: {
         Args: {
           _company: string
@@ -10088,6 +10765,12 @@ export type Database = {
         | "other_expense"
         | "tax"
         | "contra"
+      allocation_target:
+        | "sales_invoice"
+        | "purchase_invoice"
+        | "credit_note"
+        | "debit_note"
+        | "advance"
       app_role:
         | "owner"
         | "admin"
@@ -10120,6 +10803,15 @@ export type Database = {
         | "pharmacy"
         | "services"
         | "other"
+      cash_session_status: "open" | "closed" | "reconciled"
+      cheque_direction: "issued" | "received"
+      cheque_status:
+        | "pending"
+        | "deposited"
+        | "cleared"
+        | "bounced"
+        | "cancelled"
+        | "returned"
       coupon_scope: "single_use" | "multi_use" | "per_customer"
       custom_field_type:
         | "text"
@@ -10325,6 +11017,26 @@ export type Database = {
         | "purchase_invoice"
         | "purchase_return"
         | "debit_note"
+      treasury_account_type:
+        | "cash"
+        | "petty_cash"
+        | "bank_current"
+        | "bank_savings"
+        | "bank_fx"
+      treasury_doc_type:
+        | "cash_receipt"
+        | "cash_payment"
+        | "bank_receipt"
+        | "bank_payment"
+        | "cash_transfer"
+        | "bank_transfer"
+        | "cash_to_bank"
+        | "bank_to_cash"
+        | "fx_exchange"
+        | "petty_cash_expense"
+        | "petty_cash_topup"
+        | "cash_adjustment"
+      treasury_status: "draft" | "posted" | "cancelled"
       valuation_method: "fifo" | "wac"
       voucher_type:
         | "general_journal"
@@ -10488,6 +11200,13 @@ export const Constants = {
         "tax",
         "contra",
       ],
+      allocation_target: [
+        "sales_invoice",
+        "purchase_invoice",
+        "credit_note",
+        "debit_note",
+        "advance",
+      ],
       app_role: [
         "owner",
         "admin",
@@ -10522,6 +11241,16 @@ export const Constants = {
         "pharmacy",
         "services",
         "other",
+      ],
+      cash_session_status: ["open", "closed", "reconciled"],
+      cheque_direction: ["issued", "received"],
+      cheque_status: [
+        "pending",
+        "deposited",
+        "cleared",
+        "bounced",
+        "cancelled",
+        "returned",
       ],
       coupon_scope: ["single_use", "multi_use", "per_customer"],
       custom_field_type: [
@@ -10748,6 +11477,28 @@ export const Constants = {
         "purchase_return",
         "debit_note",
       ],
+      treasury_account_type: [
+        "cash",
+        "petty_cash",
+        "bank_current",
+        "bank_savings",
+        "bank_fx",
+      ],
+      treasury_doc_type: [
+        "cash_receipt",
+        "cash_payment",
+        "bank_receipt",
+        "bank_payment",
+        "cash_transfer",
+        "bank_transfer",
+        "cash_to_bank",
+        "bank_to_cash",
+        "fx_exchange",
+        "petty_cash_expense",
+        "petty_cash_topup",
+        "cash_adjustment",
+      ],
+      treasury_status: ["draft", "posted", "cancelled"],
       valuation_method: ["fifo", "wac"],
       voucher_type: [
         "general_journal",
