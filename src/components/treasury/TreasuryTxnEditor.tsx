@@ -354,7 +354,7 @@ function AllocationPanel({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rows.map((r) => (
+              {rows.map((r: any) => (
                 <TableRow key={r.id}>
                   <TableCell>{r.doc_no}</TableCell>
                   <TableCell>{r.doc_date}</TableCell>
