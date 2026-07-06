@@ -1,7 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-export type AppRole = "owner" | "admin" | "accountant" | "manager" | "viewer" | "warehouse_manager" | "inventory_clerk" | "auditor";
+export type AppRole =
+  | "owner" | "admin" | "accountant" | "manager" | "viewer"
+  | "warehouse_manager" | "inventory_clerk" | "auditor"
+  | "finance_manager" | "treasurer" | "cashier";
 export type Supa = SupabaseClient<Database>;
 
 export async function assertCompanyRole(
@@ -26,4 +29,7 @@ export async function assertCompanyRole(
 
 export const WRITE_ROLES: AppRole[] = ["owner", "admin", "accountant"];
 export const SETTINGS_ROLES: AppRole[] = ["owner", "admin"];
-export const READ_ROLES: AppRole[] = ["owner", "admin", "accountant", "manager", "viewer"];
+export const READ_ROLES: AppRole[] = ["owner", "admin", "accountant", "manager", "viewer", "finance_manager", "treasurer", "cashier", "auditor"];
+export const TREASURY_WRITE: AppRole[] = ["owner", "admin", "finance_manager", "treasurer", "cashier", "accountant"];
+export const TREASURY_POST: AppRole[] = ["owner", "admin", "finance_manager", "treasurer", "accountant"];
+export const TREASURY_ADMIN: AppRole[] = ["owner", "admin", "finance_manager"];

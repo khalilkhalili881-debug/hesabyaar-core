@@ -14,12 +14,20 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedTreasuryIndexRouteImport } from './routes/_authenticated/treasury/index'
 import { Route as AuthenticatedTradeIndexRouteImport } from './routes/_authenticated/trade/index'
 import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index'
 import { Route as AuthenticatedPricingIndexRouteImport } from './routes/_authenticated/pricing/index'
 import { Route as AuthenticatedPartnersIndexRouteImport } from './routes/_authenticated/partners/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
 import { Route as AuthenticatedInventoryIndexRouteImport } from './routes/_authenticated/inventory/index'
+import { Route as AuthenticatedTreasuryTransfersRouteImport } from './routes/_authenticated/treasury/transfers'
+import { Route as AuthenticatedTreasurySessionsRouteImport } from './routes/_authenticated/treasury/sessions'
+import { Route as AuthenticatedTreasuryReceiptsRouteImport } from './routes/_authenticated/treasury/receipts'
+import { Route as AuthenticatedTreasuryPaymentsRouteImport } from './routes/_authenticated/treasury/payments'
+import { Route as AuthenticatedTreasuryFxRouteImport } from './routes/_authenticated/treasury/fx'
+import { Route as AuthenticatedTreasuryChequesRouteImport } from './routes/_authenticated/treasury/cheques'
+import { Route as AuthenticatedTreasuryAccountsRouteImport } from './routes/_authenticated/treasury/accounts'
 import { Route as AuthenticatedTradeSalesReturnsRouteImport } from './routes/_authenticated/trade/sales-returns'
 import { Route as AuthenticatedTradeSalesOrdersRouteImport } from './routes/_authenticated/trade/sales-orders'
 import { Route as AuthenticatedTradeSalesInvoicesRouteImport } from './routes/_authenticated/trade/sales-invoices'
@@ -94,6 +102,14 @@ import { Route as AuthenticatedAccountingApprovalQueueRouteImport } from './rout
 import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
 import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
 import { Route as AuthenticatedInventoryTransactionsIndexRouteImport } from './routes/_authenticated/inventory/transactions.index'
+import { Route as AuthenticatedTreasuryTransfersNewRouteImport } from './routes/_authenticated/treasury/transfers.new'
+import { Route as AuthenticatedTreasuryTransfersIdRouteImport } from './routes/_authenticated/treasury/transfers.$id'
+import { Route as AuthenticatedTreasuryReceiptsNewRouteImport } from './routes/_authenticated/treasury/receipts.new'
+import { Route as AuthenticatedTreasuryReceiptsIdRouteImport } from './routes/_authenticated/treasury/receipts.$id'
+import { Route as AuthenticatedTreasuryPaymentsNewRouteImport } from './routes/_authenticated/treasury/payments.new'
+import { Route as AuthenticatedTreasuryPaymentsIdRouteImport } from './routes/_authenticated/treasury/payments.$id'
+import { Route as AuthenticatedTreasuryFxNewRouteImport } from './routes/_authenticated/treasury/fx.new'
+import { Route as AuthenticatedTreasuryFxIdRouteImport } from './routes/_authenticated/treasury/fx.$id'
 import { Route as AuthenticatedTradeSalesReturnsNewRouteImport } from './routes/_authenticated/trade/sales-returns.new'
 import { Route as AuthenticatedTradeSalesReturnsIdRouteImport } from './routes/_authenticated/trade/sales-returns.$id'
 import { Route as AuthenticatedTradeSalesOrdersNewRouteImport } from './routes/_authenticated/trade/sales-orders.new'
@@ -148,6 +164,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTreasuryIndexRoute =
+  AuthenticatedTreasuryIndexRouteImport.update({
+    id: '/treasury/',
+    path: '/treasury/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTradeIndexRoute = AuthenticatedTradeIndexRouteImport.update({
   id: '/trade/',
   path: '/trade/',
@@ -181,6 +203,47 @@ const AuthenticatedInventoryIndexRoute =
   AuthenticatedInventoryIndexRouteImport.update({
     id: '/inventory/',
     path: '/inventory/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasuryTransfersRoute =
+  AuthenticatedTreasuryTransfersRouteImport.update({
+    id: '/treasury/transfers',
+    path: '/treasury/transfers',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasurySessionsRoute =
+  AuthenticatedTreasurySessionsRouteImport.update({
+    id: '/treasury/sessions',
+    path: '/treasury/sessions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasuryReceiptsRoute =
+  AuthenticatedTreasuryReceiptsRouteImport.update({
+    id: '/treasury/receipts',
+    path: '/treasury/receipts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasuryPaymentsRoute =
+  AuthenticatedTreasuryPaymentsRouteImport.update({
+    id: '/treasury/payments',
+    path: '/treasury/payments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasuryFxRoute = AuthenticatedTreasuryFxRouteImport.update({
+  id: '/treasury/fx',
+  path: '/treasury/fx',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTreasuryChequesRoute =
+  AuthenticatedTreasuryChequesRouteImport.update({
+    id: '/treasury/cheques',
+    path: '/treasury/cheques',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTreasuryAccountsRoute =
+  AuthenticatedTreasuryAccountsRouteImport.update({
+    id: '/treasury/accounts',
+    path: '/treasury/accounts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedTradeSalesReturnsRoute =
@@ -625,6 +688,54 @@ const AuthenticatedInventoryTransactionsIndexRoute =
     path: '/inventory/transactions/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTreasuryTransfersNewRoute =
+  AuthenticatedTreasuryTransfersNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTreasuryTransfersRoute,
+  } as any)
+const AuthenticatedTreasuryTransfersIdRoute =
+  AuthenticatedTreasuryTransfersIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTreasuryTransfersRoute,
+  } as any)
+const AuthenticatedTreasuryReceiptsNewRoute =
+  AuthenticatedTreasuryReceiptsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTreasuryReceiptsRoute,
+  } as any)
+const AuthenticatedTreasuryReceiptsIdRoute =
+  AuthenticatedTreasuryReceiptsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTreasuryReceiptsRoute,
+  } as any)
+const AuthenticatedTreasuryPaymentsNewRoute =
+  AuthenticatedTreasuryPaymentsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTreasuryPaymentsRoute,
+  } as any)
+const AuthenticatedTreasuryPaymentsIdRoute =
+  AuthenticatedTreasuryPaymentsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTreasuryPaymentsRoute,
+  } as any)
+const AuthenticatedTreasuryFxNewRoute =
+  AuthenticatedTreasuryFxNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedTreasuryFxRoute,
+  } as any)
+const AuthenticatedTreasuryFxIdRoute =
+  AuthenticatedTreasuryFxIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedTreasuryFxRoute,
+  } as any)
 const AuthenticatedTradeSalesReturnsNewRoute =
   AuthenticatedTradeSalesReturnsNewRouteImport.update({
     id: '/new',
@@ -878,12 +989,20 @@ export interface FileRoutesByFullPath {
   '/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
   '/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
   '/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
+  '/treasury/accounts': typeof AuthenticatedTreasuryAccountsRoute
+  '/treasury/cheques': typeof AuthenticatedTreasuryChequesRoute
+  '/treasury/fx': typeof AuthenticatedTreasuryFxRouteWithChildren
+  '/treasury/payments': typeof AuthenticatedTreasuryPaymentsRouteWithChildren
+  '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
+  '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
+  '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
   '/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/partners/': typeof AuthenticatedPartnersIndexRoute
   '/pricing/': typeof AuthenticatedPricingIndexRoute
   '/products/': typeof AuthenticatedProductsIndexRoute
   '/trade/': typeof AuthenticatedTradeIndexRoute
+  '/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
@@ -913,6 +1032,14 @@ export interface FileRoutesByFullPath {
   '/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
   '/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
   '/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
+  '/treasury/fx/$id': typeof AuthenticatedTreasuryFxIdRoute
+  '/treasury/fx/new': typeof AuthenticatedTreasuryFxNewRoute
+  '/treasury/payments/$id': typeof AuthenticatedTreasuryPaymentsIdRoute
+  '/treasury/payments/new': typeof AuthenticatedTreasuryPaymentsNewRoute
+  '/treasury/receipts/$id': typeof AuthenticatedTreasuryReceiptsIdRoute
+  '/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
+  '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
+  '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -993,12 +1120,20 @@ export interface FileRoutesByTo {
   '/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
   '/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
   '/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
+  '/treasury/accounts': typeof AuthenticatedTreasuryAccountsRoute
+  '/treasury/cheques': typeof AuthenticatedTreasuryChequesRoute
+  '/treasury/fx': typeof AuthenticatedTreasuryFxRouteWithChildren
+  '/treasury/payments': typeof AuthenticatedTreasuryPaymentsRouteWithChildren
+  '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
+  '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
+  '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
   '/inventory': typeof AuthenticatedInventoryIndexRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/partners': typeof AuthenticatedPartnersIndexRoute
   '/pricing': typeof AuthenticatedPricingIndexRoute
   '/products': typeof AuthenticatedProductsIndexRoute
   '/trade': typeof AuthenticatedTradeIndexRoute
+  '/treasury': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
@@ -1028,6 +1163,14 @@ export interface FileRoutesByTo {
   '/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
   '/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
   '/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
+  '/treasury/fx/$id': typeof AuthenticatedTreasuryFxIdRoute
+  '/treasury/fx/new': typeof AuthenticatedTreasuryFxNewRoute
+  '/treasury/payments/$id': typeof AuthenticatedTreasuryPaymentsIdRoute
+  '/treasury/payments/new': typeof AuthenticatedTreasuryPaymentsNewRoute
+  '/treasury/receipts/$id': typeof AuthenticatedTreasuryReceiptsIdRoute
+  '/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
+  '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
+  '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/inventory/transactions': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRoutesById {
@@ -1110,12 +1253,20 @@ export interface FileRoutesById {
   '/_authenticated/trade/sales-invoices': typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
   '/_authenticated/trade/sales-orders': typeof AuthenticatedTradeSalesOrdersRouteWithChildren
   '/_authenticated/trade/sales-returns': typeof AuthenticatedTradeSalesReturnsRouteWithChildren
+  '/_authenticated/treasury/accounts': typeof AuthenticatedTreasuryAccountsRoute
+  '/_authenticated/treasury/cheques': typeof AuthenticatedTreasuryChequesRoute
+  '/_authenticated/treasury/fx': typeof AuthenticatedTreasuryFxRouteWithChildren
+  '/_authenticated/treasury/payments': typeof AuthenticatedTreasuryPaymentsRouteWithChildren
+  '/_authenticated/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
+  '/_authenticated/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
+  '/_authenticated/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
   '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/partners/': typeof AuthenticatedPartnersIndexRoute
   '/_authenticated/pricing/': typeof AuthenticatedPricingIndexRoute
   '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
   '/_authenticated/trade/': typeof AuthenticatedTradeIndexRoute
+  '/_authenticated/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
@@ -1145,6 +1296,14 @@ export interface FileRoutesById {
   '/_authenticated/trade/sales-orders/new': typeof AuthenticatedTradeSalesOrdersNewRoute
   '/_authenticated/trade/sales-returns/$id': typeof AuthenticatedTradeSalesReturnsIdRoute
   '/_authenticated/trade/sales-returns/new': typeof AuthenticatedTradeSalesReturnsNewRoute
+  '/_authenticated/treasury/fx/$id': typeof AuthenticatedTreasuryFxIdRoute
+  '/_authenticated/treasury/fx/new': typeof AuthenticatedTreasuryFxNewRoute
+  '/_authenticated/treasury/payments/$id': typeof AuthenticatedTreasuryPaymentsIdRoute
+  '/_authenticated/treasury/payments/new': typeof AuthenticatedTreasuryPaymentsNewRoute
+  '/_authenticated/treasury/receipts/$id': typeof AuthenticatedTreasuryReceiptsIdRoute
+  '/_authenticated/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
+  '/_authenticated/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
+  '/_authenticated/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/_authenticated/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
 }
 export interface FileRouteTypes {
@@ -1227,12 +1386,20 @@ export interface FileRouteTypes {
     | '/trade/sales-invoices'
     | '/trade/sales-orders'
     | '/trade/sales-returns'
+    | '/treasury/accounts'
+    | '/treasury/cheques'
+    | '/treasury/fx'
+    | '/treasury/payments'
+    | '/treasury/receipts'
+    | '/treasury/sessions'
+    | '/treasury/transfers'
     | '/inventory/'
     | '/master-data/'
     | '/partners/'
     | '/pricing/'
     | '/products/'
     | '/trade/'
+    | '/treasury/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
     | '/inventory/transactions/$id'
@@ -1262,6 +1429,14 @@ export interface FileRouteTypes {
     | '/trade/sales-orders/new'
     | '/trade/sales-returns/$id'
     | '/trade/sales-returns/new'
+    | '/treasury/fx/$id'
+    | '/treasury/fx/new'
+    | '/treasury/payments/$id'
+    | '/treasury/payments/new'
+    | '/treasury/receipts/$id'
+    | '/treasury/receipts/new'
+    | '/treasury/transfers/$id'
+    | '/treasury/transfers/new'
     | '/inventory/transactions/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1342,12 +1517,20 @@ export interface FileRouteTypes {
     | '/trade/sales-invoices'
     | '/trade/sales-orders'
     | '/trade/sales-returns'
+    | '/treasury/accounts'
+    | '/treasury/cheques'
+    | '/treasury/fx'
+    | '/treasury/payments'
+    | '/treasury/receipts'
+    | '/treasury/sessions'
+    | '/treasury/transfers'
     | '/inventory'
     | '/master-data'
     | '/partners'
     | '/pricing'
     | '/products'
     | '/trade'
+    | '/treasury'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
     | '/inventory/transactions/$id'
@@ -1377,6 +1560,14 @@ export interface FileRouteTypes {
     | '/trade/sales-orders/new'
     | '/trade/sales-returns/$id'
     | '/trade/sales-returns/new'
+    | '/treasury/fx/$id'
+    | '/treasury/fx/new'
+    | '/treasury/payments/$id'
+    | '/treasury/payments/new'
+    | '/treasury/receipts/$id'
+    | '/treasury/receipts/new'
+    | '/treasury/transfers/$id'
+    | '/treasury/transfers/new'
     | '/inventory/transactions'
   id:
     | '__root__'
@@ -1458,12 +1649,20 @@ export interface FileRouteTypes {
     | '/_authenticated/trade/sales-invoices'
     | '/_authenticated/trade/sales-orders'
     | '/_authenticated/trade/sales-returns'
+    | '/_authenticated/treasury/accounts'
+    | '/_authenticated/treasury/cheques'
+    | '/_authenticated/treasury/fx'
+    | '/_authenticated/treasury/payments'
+    | '/_authenticated/treasury/receipts'
+    | '/_authenticated/treasury/sessions'
+    | '/_authenticated/treasury/transfers'
     | '/_authenticated/inventory/'
     | '/_authenticated/master-data/'
     | '/_authenticated/partners/'
     | '/_authenticated/pricing/'
     | '/_authenticated/products/'
     | '/_authenticated/trade/'
+    | '/_authenticated/treasury/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
     | '/_authenticated/inventory/transactions/$id'
@@ -1493,6 +1692,14 @@ export interface FileRouteTypes {
     | '/_authenticated/trade/sales-orders/new'
     | '/_authenticated/trade/sales-returns/$id'
     | '/_authenticated/trade/sales-returns/new'
+    | '/_authenticated/treasury/fx/$id'
+    | '/_authenticated/treasury/fx/new'
+    | '/_authenticated/treasury/payments/$id'
+    | '/_authenticated/treasury/payments/new'
+    | '/_authenticated/treasury/receipts/$id'
+    | '/_authenticated/treasury/receipts/new'
+    | '/_authenticated/treasury/transfers/$id'
+    | '/_authenticated/treasury/transfers/new'
     | '/_authenticated/inventory/transactions/'
   fileRoutesById: FileRoutesById
 }
@@ -1539,6 +1746,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/treasury/': {
+      id: '/_authenticated/treasury/'
+      path: '/treasury'
+      fullPath: '/treasury/'
+      preLoaderRoute: typeof AuthenticatedTreasuryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/trade/': {
       id: '/_authenticated/trade/'
       path: '/trade'
@@ -1579,6 +1793,55 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory/'
       preLoaderRoute: typeof AuthenticatedInventoryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/transfers': {
+      id: '/_authenticated/treasury/transfers'
+      path: '/treasury/transfers'
+      fullPath: '/treasury/transfers'
+      preLoaderRoute: typeof AuthenticatedTreasuryTransfersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/sessions': {
+      id: '/_authenticated/treasury/sessions'
+      path: '/treasury/sessions'
+      fullPath: '/treasury/sessions'
+      preLoaderRoute: typeof AuthenticatedTreasurySessionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/receipts': {
+      id: '/_authenticated/treasury/receipts'
+      path: '/treasury/receipts'
+      fullPath: '/treasury/receipts'
+      preLoaderRoute: typeof AuthenticatedTreasuryReceiptsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/payments': {
+      id: '/_authenticated/treasury/payments'
+      path: '/treasury/payments'
+      fullPath: '/treasury/payments'
+      preLoaderRoute: typeof AuthenticatedTreasuryPaymentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/fx': {
+      id: '/_authenticated/treasury/fx'
+      path: '/treasury/fx'
+      fullPath: '/treasury/fx'
+      preLoaderRoute: typeof AuthenticatedTreasuryFxRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/cheques': {
+      id: '/_authenticated/treasury/cheques'
+      path: '/treasury/cheques'
+      fullPath: '/treasury/cheques'
+      preLoaderRoute: typeof AuthenticatedTreasuryChequesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/treasury/accounts': {
+      id: '/_authenticated/treasury/accounts'
+      path: '/treasury/accounts'
+      fullPath: '/treasury/accounts'
+      preLoaderRoute: typeof AuthenticatedTreasuryAccountsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/trade/sales-returns': {
@@ -2099,6 +2362,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryTransactionsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/treasury/transfers/new': {
+      id: '/_authenticated/treasury/transfers/new'
+      path: '/new'
+      fullPath: '/treasury/transfers/new'
+      preLoaderRoute: typeof AuthenticatedTreasuryTransfersNewRouteImport
+      parentRoute: typeof AuthenticatedTreasuryTransfersRoute
+    }
+    '/_authenticated/treasury/transfers/$id': {
+      id: '/_authenticated/treasury/transfers/$id'
+      path: '/$id'
+      fullPath: '/treasury/transfers/$id'
+      preLoaderRoute: typeof AuthenticatedTreasuryTransfersIdRouteImport
+      parentRoute: typeof AuthenticatedTreasuryTransfersRoute
+    }
+    '/_authenticated/treasury/receipts/new': {
+      id: '/_authenticated/treasury/receipts/new'
+      path: '/new'
+      fullPath: '/treasury/receipts/new'
+      preLoaderRoute: typeof AuthenticatedTreasuryReceiptsNewRouteImport
+      parentRoute: typeof AuthenticatedTreasuryReceiptsRoute
+    }
+    '/_authenticated/treasury/receipts/$id': {
+      id: '/_authenticated/treasury/receipts/$id'
+      path: '/$id'
+      fullPath: '/treasury/receipts/$id'
+      preLoaderRoute: typeof AuthenticatedTreasuryReceiptsIdRouteImport
+      parentRoute: typeof AuthenticatedTreasuryReceiptsRoute
+    }
+    '/_authenticated/treasury/payments/new': {
+      id: '/_authenticated/treasury/payments/new'
+      path: '/new'
+      fullPath: '/treasury/payments/new'
+      preLoaderRoute: typeof AuthenticatedTreasuryPaymentsNewRouteImport
+      parentRoute: typeof AuthenticatedTreasuryPaymentsRoute
+    }
+    '/_authenticated/treasury/payments/$id': {
+      id: '/_authenticated/treasury/payments/$id'
+      path: '/$id'
+      fullPath: '/treasury/payments/$id'
+      preLoaderRoute: typeof AuthenticatedTreasuryPaymentsIdRouteImport
+      parentRoute: typeof AuthenticatedTreasuryPaymentsRoute
+    }
+    '/_authenticated/treasury/fx/new': {
+      id: '/_authenticated/treasury/fx/new'
+      path: '/new'
+      fullPath: '/treasury/fx/new'
+      preLoaderRoute: typeof AuthenticatedTreasuryFxNewRouteImport
+      parentRoute: typeof AuthenticatedTreasuryFxRoute
+    }
+    '/_authenticated/treasury/fx/$id': {
+      id: '/_authenticated/treasury/fx/$id'
+      path: '/$id'
+      fullPath: '/treasury/fx/$id'
+      preLoaderRoute: typeof AuthenticatedTreasuryFxIdRouteImport
+      parentRoute: typeof AuthenticatedTreasuryFxRoute
+    }
     '/_authenticated/trade/sales-returns/new': {
       id: '/_authenticated/trade/sales-returns/new'
       path: '/new'
@@ -2533,6 +2852,74 @@ const AuthenticatedTradeSalesReturnsRouteWithChildren =
     AuthenticatedTradeSalesReturnsRouteChildren,
   )
 
+interface AuthenticatedTreasuryFxRouteChildren {
+  AuthenticatedTreasuryFxIdRoute: typeof AuthenticatedTreasuryFxIdRoute
+  AuthenticatedTreasuryFxNewRoute: typeof AuthenticatedTreasuryFxNewRoute
+}
+
+const AuthenticatedTreasuryFxRouteChildren: AuthenticatedTreasuryFxRouteChildren =
+  {
+    AuthenticatedTreasuryFxIdRoute: AuthenticatedTreasuryFxIdRoute,
+    AuthenticatedTreasuryFxNewRoute: AuthenticatedTreasuryFxNewRoute,
+  }
+
+const AuthenticatedTreasuryFxRouteWithChildren =
+  AuthenticatedTreasuryFxRoute._addFileChildren(
+    AuthenticatedTreasuryFxRouteChildren,
+  )
+
+interface AuthenticatedTreasuryPaymentsRouteChildren {
+  AuthenticatedTreasuryPaymentsIdRoute: typeof AuthenticatedTreasuryPaymentsIdRoute
+  AuthenticatedTreasuryPaymentsNewRoute: typeof AuthenticatedTreasuryPaymentsNewRoute
+}
+
+const AuthenticatedTreasuryPaymentsRouteChildren: AuthenticatedTreasuryPaymentsRouteChildren =
+  {
+    AuthenticatedTreasuryPaymentsIdRoute: AuthenticatedTreasuryPaymentsIdRoute,
+    AuthenticatedTreasuryPaymentsNewRoute:
+      AuthenticatedTreasuryPaymentsNewRoute,
+  }
+
+const AuthenticatedTreasuryPaymentsRouteWithChildren =
+  AuthenticatedTreasuryPaymentsRoute._addFileChildren(
+    AuthenticatedTreasuryPaymentsRouteChildren,
+  )
+
+interface AuthenticatedTreasuryReceiptsRouteChildren {
+  AuthenticatedTreasuryReceiptsIdRoute: typeof AuthenticatedTreasuryReceiptsIdRoute
+  AuthenticatedTreasuryReceiptsNewRoute: typeof AuthenticatedTreasuryReceiptsNewRoute
+}
+
+const AuthenticatedTreasuryReceiptsRouteChildren: AuthenticatedTreasuryReceiptsRouteChildren =
+  {
+    AuthenticatedTreasuryReceiptsIdRoute: AuthenticatedTreasuryReceiptsIdRoute,
+    AuthenticatedTreasuryReceiptsNewRoute:
+      AuthenticatedTreasuryReceiptsNewRoute,
+  }
+
+const AuthenticatedTreasuryReceiptsRouteWithChildren =
+  AuthenticatedTreasuryReceiptsRoute._addFileChildren(
+    AuthenticatedTreasuryReceiptsRouteChildren,
+  )
+
+interface AuthenticatedTreasuryTransfersRouteChildren {
+  AuthenticatedTreasuryTransfersIdRoute: typeof AuthenticatedTreasuryTransfersIdRoute
+  AuthenticatedTreasuryTransfersNewRoute: typeof AuthenticatedTreasuryTransfersNewRoute
+}
+
+const AuthenticatedTreasuryTransfersRouteChildren: AuthenticatedTreasuryTransfersRouteChildren =
+  {
+    AuthenticatedTreasuryTransfersIdRoute:
+      AuthenticatedTreasuryTransfersIdRoute,
+    AuthenticatedTreasuryTransfersNewRoute:
+      AuthenticatedTreasuryTransfersNewRoute,
+  }
+
+const AuthenticatedTreasuryTransfersRouteWithChildren =
+  AuthenticatedTreasuryTransfersRoute._addFileChildren(
+    AuthenticatedTreasuryTransfersRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
@@ -2609,12 +2996,20 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTradeSalesInvoicesRoute: typeof AuthenticatedTradeSalesInvoicesRouteWithChildren
   AuthenticatedTradeSalesOrdersRoute: typeof AuthenticatedTradeSalesOrdersRouteWithChildren
   AuthenticatedTradeSalesReturnsRoute: typeof AuthenticatedTradeSalesReturnsRouteWithChildren
+  AuthenticatedTreasuryAccountsRoute: typeof AuthenticatedTreasuryAccountsRoute
+  AuthenticatedTreasuryChequesRoute: typeof AuthenticatedTreasuryChequesRoute
+  AuthenticatedTreasuryFxRoute: typeof AuthenticatedTreasuryFxRouteWithChildren
+  AuthenticatedTreasuryPaymentsRoute: typeof AuthenticatedTreasuryPaymentsRouteWithChildren
+  AuthenticatedTreasuryReceiptsRoute: typeof AuthenticatedTreasuryReceiptsRouteWithChildren
+  AuthenticatedTreasurySessionsRoute: typeof AuthenticatedTreasurySessionsRoute
+  AuthenticatedTreasuryTransfersRoute: typeof AuthenticatedTreasuryTransfersRouteWithChildren
   AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
   AuthenticatedPartnersIndexRoute: typeof AuthenticatedPartnersIndexRoute
   AuthenticatedPricingIndexRoute: typeof AuthenticatedPricingIndexRoute
   AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
   AuthenticatedTradeIndexRoute: typeof AuthenticatedTradeIndexRoute
+  AuthenticatedTreasuryIndexRoute: typeof AuthenticatedTreasuryIndexRoute
   AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
   AuthenticatedInventoryTransactionsNewRoute: typeof AuthenticatedInventoryTransactionsNewRoute
   AuthenticatedPricingPriceListsIdRoute: typeof AuthenticatedPricingPriceListsIdRoute
@@ -2741,12 +3136,23 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedTradeSalesOrdersRouteWithChildren,
   AuthenticatedTradeSalesReturnsRoute:
     AuthenticatedTradeSalesReturnsRouteWithChildren,
+  AuthenticatedTreasuryAccountsRoute: AuthenticatedTreasuryAccountsRoute,
+  AuthenticatedTreasuryChequesRoute: AuthenticatedTreasuryChequesRoute,
+  AuthenticatedTreasuryFxRoute: AuthenticatedTreasuryFxRouteWithChildren,
+  AuthenticatedTreasuryPaymentsRoute:
+    AuthenticatedTreasuryPaymentsRouteWithChildren,
+  AuthenticatedTreasuryReceiptsRoute:
+    AuthenticatedTreasuryReceiptsRouteWithChildren,
+  AuthenticatedTreasurySessionsRoute: AuthenticatedTreasurySessionsRoute,
+  AuthenticatedTreasuryTransfersRoute:
+    AuthenticatedTreasuryTransfersRouteWithChildren,
   AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
   AuthenticatedPartnersIndexRoute: AuthenticatedPartnersIndexRoute,
   AuthenticatedPricingIndexRoute: AuthenticatedPricingIndexRoute,
   AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
   AuthenticatedTradeIndexRoute: AuthenticatedTradeIndexRoute,
+  AuthenticatedTreasuryIndexRoute: AuthenticatedTreasuryIndexRoute,
   AuthenticatedInventoryTransactionsIdRoute:
     AuthenticatedInventoryTransactionsIdRoute,
   AuthenticatedInventoryTransactionsNewRoute:
@@ -2767,13 +3173,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
