@@ -123,6 +123,7 @@ import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes
 import { Route as AuthenticatedAdministrationNotificationsRouteImport } from './routes/_authenticated/administration/notifications'
 import { Route as AuthenticatedAdministrationMonitoringRouteImport } from './routes/_authenticated/administration/monitoring'
 import { Route as AuthenticatedAdministrationLicenseRouteImport } from './routes/_authenticated/administration/license'
+import { Route as AuthenticatedAdministrationGovernanceServerRouteImport } from './routes/_authenticated/administration/governance-server'
 import { Route as AuthenticatedAdministrationGovernanceRouteImport } from './routes/_authenticated/administration/governance'
 import { Route as AuthenticatedAdministrationFilesRouteImport } from './routes/_authenticated/administration/files'
 import { Route as AuthenticatedAdministrationDevicesRouteImport } from './routes/_authenticated/administration/devices'
@@ -862,6 +863,12 @@ const AuthenticatedAdministrationLicenseRoute =
     path: '/administration/license',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationGovernanceServerRoute =
+  AuthenticatedAdministrationGovernanceServerRouteImport.update({
+    id: '/administration/governance-server',
+    path: '/administration/governance-server',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationGovernanceRoute =
   AuthenticatedAdministrationGovernanceRouteImport.update({
     id: '/administration/governance',
@@ -1300,6 +1307,7 @@ export interface FileRoutesByFullPath {
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/governance': typeof AuthenticatedAdministrationGovernanceRoute
+  '/administration/governance-server': typeof AuthenticatedAdministrationGovernanceServerRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
@@ -1483,6 +1491,7 @@ export interface FileRoutesByTo {
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/governance': typeof AuthenticatedAdministrationGovernanceRoute
+  '/administration/governance-server': typeof AuthenticatedAdministrationGovernanceServerRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
@@ -1668,6 +1677,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/_authenticated/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/_authenticated/administration/governance': typeof AuthenticatedAdministrationGovernanceRoute
+  '/_authenticated/administration/governance-server': typeof AuthenticatedAdministrationGovernanceServerRoute
   '/_authenticated/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/_authenticated/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
   '/_authenticated/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
@@ -1853,6 +1863,7 @@ export interface FileRouteTypes {
     | '/administration/devices'
     | '/administration/files'
     | '/administration/governance'
+    | '/administration/governance-server'
     | '/administration/license'
     | '/administration/monitoring'
     | '/administration/notifications'
@@ -2036,6 +2047,7 @@ export interface FileRouteTypes {
     | '/administration/devices'
     | '/administration/files'
     | '/administration/governance'
+    | '/administration/governance-server'
     | '/administration/license'
     | '/administration/monitoring'
     | '/administration/notifications'
@@ -2220,6 +2232,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/devices'
     | '/_authenticated/administration/files'
     | '/_authenticated/administration/governance'
+    | '/_authenticated/administration/governance-server'
     | '/_authenticated/administration/license'
     | '/_authenticated/administration/monitoring'
     | '/_authenticated/administration/notifications'
@@ -3182,6 +3195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationLicenseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/governance-server': {
+      id: '/_authenticated/administration/governance-server'
+      path: '/administration/governance-server'
+      fullPath: '/administration/governance-server'
+      preLoaderRoute: typeof AuthenticatedAdministrationGovernanceServerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/governance': {
       id: '/_authenticated/administration/governance'
       path: '/administration/governance'
@@ -4030,6 +4050,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationDevicesRoute: typeof AuthenticatedAdministrationDevicesRoute
   AuthenticatedAdministrationFilesRoute: typeof AuthenticatedAdministrationFilesRoute
   AuthenticatedAdministrationGovernanceRoute: typeof AuthenticatedAdministrationGovernanceRoute
+  AuthenticatedAdministrationGovernanceServerRoute: typeof AuthenticatedAdministrationGovernanceServerRoute
   AuthenticatedAdministrationLicenseRoute: typeof AuthenticatedAdministrationLicenseRoute
   AuthenticatedAdministrationMonitoringRoute: typeof AuthenticatedAdministrationMonitoringRoute
   AuthenticatedAdministrationNotificationsRoute: typeof AuthenticatedAdministrationNotificationsRoute
@@ -4190,6 +4211,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministrationFilesRoute: AuthenticatedAdministrationFilesRoute,
   AuthenticatedAdministrationGovernanceRoute:
     AuthenticatedAdministrationGovernanceRoute,
+  AuthenticatedAdministrationGovernanceServerRoute:
+    AuthenticatedAdministrationGovernanceServerRoute,
   AuthenticatedAdministrationLicenseRoute:
     AuthenticatedAdministrationLicenseRoute,
   AuthenticatedAdministrationMonitoringRoute:
