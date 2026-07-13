@@ -714,7 +714,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.6 — Offline File Storage & Attachment Sync", status: "read-only" },
+          { label: "Version 1.8.7 — Enterprise Authentication Foundation", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
