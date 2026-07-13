@@ -75,6 +75,7 @@ export const RELEASE_HISTORY: ReleaseEntry[] = [
   { version: "1.9.6", releaseId: "HY-2026-012", name: "Workflow & Approval Engine",           buildNumber: 1960,  buildDate: "2026-07-10", type: "minor",         channel: "production", qa: "certified", certification: "enterprise-certified", features: ["Configurable Workflows", "Approval Inbox", "Rule Engine"] },
   { version: "1.9.7", releaseId: "HY-2026-013", name: "Enterprise Release Management",        buildNumber: 1970,  buildDate: "2026-07-13", type: "minor",         channel: "production", qa: "certified", certification: "enterprise-certified", features: ["Central Version Registry", "Release History", "Semver Policy", "Build Metadata"] },
   { version: "1.9.8", releaseId: "HY-2026-014", name: "Enterprise Audit Trail & Activity Timeline", buildNumber: 1980, buildDate: "2026-07-13", type: "minor",     channel: "production", qa: "certified", certification: "enterprise-certified", features: ["Audit Engine", "Immutable Hash Chain", "Audit Center", "Activity Timeline", "CSV Export"] },
+  { version: "1.9.9", releaseId: "HY-2026-015", name: "Enterprise Settings & Configuration Center", buildNumber: 1990, buildDate: "2026-07-13", type: "minor",     channel: "production", qa: "certified", certification: "enterprise-certified", features: ["Settings Center", "Roles & Permission Matrix", "Security Configuration", "Audit Configuration", "Appearance & Localization"] },
 ];
 
 // ---- Derived: current release ----
