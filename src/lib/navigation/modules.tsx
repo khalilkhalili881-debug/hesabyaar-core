@@ -39,7 +39,18 @@ import {
   Building,
   TrendingUp,
   Bell,
+  ShieldCheck,
+  Smartphone,
+  KeyRound,
+  HardDrive,
+  RefreshCw,
+  FolderCog,
+  CloudOff,
+  GitMerge,
+  Activity,
+  BadgeCheck,
 } from "lucide-react";
+
 import { registerCategory, registerModules, type NavModule } from "./registry";
 
 // =====================================================================
