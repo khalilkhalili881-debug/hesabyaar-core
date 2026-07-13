@@ -17,9 +17,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { LogOut, Moon, Sun, User, Palette, Languages, Rows3, Keyboard } from "lucide-react";
+import { LogOut, Moon, Sun, User, Palette, Languages, Rows3, Keyboard, Building2, MapPin, Wifi, WifiOff, ShieldCheck, HardDrive, RefreshCw, BadgeCheck, Clock } from "lucide-react";
 import { useTheme, useDensity, useLocale } from "@/lib/navigation/user-prefs";
 import { useActiveCompany } from "@/lib/active-company";
+import { useEnterpriseStatus, toneClasses, type StatusTone } from "@/lib/status/enterprise-status";
+import { cn } from "@/lib/utils";
 
 export function UserMenu() {
   const { theme, setTheme } = useTheme();
