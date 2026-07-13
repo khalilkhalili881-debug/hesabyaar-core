@@ -11,3 +11,4 @@ export * from "./txn-queue";
 export * from "./sync-log";
 export * from "./sync-engine";
 export * from "./conflicts";
+export * from "./backup";
