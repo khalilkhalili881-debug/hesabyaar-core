@@ -12,3 +12,5 @@ export * from "./sync-log";
 export * from "./sync-engine";
 export * from "./conflicts";
 export * from "./backup";
+export * from "./file-types";
+export * from "./file-storage";
