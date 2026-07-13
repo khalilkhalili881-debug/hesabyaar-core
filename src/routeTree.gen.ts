@@ -47,6 +47,7 @@ import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authentic
 import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
 import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
 import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
+import { Route as AuthenticatedReportsAnalyticsRouteImport } from './routes/_authenticated/reports/analytics'
 import { Route as AuthenticatedReportsAlertsRouteImport } from './routes/_authenticated/reports/alerts'
 import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
@@ -368,6 +369,12 @@ const AuthenticatedReportsBalanceSheetRoute =
   AuthenticatedReportsBalanceSheetRouteImport.update({
     id: '/reports/balance-sheet',
     path: '/reports/balance-sheet',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsAnalyticsRoute =
+  AuthenticatedReportsAnalyticsRouteImport.update({
+    id: '/reports/analytics',
+    path: '/reports/analytics',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsAlertsRoute =
@@ -1055,6 +1062,7 @@ export interface FileRoutesByFullPath {
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
@@ -1197,6 +1205,7 @@ export interface FileRoutesByTo {
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
@@ -1341,6 +1350,7 @@ export interface FileRoutesById {
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
   '/_authenticated/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/_authenticated/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
@@ -1485,6 +1495,7 @@ export interface FileRouteTypes {
     | '/products/dashboard'
     | '/products/new'
     | '/reports/alerts'
+    | '/reports/analytics'
     | '/reports/balance-sheet'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
@@ -1627,6 +1638,7 @@ export interface FileRouteTypes {
     | '/products/dashboard'
     | '/products/new'
     | '/reports/alerts'
+    | '/reports/analytics'
     | '/reports/balance-sheet'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
@@ -1770,6 +1782,7 @@ export interface FileRouteTypes {
     | '/_authenticated/products/dashboard'
     | '/_authenticated/products/new'
     | '/_authenticated/reports/alerts'
+    | '/_authenticated/reports/analytics'
     | '/_authenticated/reports/balance-sheet'
     | '/_authenticated/reports/cash-flow'
     | '/_authenticated/reports/cfo-dashboard'
@@ -2117,6 +2130,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/balance-sheet'
       fullPath: '/reports/balance-sheet'
       preLoaderRoute: typeof AuthenticatedReportsBalanceSheetRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/analytics': {
+      id: '/_authenticated/reports/analytics'
+      path: '/reports/analytics'
+      fullPath: '/reports/analytics'
+      preLoaderRoute: typeof AuthenticatedReportsAnalyticsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/alerts': {
@@ -3223,6 +3243,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
   AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
   AuthenticatedReportsAlertsRoute: typeof AuthenticatedReportsAlertsRoute
+  AuthenticatedReportsAnalyticsRoute: typeof AuthenticatedReportsAnalyticsRoute
   AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
   AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
   AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
@@ -3361,6 +3382,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
   AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
   AuthenticatedReportsAlertsRoute: AuthenticatedReportsAlertsRoute,
+  AuthenticatedReportsAnalyticsRoute: AuthenticatedReportsAnalyticsRoute,
   AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
   AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
   AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
