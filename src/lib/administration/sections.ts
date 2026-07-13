@@ -51,6 +51,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
           { label: "Data Quality", to: "/administration/governance" },
           { label: "Privacy Controls", to: "/administration/governance" },
           { label: "Financial Protection", to: "/administration/governance" },
+          { label: "Server-Side Enforcement", to: "/administration/governance-server" },
         ],
       },
     ],
