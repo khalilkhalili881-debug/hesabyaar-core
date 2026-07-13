@@ -632,6 +632,32 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "conflicts",
+    emoji: "⚖️",
+    title: "Conflict Resolution Center",
+    tagline: "Detect and resolve multi-user / multi-device conflicts safely — with strict rules for financial data.",
+    groups: [
+      {
+        title: "Review",
+        items: [
+          { label: "Open Conflict Center", to: "/administration/conflicts" },
+          { label: "Compare local vs server versions", to: "/administration/conflicts" },
+          { label: "Financial data protection", to: "/administration/conflicts" },
+        ],
+      },
+      {
+        title: "Resolution options",
+        items: [
+          { label: "Keep local version", to: "/administration/conflicts" },
+          { label: "Keep server version", to: "/administration/conflicts" },
+          { label: "Merge non-conflicting fields", to: "/administration/conflicts" },
+          { label: "Manual review", to: "/administration/conflicts" },
+          { label: "Administrator decision", to: "/administration/conflicts" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -641,7 +667,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.3 — Enterprise Sync Engine", status: "read-only" },
+          { label: "Version 1.8.4 — Conflict Resolution & Data Integrity", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
