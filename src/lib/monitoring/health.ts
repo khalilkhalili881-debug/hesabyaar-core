@@ -133,7 +133,7 @@ export async function runHealthChecks(companyId: string | null): Promise<HealthR
   // Storage (offline files)
   const files = await timed(async () => {
     if (!companyId) return { count: 0 };
-    const list = await fileStore.list(companyId).catch(() => []);
+    const list = await listFiles(companyId).catch(() => []);
     return { count: list.length };
   });
   checks.push({
