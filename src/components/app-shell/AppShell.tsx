@@ -83,10 +83,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (hasNoCompanies) return <OnboardingGate>{children}</OnboardingGate>;
 
   return (
-    <div className="flex min-h-screen w-full bg-muted/30">
+    <div className="flex min-h-dvh w-full bg-muted/30">
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block",
+          "sticky top-0 hidden h-dvh shrink-0 border-r transition-[width] duration-200 lg:block",
           collapsed ? "w-14" : "w-64",
         )}
       >
