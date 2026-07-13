@@ -184,6 +184,7 @@ import { Route as AuthenticatedPurchaseSuppliersIdRouteImport } from './routes/_
 import { Route as AuthenticatedPricingPriceListsIdRouteImport } from './routes/_authenticated/pricing/price-lists.$id'
 import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
 import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
+import { Route as AuthenticatedAdministrationSettingsCategoryRouteImport } from './routes/_authenticated/administration/settings.$category'
 import { Route as AuthenticatedAdministrationOfflineQueueNewRouteImport } from './routes/_authenticated/administration/offline-queue.new'
 import { Route as AuthenticatedAccountingRecurringJournalsNewRouteImport } from './routes/_authenticated/accounting/recurring-journals.new'
 import { Route as AuthenticatedAccountingRecurringJournalsIdRouteImport } from './routes/_authenticated/accounting/recurring-journals.$id'
@@ -1226,6 +1227,12 @@ const AuthenticatedInventoryTransactionsIdRoute =
     path: '/inventory/transactions/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationSettingsCategoryRoute =
+  AuthenticatedAdministrationSettingsCategoryRouteImport.update({
+    id: '/administration/settings/$category',
+    path: '/administration/settings/$category',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationOfflineQueueNewRoute =
   AuthenticatedAdministrationOfflineQueueNewRouteImport.update({
     id: '/new',
@@ -1396,6 +1403,7 @@ export interface FileRoutesByFullPath {
   '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
+  '/administration/settings/$category': typeof AuthenticatedAdministrationSettingsCategoryRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1577,6 +1585,7 @@ export interface FileRoutesByTo {
   '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
+  '/administration/settings/$category': typeof AuthenticatedAdministrationSettingsCategoryRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1760,6 +1769,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/_authenticated/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/_authenticated/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
+  '/_authenticated/administration/settings/$category': typeof AuthenticatedAdministrationSettingsCategoryRoute
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/_authenticated/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1943,6 +1953,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
     | '/administration/offline-queue/new'
+    | '/administration/settings/$category'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
@@ -2124,6 +2135,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
     | '/administration/offline-queue/new'
+    | '/administration/settings/$category'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
@@ -2306,6 +2318,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/recurring-journals/$id'
     | '/_authenticated/accounting/recurring-journals/new'
     | '/_authenticated/administration/offline-queue/new'
+    | '/_authenticated/administration/settings/$category'
     | '/_authenticated/inventory/transactions/$id'
     | '/_authenticated/inventory/transactions/new'
     | '/_authenticated/pricing/price-lists/$id'
@@ -3583,6 +3596,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryTransactionsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/settings/$category': {
+      id: '/_authenticated/administration/settings/$category'
+      path: '/administration/settings/$category'
+      fullPath: '/administration/settings/$category'
+      preLoaderRoute: typeof AuthenticatedAdministrationSettingsCategoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/offline-queue/new': {
       id: '/_authenticated/administration/offline-queue/new'
       path: '/new'
@@ -4094,6 +4114,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReportsIndexRoute: typeof AuthenticatedReportsIndexRoute
   AuthenticatedTradeIndexRoute: typeof AuthenticatedTradeIndexRoute
   AuthenticatedTreasuryIndexRoute: typeof AuthenticatedTreasuryIndexRoute
+  AuthenticatedAdministrationSettingsCategoryRoute: typeof AuthenticatedAdministrationSettingsCategoryRoute
   AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
   AuthenticatedInventoryTransactionsNewRoute: typeof AuthenticatedInventoryTransactionsNewRoute
   AuthenticatedPricingPriceListsIdRoute: typeof AuthenticatedPricingPriceListsIdRoute
@@ -4302,6 +4323,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReportsIndexRoute: AuthenticatedReportsIndexRoute,
   AuthenticatedTradeIndexRoute: AuthenticatedTradeIndexRoute,
   AuthenticatedTreasuryIndexRoute: AuthenticatedTreasuryIndexRoute,
+  AuthenticatedAdministrationSettingsCategoryRoute:
+    AuthenticatedAdministrationSettingsCategoryRoute,
   AuthenticatedInventoryTransactionsIdRoute:
     AuthenticatedInventoryTransactionsIdRoute,
   AuthenticatedInventoryTransactionsNewRoute:
