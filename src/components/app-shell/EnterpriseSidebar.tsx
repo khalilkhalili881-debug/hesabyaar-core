@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { getVisibleModulesByCategory } from "@/lib/navigation/registry";
 import { useActiveCompany } from "@/lib/active-company";
 import { useFavorites, useRecent } from "@/lib/navigation/user-prefs";
+import { useEnterpriseStatus, toneClasses, type StatusTone } from "@/lib/status/enterprise-status";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Star, Clock } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -21,6 +22,29 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
   const groups = useMemo(() => getVisibleModulesByCategory(role), [role]);
   const { favorites, isFavorite, toggle } = useFavorites();
   const { recent } = useRecent();
+  const status = useEnterpriseStatus();
+
+  const dynamicBadgeFor = (path: string): { count: number; tone: StatusTone } | null => {
+    if (path === "/administration/sync" || path === "/administration/offline-queue") {
+      const count = status.pendingSync + status.failedSync;
+      if (!count) return null;
+      return { count, tone: status.failedSync > 0 ? "critical" : "info" };
+    }
+    if (path === "/administration/conflicts") return status.conflicts ? { count: status.conflicts, tone: "warning" } : null;
+    if (path === "/administration/backup") {
+      if (status.backup.tone === "critical") return { count: 1, tone: "critical" };
+      if (status.backup.tone === "warning") return { count: 1, tone: "warning" };
+      return null;
+    }
+    if (path === "/administration/license") {
+      if (status.license.tone === "critical" || status.license.tone === "warning") return { count: 1, tone: status.license.tone };
+      return null;
+    }
+    if (path === "/administration/offline") return !status.online ? { count: 1, tone: "warning" } : null;
+    if (path === "/accounting/approval-queue") return status.pendingApprovals ? { count: status.pendingApprovals, tone: "info" } : null;
+    if (path === "/reports/alerts") return status.unreadAlerts ? { count: status.unreadAlerts, tone: "info" } : null;
+    return null;
+  };
 
   const favModules = useMemo(() => {
     const all = groups.flatMap((g) => g.modules);
@@ -106,6 +130,7 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
                         label={m.label}
                         badge={m.badge}
                         featureFlag={m.featureFlag}
+                        dynamicBadge={dynamicBadgeFor(m.to)}
                         active={isActive(m.to)}
                         onNav={onNav}
                         collapsed={collapsed}
@@ -161,6 +186,7 @@ function NavLink({
   indent,
   badge,
   featureFlag,
+  dynamicBadge,
 }: {
   to: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -171,14 +197,16 @@ function NavLink({
   indent?: boolean;
   badge?: string;
   featureFlag?: string;
+  dynamicBadge?: { count: number; tone: StatusTone } | null;
 }) {
+  const dynCls = dynamicBadge ? toneClasses(dynamicBadge.tone) : null;
   return (
     <Link
       to={to}
       onClick={onNav}
-      title={label}
+      title={dynamicBadge ? `${label} — ${dynamicBadge.count}` : label}
       className={cn(
-        "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
+        "relative flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
         indent && !collapsed && "pl-7",
         collapsed && "justify-center px-2",
         active
@@ -187,9 +215,20 @@ function NavLink({
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
+      {collapsed && dynCls && (
+        <span className={cn("absolute right-1 top-1 h-2 w-2 rounded-full ring-2 ring-background", dynCls.dot)} aria-hidden />
+      )}
       {!collapsed && (
         <>
           <span className="flex-1 truncate">{label}</span>
+          {dynCls && (
+            <span
+              className={cn("inline-flex h-4 min-w-4 items-center justify-center rounded-full border px-1 text-[9px] font-semibold tabular-nums", dynCls.badge)}
+              aria-label={`${dynamicBadge!.count} pending`}
+            >
+              {dynamicBadge!.count > 9 ? "9+" : dynamicBadge!.count}
+            </span>
+          )}
           {badge && (
             <Badge variant="secondary" className="h-4 px-1 text-[10px]">
               {badge}

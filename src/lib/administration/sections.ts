@@ -837,6 +837,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
+          { label: "Version 1.9.2 — Enterprise Navigation Status Badges", status: "read-only" },
           { label: "Version 1.9.2 — Enterprise Navigation Experience Enhancement", status: "read-only" },
           { label: "Version 1.9.1 — Customer & Supplier Management Enhancement", status: "read-only" },
 
