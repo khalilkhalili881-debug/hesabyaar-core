@@ -70,7 +70,7 @@ export function recordGovernanceEvent(input: {
   try {
     capture({
       module: "administration",
-      action: input.action === "policy-change" ? "settings-changed" : "record-viewed",
+      action: input.action === "policy-change" ? "settings-changed" : "custom",
       description: `[governance:${input.module}] ${input.detail}`,
       user: input.actor,
       role: input.role,
@@ -89,8 +89,11 @@ export function recordGovernanceEvent(input: {
       pushNotification({
         title: `Governance: ${input.action}`,
         message: input.detail,
-        severity: evt.severity === "critical" ? "critical" : "info",
+        priority: evt.severity === "critical" ? "critical" : "medium",
         category: "system",
+        companyId: input.companyId ?? null,
+        branchId: input.branchId ?? null,
+        audienceRoles: ["owner", "sysadmin", "admin", "auditor"],
       });
     } catch {
       /* notifications are best-effort */
@@ -98,6 +101,7 @@ export function recordGovernanceEvent(input: {
   }
   return evt;
 }
+
 
 /**
  * Save or update a retention policy. Financial-protected modules can
