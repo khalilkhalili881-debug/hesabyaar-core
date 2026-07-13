@@ -46,3 +46,12 @@ QA: all certified.
 Certified core platform through visual polish. All entries certified.
 
 Full machine-readable history: `src/lib/release/registry.ts`.
+
+## [2.0.1] — 2026-07-13
+### Fixed
+- Icon-only buttons in master-data, trade, treasury and accounting editors now expose `aria-label`.
+- Root `NotFoundComponent` and `ErrorComponent` use `min-h-dvh` for correct iOS Safari full-viewport shells.
+- Replaced default Lovable head metadata with product-specific title/description/og/twitter tags.
+### Added
+- Full system audit deliverables under `docs/` (system, bug-fix register, security, performance, UX, production certification).
+- Registry entry v2.0.1 (build 2010) in `src/lib/release/registry.ts`.
