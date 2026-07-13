@@ -16,6 +16,22 @@ export function exportToExcel<T>(filename: string, columns: ExportColumn<T>[], r
   XLSX.writeFile(wb, `${filename}.xlsx`);
 }
 
+export function exportToCsv<T>(filename: string, columns: ExportColumn<T>[], rows: T[]) {
+  const esc = (v: unknown) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const header = columns.map((c) => esc(c.header)).join(",");
+  const body = rows.map((r) => columns.map((c) => esc(c.accessor(r))).join(",")).join("\n");
+  const blob = new Blob([`${header}\n${body}`], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `${filename}.csv`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+
+
 export function exportToPdf<T>(title: string, columns: ExportColumn<T>[], rows: T[]) {
   const doc = new jsPDF();
   doc.text(title, 14, 14);

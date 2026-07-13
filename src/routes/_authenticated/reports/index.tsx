@@ -1,14 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BarChart3, PieChart, Scale, ListTree, AlertTriangle, Bookmark, Wallet } from "lucide-react";
+import { BarChart3, PieChart, Scale, ListTree, AlertTriangle, Bookmark, Wallet, LineChart, Clock, BookOpenCheck, Target, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports/")({ component: ReportsIndex });
 
 const REPORTS = [
   { to: "/reports/cfo-dashboard", icon: BarChart3, label: "CFO Dashboard", desc: "Executive KPI overview, insights, top movers" },
+  { to: "/reports/analytics", icon: LineChart, label: "Interactive Analytics", desc: "Trend charts, top customers/suppliers/products" },
   { to: "/reports/pnl", icon: PieChart, label: "Profit & Loss", desc: "Comparative income statement" },
   { to: "/reports/balance-sheet", icon: Scale, label: "Balance Sheet", desc: "Comparative statement of financial position" },
   { to: "/reports/trial-balance", icon: ListTree, label: "Trial Balance", desc: "All ledger accounts, debit vs credit" },
   { to: "/reports/cash-flow", icon: Wallet, label: "Cash Flow", desc: "Treasury inflow / outflow summary" },
+  { to: "/reports/aging", icon: Clock, label: "Aging Analysis", desc: "AR / AP aging by partner and bucket" },
+  { to: "/reports/ledger", icon: BookOpenCheck, label: "Account Ledger", desc: "Drill from account → journal → source doc" },
+  { to: "/reports/budget-vs-actual", icon: Target, label: "Budget vs Actual", desc: "Variance analysis against active budgets" },
+  { to: "/reports/forecast-vs-actual", icon: TrendingUp, label: "Forecast vs Actual", desc: "Scenario forecast tracking" },
   { to: "/reports/alerts", icon: AlertTriangle, label: "Executive Alerts", desc: "Automatic business alerts and configurations" },
   { to: "/reports/templates", icon: Bookmark, label: "Saved Reports", desc: "Templates, favorites, custom layouts" },
 ] as const;

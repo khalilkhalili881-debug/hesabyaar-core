@@ -11319,6 +11319,48 @@ export type Database = {
         }
         Returns: string
       }
+      fin_account_ledger: {
+        Args: {
+          _account: string
+          _branch?: string
+          _company: string
+          _from: string
+          _to: string
+        }
+        Returns: {
+          credit: number
+          debit: number
+          description: string
+          journal_id: string
+          line_id: string
+          narration: string
+          posting_date: string
+          reference_id: string
+          reference_module: string
+          reference_number: string
+          running_balance: number
+          voucher_number: string
+          voucher_type: string
+        }[]
+      }
+      fin_aging: {
+        Args: {
+          _as_of: string
+          _branch?: string
+          _company: string
+          _entity: string
+        }
+        Returns: {
+          current_bucket: number
+          d_30: number
+          d_60: number
+          d_90: number
+          over_90: number
+          partner_id: string
+          partner_name: string
+          total: number
+        }[]
+      }
       fin_balance_sheet: {
         Args: { _as_of: string; _branch?: string; _company: string }
         Returns: {
@@ -11329,6 +11371,20 @@ export type Database = {
           section: string
         }[]
       }
+      fin_budget_vs_actual: {
+        Args: { _branch?: string; _budget: string; _company: string }
+        Returns: {
+          account_class: string
+          account_id: string
+          actual_amount: number
+          budget_amount: number
+          code: string
+          name: string
+          period_month: string
+          variance: number
+          variance_pct: number
+        }[]
+      }
       fin_cash_flow_summary: {
         Args: { _branch?: string; _company: string; _from: string; _to: string }
         Returns: {
@@ -11337,9 +11393,38 @@ export type Database = {
           outflow: number
         }[]
       }
+      fin_forecast_vs_actual: {
+        Args: { _branch?: string; _company: string; _forecast: string }
+        Returns: {
+          account_class: string
+          account_id: string
+          actual_amount: number
+          code: string
+          forecast_amount: number
+          name: string
+          period_month: string
+          variance: number
+          variance_pct: number
+        }[]
+      }
       fin_kpi_snapshot: {
         Args: { _branch?: string; _company: string; _from: string; _to: string }
         Returns: Json
+      }
+      fin_monthly_trend: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          cash_in: number
+          cash_net: number
+          cash_out: number
+          cogs: number
+          net_profit: number
+          opex: number
+          other_expense: number
+          other_income: number
+          period_month: string
+          revenue: number
+        }[]
       }
       fin_pnl: {
         Args: { _branch?: string; _company: string; _from: string; _to: string }
