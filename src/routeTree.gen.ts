@@ -44,6 +44,7 @@ import { Route as AuthenticatedTradeCreditNotesRouteImport } from './routes/_aut
 import { Route as AuthenticatedReportsTrialBalanceRouteImport } from './routes/_authenticated/reports/trial-balance'
 import { Route as AuthenticatedReportsTemplatesRouteImport } from './routes/_authenticated/reports/templates'
 import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authenticated/reports/pnl'
+import { Route as AuthenticatedReportsLedgerRouteImport } from './routes/_authenticated/reports/ledger'
 import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
 import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
 import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
@@ -354,6 +355,12 @@ const AuthenticatedReportsPnlRoute = AuthenticatedReportsPnlRouteImport.update({
   path: '/reports/pnl',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReportsLedgerRoute =
+  AuthenticatedReportsLedgerRouteImport.update({
+    id: '/reports/ledger',
+    path: '/reports/ledger',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReportsCfoDashboardRoute =
   AuthenticatedReportsCfoDashboardRouteImport.update({
     id: '/reports/cfo-dashboard',
@@ -1074,6 +1081,7 @@ export interface FileRoutesByFullPath {
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
   '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
@@ -1218,6 +1226,7 @@ export interface FileRoutesByTo {
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
   '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
@@ -1364,6 +1373,7 @@ export interface FileRoutesById {
   '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
   '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/_authenticated/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/_authenticated/reports/pnl': typeof AuthenticatedReportsPnlRoute
   '/_authenticated/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/_authenticated/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
@@ -1510,6 +1520,7 @@ export interface FileRouteTypes {
     | '/reports/balance-sheet'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
+    | '/reports/ledger'
     | '/reports/pnl'
     | '/reports/templates'
     | '/reports/trial-balance'
@@ -1654,6 +1665,7 @@ export interface FileRouteTypes {
     | '/reports/balance-sheet'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
+    | '/reports/ledger'
     | '/reports/pnl'
     | '/reports/templates'
     | '/reports/trial-balance'
@@ -1799,6 +1811,7 @@ export interface FileRouteTypes {
     | '/_authenticated/reports/balance-sheet'
     | '/_authenticated/reports/cash-flow'
     | '/_authenticated/reports/cfo-dashboard'
+    | '/_authenticated/reports/ledger'
     | '/_authenticated/reports/pnl'
     | '/_authenticated/reports/templates'
     | '/_authenticated/reports/trial-balance'
@@ -2122,6 +2135,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/pnl'
       fullPath: '/reports/pnl'
       preLoaderRoute: typeof AuthenticatedReportsPnlRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/ledger': {
+      id: '/_authenticated/reports/ledger'
+      path: '/reports/ledger'
+      fullPath: '/reports/ledger'
+      preLoaderRoute: typeof AuthenticatedReportsLedgerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/cfo-dashboard': {
@@ -3268,6 +3288,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
   AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
   AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
+  AuthenticatedReportsLedgerRoute: typeof AuthenticatedReportsLedgerRoute
   AuthenticatedReportsPnlRoute: typeof AuthenticatedReportsPnlRoute
   AuthenticatedReportsTemplatesRoute: typeof AuthenticatedReportsTemplatesRoute
   AuthenticatedReportsTrialBalanceRoute: typeof AuthenticatedReportsTrialBalanceRoute
@@ -3408,6 +3429,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
   AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
   AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
+  AuthenticatedReportsLedgerRoute: AuthenticatedReportsLedgerRoute,
   AuthenticatedReportsPnlRoute: AuthenticatedReportsPnlRoute,
   AuthenticatedReportsTemplatesRoute: AuthenticatedReportsTemplatesRoute,
   AuthenticatedReportsTrialBalanceRoute: AuthenticatedReportsTrialBalanceRoute,

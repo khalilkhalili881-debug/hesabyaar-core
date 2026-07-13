@@ -150,9 +150,9 @@ function LedgerReport() {
                   <TableCell className="text-right tabular-nums font-medium">{fmt(Number(r.running_balance))}</TableCell>
                   <TableCell>
                     {sourceHref ? (
-                      <Link to={sourceHref} className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                      <a href={sourceHref} className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
                         <ExternalLink className="h-3 w-3" />{r.reference_module}
-                      </Link>
+                      </a>
                     ) : (
                       <span className="text-xs text-muted-foreground">{r.reference_module ?? ""}</span>
                     )}
