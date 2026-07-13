@@ -1,0 +1,48 @@
+# CHANGELOG
+
+All notable changes to HesabYaar ERP. Format: Keep-a-Changelog + SemVer.
+
+## v1.9.7 — Enterprise Release Management (2026-07-13)
+Central version registry, semver-enforced release history, About page,
+build metadata, registry-integrity audit. UI reads exclusively from
+`@/lib/release`.
+QA: certified · Cert: enterprise-certified.
+
+## v1.9.6 — Workflow & Approval Engine (2026-07-10)
+Configurable multi-level, parallel and conditional approvals, rule engine,
+approval inbox, workflow dashboard, audit trail, offline queue.
+QA: certified.
+
+## v1.9.5 — Enterprise Authentication Experience (2026-06-25)
+Unified auth UI, OTP flows, forgot-password + reset, RTL selectors.
+QA: certified.
+
+## v1.9.4 — Monitoring & Notification Center (2026-06-05)
+Structured logs, health probes, alerts, notification center, inbox.
+QA: certified.
+
+## v1.9.3 — Enterprise UI Polish & E2E Testing (2026-05-20)
+UI polish system, Playwright suite, mobile UX guide.
+QA: certified.
+
+## v1.9.2 — Navigation UX & Status Badges (2026-05-01)
+Sidebar badges, enterprise status bar.
+QA: certified.
+
+## v1.9.1 — Navigation Visibility (2026-04-15)
+Route registry audit and coverage.
+QA: certified.
+
+## v1.9.0 — Offline-First Enterprise Certification (2026-04-01)
+End-to-end offline sign-off.
+QA: certified.
+
+## v1.8.x — Offline stack, license, control center (2025-11 → 2026-03)
+Foundation → transactions → sync → conflicts → backup → files →
+authentication → license → control center.
+QA: all certified.
+
+## v1.0.0 → v1.7.0 — Core, Reporting, UX, Ops, Design System
+Certified core platform through visual polish. All entries certified.
+
+Full machine-readable history: `src/lib/release/registry.ts`.
