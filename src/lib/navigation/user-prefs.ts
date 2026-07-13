@@ -20,23 +20,33 @@ function subscribe(key: string, cb: Listener) {
   return () => set!.delete(cb);
 }
 function emit(key: string) {
+  cache.delete(key);
   listeners.get(key)?.forEach((cb) => cb());
 }
 
+const cache = new Map<string, unknown>();
+
 function readJSON<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
+  if (cache.has(key)) return cache.get(key) as T;
+  if (typeof window === "undefined") {
+    cache.set(key, fallback);
+    return fallback;
+  }
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const value = raw ? (JSON.parse(raw) as T) : fallback;
+    cache.set(key, value);
+    return value;
   } catch {
+    cache.set(key, fallback);
     return fallback;
   }
 }
 function writeJSON<T>(key: string, value: T) {
   if (typeof window === "undefined") return;
   localStorage.setItem(key, JSON.stringify(value));
-  emit(key);
+  cache.set(key, value);
+  listeners.get(key)?.forEach((cb) => cb());
 }
 
 export interface RecentItem {
