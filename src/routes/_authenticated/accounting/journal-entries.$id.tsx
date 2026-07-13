@@ -53,6 +53,8 @@ function JournalDetailPage() {
   const post = useServerFn(postJournal);
   const reverse = useServerFn(reverseJournal);
 
+  const remove = useServerFn(deleteJournal);
+
   const refresh = () => qc.invalidateQueries({ queryKey: ["journal", id, companyId] });
 
   async function run(name: string, fn: () => Promise<unknown>) {
@@ -128,16 +130,67 @@ function JournalDetailPage() {
         </CardContent>
       </Card>
 
-      {canEdit && (
-        <div className="flex flex-wrap justify-end gap-2">
-          {isDraft && <Button variant="outline" onClick={() => run("Submitted for approval", () => submit({ data: { id, companyId: companyId! } }))}>Submit</Button>}
-          {isPending && <Button variant="outline" onClick={() => run("Rejected", () => reject({ data: { id, companyId: companyId! } }))}>Reject</Button>}
-          {(isPending || isDraft) && <Button variant="outline" onClick={() => run("Approved", () => approve({ data: { id, companyId: companyId! } }))}>Approve</Button>}
-          {(isDraft || isPending || isApproved) && <Button variant="outline" onClick={() => run("Cancelled", () => cancel({ data: { id, companyId: companyId! } }))}>Cancel</Button>}
-          {(isApproved || isDraft || isPending) && <Button onClick={() => run("Posted", () => post({ data: { id, companyId: companyId! } }))}>Post</Button>}
-          {isPosted && <ReverseDialog onSubmit={(date, narration) => run("Reversed", () => reverse({ data: { id, companyId: companyId!, posting_date: date, narration } }))} />}
-        </div>
-      )}
+      {(() => {
+        type ExportRow = { line_no: number; account: string; description: string; debit: string; credit: string };
+        const cols: ExportColumn<ExportRow>[] = [
+          { header: "#", accessor: (r) => r.line_no },
+          { header: "Account", accessor: (r) => r.account },
+          { header: "Description", accessor: (r) => r.description },
+          { header: "Debit", accessor: (r) => r.debit },
+          { header: "Credit", accessor: (r) => r.credit },
+        ];
+        const exportRows: ExportRow[] = lines.map((l) => ({
+          line_no: l.line_no,
+          account: `${accountMap[l.account_id]?.code ?? "?"} — ${accountMap[l.account_id]?.name ?? ""}`,
+          description: l.description ?? "",
+          debit: Number(l.debit).toFixed(2),
+          credit: Number(l.credit).toFixed(2),
+        }));
+        const title = `Journal ${header.voucher_number}`;
+        return (
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => printTable(title, cols, exportRows)}>
+              <Printer className="h-4 w-4 mr-1" /> Print
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => exportToPdf(title, cols, exportRows)}>
+              <FileText className="h-4 w-4 mr-1" /> PDF
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => exportToExcel(title, cols, exportRows)}>
+              <FileSpreadsheet className="h-4 w-4 mr-1" /> Excel
+            </Button>
+            {canEdit && <>
+              {isDraft && <Button variant="outline" onClick={() => run("Submitted for approval", () => submit({ data: { id, companyId: companyId! } }))}>Submit</Button>}
+              {isPending && <Button variant="outline" onClick={() => run("Rejected", () => reject({ data: { id, companyId: companyId! } }))}>Reject</Button>}
+              {(isPending || isDraft) && <Button variant="outline" onClick={() => run("Approved", () => approve({ data: { id, companyId: companyId! } }))}>Approve</Button>}
+              {(isDraft || isPending || isApproved) && <Button variant="outline" onClick={() => run("Cancelled", () => cancel({ data: { id, companyId: companyId! } }))}>Cancel</Button>}
+              {(isApproved || isDraft || isPending) && <Button onClick={() => run("Posted", () => post({ data: { id, companyId: companyId! } }))}>Post</Button>}
+              {isPosted && <ReverseDialog onSubmit={(date, narration) => run("Reversed", () => reverse({ data: { id, companyId: companyId!, posting_date: date, narration } }))} />}
+              {(header.status === "draft" || header.status === "rejected" || header.status === "cancelled") && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" size="sm"><Trash2 className="h-4 w-4 mr-1" />Delete</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete this journal entry?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This soft-deletes the entry ({header.voucher_number}). Posted entries cannot be deleted — reverse them instead.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={async () => {
+                        await run("Deleted", () => remove({ data: { id, companyId: companyId! } }));
+                        navigate({ to: "/accounting/journal-entries" });
+                      }}>Delete</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
+            </>}
+          </div>
+        );
+      })()}
     </div>
   );
 }
