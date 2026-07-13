@@ -285,24 +285,24 @@ export async function unifiedSearch(companyId: string, query: string): Promise<S
   const match = (s: unknown) => typeof s === "string" && s.toLowerCase().includes(q);
 
   for (const t of queue) {
-    if (match(t.txnId) || match(t.kind) || match(t.reference) || match(t.status)) {
+    if (match(t.txnId) || match(t.kind) || match(t.header?.reference) || match(t.status)) {
       hits.push({ category: "transactions", id: t.txnId,
         label: `${t.kind} · ${t.status}`,
-        detail: t.reference ?? t.txnId, at: t.updatedAt ?? t.createdAt });
+        detail: t.header?.reference ?? t.txnId, at: t.updatedAt ?? t.createdAt });
     }
   }
   for (const l of logs) {
     if (match(l.txnId) || match(l.outcome) || match(l.message)) {
-      hits.push({ category: "sync", id: l.id ?? l.txnId ?? String(l.at),
+      hits.push({ category: "sync", id: l.id ?? l.txnId ?? String(l.createdAt),
         label: `${l.outcome} · ${l.txnKind ?? ""}`,
-        detail: l.message ?? l.txnId ?? "", at: l.at });
+        detail: l.message ?? l.txnId ?? "", at: l.createdAt });
     }
   }
   for (const c of conflicts) {
     if (match(c.id) || match(c.recordType) || match(c.status)) {
       hits.push({ category: "logs", id: c.id,
         label: `Conflict · ${c.recordType}`,
-        detail: `${c.status} · ${c.kind}`, at: c.detectedAt });
+        detail: `${c.status} · ${c.kind}`, at: c.createdAt });
     }
   }
   for (const b of backups) {
@@ -313,11 +313,11 @@ export async function unifiedSearch(companyId: string, query: string): Promise<S
     }
   }
   for (const d of devices) {
-    if (match(d.id) || match(d.label) || match(d.userAgent)) {
+    if (match(d.id) || match(d.name) || match(d.userAgent)) {
       hits.push({ category: "devices", id: d.id,
-        label: d.label ?? d.id,
+        label: d.name ?? d.id,
         detail: `${d.trusted ? "trusted" : "untrusted"}${d.revoked ? " · revoked" : ""}`,
-        at: d.lastSeenAt });
+        at: d.lastActiveAt });
     }
   }
   for (const e of [...authEvents, ...licEvents]) {
