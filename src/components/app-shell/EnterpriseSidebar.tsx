@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { getVisibleModulesByCategory } from "@/lib/navigation/registry";
 import { useActiveCompany } from "@/lib/active-company";
 import { useFavorites, useRecent } from "@/lib/navigation/user-prefs";
+import { useEnterpriseStatus, toneClasses, type StatusTone } from "@/lib/status/enterprise-status";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Star, Clock } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
