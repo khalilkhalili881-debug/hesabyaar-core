@@ -123,3 +123,166 @@ export const topN = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return (rows ?? []) as Array<{ id: string; label: string; amount: number }>;
   });
+
+// =============== Phase 2 — analytics / drill-through ===============
+
+export type MonthlyTrendRow = {
+  period_month: string;
+  revenue: number; cogs: number; opex: number;
+  other_income: number; other_expense: number;
+  net_profit: number;
+  cash_in: number; cash_out: number; cash_net: number;
+};
+export const monthlyTrend = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => DateRange.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase.rpc("fin_monthly_trend", {
+      _company: data.companyId, _from: data.from, _to: data.to, _branch: data.branchId ?? undefined,
+    });
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as MonthlyTrendRow[];
+  });
+
+const AgingInput = z.object({
+  companyId: z.string().uuid(),
+  entity: z.enum(["receivable", "payable"]),
+  asOf: z.string().min(10),
+  branchId: z.string().uuid().optional().nullable(),
+});
+export type AgingRow = {
+  partner_id: string; partner_name: string;
+  current_bucket: number; d_30: number; d_60: number; d_90: number; over_90: number;
+  total: number;
+};
+export const aging = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => AgingInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase.rpc("fin_aging", {
+      _company: data.companyId, _entity: data.entity, _as_of: data.asOf,
+      _branch: data.branchId ?? undefined,
+    });
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as AgingRow[];
+  });
+
+const LedgerInput = z.object({
+  companyId: z.string().uuid(),
+  accountId: z.string().uuid(),
+  from: z.string().min(10),
+  to: z.string().min(10),
+  branchId: z.string().uuid().optional().nullable(),
+});
+export type LedgerRow = {
+  journal_id: string; line_id: string; posting_date: string;
+  voucher_type: string; voucher_number: string;
+  reference_module: string | null; reference_id: string | null; reference_number: string | null;
+  narration: string | null; description: string | null;
+  debit: number; credit: number; running_balance: number;
+};
+export const accountLedger = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => LedgerInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase.rpc("fin_account_ledger", {
+      _company: data.companyId, _account: data.accountId,
+      _from: data.from, _to: data.to, _branch: data.branchId ?? undefined,
+    });
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as LedgerRow[];
+  });
+
+const BudgetActualInput = z.object({
+  companyId: z.string().uuid(),
+  budgetId: z.string().uuid(),
+  branchId: z.string().uuid().optional().nullable(),
+});
+export type BudgetActualRow = {
+  account_id: string; code: string; name: string; account_class: string;
+  period_month: string; budget_amount: number; actual_amount: number;
+  variance: number; variance_pct: number | null;
+};
+export const budgetVsActual = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => BudgetActualInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase.rpc("fin_budget_vs_actual", {
+      _company: data.companyId, _budget: data.budgetId, _branch: data.branchId ?? undefined,
+    });
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as BudgetActualRow[];
+  });
+
+const ForecastActualInput = z.object({
+  companyId: z.string().uuid(),
+  forecastId: z.string().uuid(),
+  branchId: z.string().uuid().optional().nullable(),
+});
+export type ForecastActualRow = {
+  account_id: string; code: string; name: string; account_class: string;
+  period_month: string; forecast_amount: number; actual_amount: number;
+  variance: number; variance_pct: number | null;
+};
+export const forecastVsActual = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => ForecastActualInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase.rpc("fin_forecast_vs_actual", {
+      _company: data.companyId, _forecast: data.forecastId, _branch: data.branchId ?? undefined,
+    });
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as ForecastActualRow[];
+  });
+
+const CompanyOnly = z.object({ companyId: z.string().uuid() });
+export const listBudgets = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => CompanyOnly.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase
+      .from("budgets")
+      .select("id,name,code,start_date,end_date,currency_code,status,branch_id,fiscal_year_id")
+      .eq("company_id", data.companyId)
+      .is("deleted_at", null)
+      .order("start_date", { ascending: false });
+    if (error) throw new Error(error.message);
+    return rows ?? [];
+  });
+
+export const listForecasts = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => CompanyOnly.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase
+      .from("forecasts")
+      .select("id,name,code,start_date,end_date,currency_code,status,scenario,branch_id,fiscal_year_id")
+      .eq("company_id", data.companyId)
+      .is("deleted_at", null)
+      .order("start_date", { ascending: false });
+    if (error) throw new Error(error.message);
+    return rows ?? [];
+  });
+
+export const listPostingAccounts = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => CompanyOnly.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertRead(context, data.companyId);
+    const { data: rows, error } = await context.supabase
+      .from("chart_of_accounts")
+      .select("id,code,name,account_class,normal_balance")
+      .eq("company_id", data.companyId)
+      .eq("is_group", false)
+      .is("deleted_at", null)
+      .order("code");
+    if (error) throw new Error(error.message);
+    return (rows ?? []) as Array<{ id: string; code: string; name: string; account_class: string; normal_balance: string }>;
+  });
