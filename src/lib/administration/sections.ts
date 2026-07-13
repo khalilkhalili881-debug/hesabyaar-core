@@ -671,6 +671,40 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "file-storage",
+    emoji: "🗂️",
+    title: "File Storage Settings",
+    tagline:
+      "Offline-first document store — attachments, product images and receipts held locally and queued for upload.",
+    groups: [
+      {
+        title: "Storage",
+        items: [
+          { label: "Open File Storage Settings", to: "/administration/files" },
+          { label: "Storage used", to: "/administration/files" },
+          { label: "Available space", to: "/administration/files" },
+          { label: "Clear temporary files", to: "/administration/files" },
+          { label: "Manage cached files", to: "/administration/files" },
+          { label: "File retention policy", to: "/administration/files" },
+        ],
+      },
+      {
+        title: "Supported attachments",
+        items: [
+          { label: "Product Images", to: "/administration/files" },
+          { label: "Customer Documents", to: "/administration/files" },
+          { label: "Supplier Documents", to: "/administration/files" },
+          { label: "Sales Invoice Attachments", to: "/administration/files" },
+          { label: "Purchase Invoice Attachments", to: "/administration/files" },
+          { label: "Payment Receipts", to: "/administration/files" },
+          { label: "Expense Documents", to: "/administration/files" },
+          { label: "Inventory Documents", to: "/administration/files" },
+          { label: "Company Documents", to: "/administration/files" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -680,7 +714,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.5 — Enterprise Backup & Disaster Recovery", status: "read-only" },
+          { label: "Version 1.8.6 — Offline File Storage & Attachment Sync", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
