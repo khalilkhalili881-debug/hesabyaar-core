@@ -44,7 +44,8 @@ import { normalizePhone, formatPhoneDisplay } from "@/lib/auth/phone";
 import { requestOtp, verifyOtp, DEFAULT_OTP_POLICY } from "@/lib/auth/otp";
 import { loadAuthSettings } from "@/lib/auth/settings";
 
-const APP_VERSION = "v1.9.5";
+import { VERSION } from "@/lib/release";
+const APP_VERSION = VERSION.displayVersion;
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
