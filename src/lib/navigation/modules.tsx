@@ -147,6 +147,12 @@ const modules: NavModule[] = [
   // ==================================================================
   // 4. PURCHASE
   // ==================================================================
+  {
+    id: "purch-suppliers", label: "Suppliers", to: "/purchase/suppliers", icon: Users,
+    categoryId: "purchase", subcategory: "Suppliers", order: 1,
+    keywords: ["supplier", "vendor", "payable", "AP", "statement", "aging"],
+    quickActions: [{ id: "qa-new-supp", label: "New Supplier", to: "/partners/new", icon: UserPlus }],
+  },
   { id: "purch-pr", label: "Purchase Requests", to: "/trade/purchase-requests", icon: FileText, categoryId: "purchase", subcategory: "Purchase Documents", order: 10 },
   { id: "purch-po", label: "Purchase Orders",   to: "/trade/purchase-orders",   icon: FileText, categoryId: "purchase", subcategory: "Purchase Documents", order: 11, quickActions: [{ id: "qa-po", label: "New Purchase Order", to: "/trade/purchase-orders/new", icon: FilePlus }] },
   { id: "purch-gr", label: "Goods Receipts",    to: "/trade/goods-receipts",    icon: FileText, categoryId: "purchase", subcategory: "Purchase Documents", order: 12 },
