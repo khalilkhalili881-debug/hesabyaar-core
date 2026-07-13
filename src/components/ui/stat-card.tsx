@@ -30,7 +30,7 @@ export function StatCard({
     default: "text-primary bg-primary/10",
     success: "text-success bg-success/10",
     warning: "text-warning bg-warning/10",
-    danger: "text-danger bg-danger/10",
+    danger: "text-destructive bg-destructive/10",
     info: "text-info bg-info/10",
   }[tone];
 
@@ -60,7 +60,7 @@ export function StatCard({
                   className={cn(
                     "inline-flex items-center gap-0.5 rounded px-1 py-0.5 font-medium tabular-nums",
                     delta.direction === "up" && "bg-success/10 text-success",
-                    delta.direction === "down" && "bg-danger/10 text-danger",
+                    delta.direction === "down" && "bg-destructive/10 text-destructive",
                     (!delta.direction || delta.direction === "flat") && "bg-muted text-foreground",
                   )}
                 >
