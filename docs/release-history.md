@@ -39,3 +39,10 @@ Previously, features shipped in v1.9.3–v1.9.5 shared version numbers with
 adjacent releases. This registry corrects the numbering and reserves
 **v1.9.6** exclusively for the Workflow & Approval Engine and **v1.9.7**
 for Release Management.
+
+## v2.0.1 — Full Audit & Stabilization Sprint (2026-07-13)
+
+- Build: 2010 · HY-2026-017
+- Type: patch · Channel: production · QA: certified · Certification: enterprise-certified
+- Highlights: end-to-end system audit, accessibility fixes (aria-labels, tap targets), SEO & head metadata, mobile viewport (`min-h-dvh`), documentation reconciliation, production certification.
+- Deliverables: `docs/final-system-audit.md`, `docs/bug-fix-register.md`, `docs/security-final-audit.md`, `docs/performance-final-audit.md`, `docs/ux-final-audit.md`, `docs/production-certification.md`.

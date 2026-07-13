@@ -196,6 +196,7 @@ export function MasterDataPage({ config }: { config: MasterDataPageConfig }) {
                             size="icon" variant="ghost"
                             onClick={() => { setEditing(r); setOpen(true); }}
                             title="Edit"
+                            aria-label="Edit record"
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
@@ -205,6 +206,7 @@ export function MasterDataPage({ config }: { config: MasterDataPageConfig }) {
                               if (confirm("Archive this record?")) archiveMut.mutate(r.id);
                             }}
                             title="Archive"
+                            aria-label="Archive record"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -215,6 +217,7 @@ export function MasterDataPage({ config }: { config: MasterDataPageConfig }) {
                           size="icon" variant="ghost"
                           onClick={() => restoreMut.mutate(r.id)}
                           title="Restore"
+                          aria-label="Restore record"
                         >
                           <RotateCcw className="h-4 w-4" />
                         </Button>
