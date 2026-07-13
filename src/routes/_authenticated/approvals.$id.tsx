@@ -46,7 +46,7 @@ function ApprovalDetail() {
 
   if (!req) {
     return (
-      <AppShell title="Approval">
+      <AppShell>
         <div className="rounded-lg border p-8 text-center">
           <p className="text-sm text-muted-foreground">Request not found.</p>
           <Button asChild variant="link"><Link to="/approvals">Back to inbox</Link></Button>

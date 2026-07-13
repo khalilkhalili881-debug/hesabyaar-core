@@ -117,7 +117,7 @@ function ApprovalsPage() {
   ).length;
 
   return (
-    <AppShell title="Approvals" description="Enterprise workflow inbox and approval center.">
+    <AppShell>
       <div className="space-y-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatCard icon={<Clock className="h-4 w-4" />} label="Pending" value={stats.pending + stats["under-review"]} tone="amber" />
