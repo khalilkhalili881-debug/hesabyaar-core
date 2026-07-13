@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/administration/$section")(
 
 const STATUS_META: Record<
   AdminItemStatus,
-  { label: string; className: string; icon: JSX.Element }
+  { label: string; className: string; icon: ReactNode }
 > = {
   available: {
     label: "Available",
