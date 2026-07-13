@@ -7940,6 +7940,125 @@ export type Database = {
           },
         ]
       }
+      report_schedule_runs: {
+        Row: {
+          company_id: string
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          finished_at: string | null
+          id: string
+          schedule_id: string
+          started_at: string
+          status: string
+          triggered_by: string | null
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          schedule_id: string
+          started_at?: string
+          status: string
+          triggered_by?: string | null
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          schedule_id?: string
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_schedule_runs_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "report_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      report_schedules: {
+        Row: {
+          branch_id: string | null
+          company_id: string
+          created_at: string
+          frequency: string
+          id: string
+          last_run_at: string | null
+          name: string
+          next_run_at: string | null
+          notes: string | null
+          params: Json
+          recipients: string[]
+          report_key: string
+          status: string
+          template_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          branch_id?: string | null
+          company_id: string
+          created_at?: string
+          frequency: string
+          id?: string
+          last_run_at?: string | null
+          name: string
+          next_run_at?: string | null
+          notes?: string | null
+          params?: Json
+          recipients?: string[]
+          report_key: string
+          status?: string
+          template_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          branch_id?: string | null
+          company_id?: string
+          created_at?: string
+          frequency?: string
+          id?: string
+          last_run_at?: string | null
+          name?: string
+          next_run_at?: string | null
+          notes?: string | null
+          params?: Json
+          recipients?: string[]
+          report_key?: string
+          status?: string
+          template_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_schedules_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "report_schedules_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "report_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       report_templates: {
         Row: {
           columns: Json
@@ -11371,6 +11490,25 @@ export type Database = {
           section: string
         }[]
       }
+      fin_bank_reconciliation: {
+        Args: {
+          _company: string
+          _from: string
+          _to: string
+          _treasury_account: string
+        }
+        Returns: {
+          difference: number
+          gl_account_id: string
+          gl_credit: number
+          gl_debit: number
+          gl_net: number
+          treasury_account_id: string
+          treasury_in: number
+          treasury_net: number
+          treasury_out: number
+        }[]
+      }
       fin_budget_vs_actual: {
         Args: { _branch?: string; _budget: string; _company: string }
         Returns: {
@@ -11393,6 +11531,39 @@ export type Database = {
           outflow: number
         }[]
       }
+      fin_cost_center_summary: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          amount: number
+          cost_center_code: string
+          cost_center_name: string
+          txn_count: number
+        }[]
+      }
+      fin_equity_changes: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          account_id: string
+          closing_balance: number
+          code: string
+          contributions: number
+          distributions: number
+          name: string
+          net_profit_share: number
+          opening_balance: number
+        }[]
+      }
+      fin_expense_summary: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          account_class: string
+          account_id: string
+          amount: number
+          code: string
+          name: string
+          txn_count: number
+        }[]
+      }
       fin_forecast_vs_actual: {
         Args: { _branch?: string; _company: string; _forecast: string }
         Returns: {
@@ -11405,6 +11576,19 @@ export type Database = {
           period_month: string
           variance: number
           variance_pct: number
+        }[]
+      }
+      fin_inventory_valuation: {
+        Args: { _company: string; _warehouse?: string }
+        Returns: {
+          avg_cost: number
+          product_id: string
+          product_name: string
+          product_sku: string
+          qty_on_hand: number
+          value: number
+          warehouse_id: string
+          warehouse_name: string
         }[]
       }
       fin_kpi_snapshot: {
@@ -11436,6 +11620,20 @@ export type Database = {
           section: string
         }[]
       }
+      fin_tax_summary: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          input_tax: number
+          input_taxable: number
+          net_tax: number
+          output_tax: number
+          output_taxable: number
+          tax_code: string
+          tax_name: string
+          tax_rate: number
+          tax_rate_id: string
+        }[]
+      }
       fin_top_n: {
         Args: {
           _branch?: string
@@ -11449,6 +11647,20 @@ export type Database = {
           amount: number
           id: string
           label: string
+        }[]
+      }
+      fin_treasury_position: {
+        Args: { _as_of: string; _branch?: string; _company: string }
+        Returns: {
+          account_id: string
+          account_type: string
+          closing_balance: number
+          code: string
+          currency_code: string
+          inflow: number
+          name: string
+          opening_balance: number
+          outflow: number
         }[]
       }
       fin_trial_balance: {
