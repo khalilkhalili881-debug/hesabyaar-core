@@ -450,7 +450,7 @@ export const disasterRecovery = {
       failedSyncCount: stats.failed,
       conflictCount: stats.conflicts,
       lastBackupAt: backups[0]?.createdAt ?? null,
-      lastSyncAt: stats.lastSyncAt,
+      lastSyncAt: stats.lastSyncAt ?? null,
     };
   },
 
