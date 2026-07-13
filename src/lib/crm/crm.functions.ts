@@ -27,13 +27,14 @@ function bucket(days: number): "current" | "d1_30" | "d31_60" | "d61_90" | "d90p
 }
 
 async function statementImpl(
-  supabase: Awaited<ReturnType<typeof requireSupabaseAuth>>["supabase"] extends never ? never : any,
+  supabase: any,
   companyId: string,
   partnerId: string,
   kind: Kind,
   from?: string,
   to?: string,
 ) {
+
   const invTable = kind === "customer" ? "sales_invoices" : "purchase_invoices";
   const txnTypes = kind === "customer" ? ["receipt", "receipt_refund"] : ["payment", "payment_refund"];
 
