@@ -118,7 +118,6 @@ import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_auth
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 import { Route as AuthenticatedAdministrationWorkflowRouteImport } from './routes/_authenticated/administration/workflow'
 import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_authenticated/administration/sync'
-import { Route as AuthenticatedAdministrationSettingsRouteImport } from './routes/_authenticated/administration/settings'
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationNotificationsRouteImport } from './routes/_authenticated/administration/notifications'
@@ -147,6 +146,7 @@ import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './route
 import { Route as AuthenticatedSalesCustomersIndexRouteImport } from './routes/_authenticated/sales/customers.index'
 import { Route as AuthenticatedPurchaseSuppliersIndexRouteImport } from './routes/_authenticated/purchase/suppliers.index'
 import { Route as AuthenticatedInventoryTransactionsIndexRouteImport } from './routes/_authenticated/inventory/transactions.index'
+import { Route as AuthenticatedAdministrationSettingsIndexRouteImport } from './routes/_authenticated/administration/settings.index'
 import { Route as AuthenticatedTreasuryTransfersNewRouteImport } from './routes/_authenticated/treasury/transfers.new'
 import { Route as AuthenticatedTreasuryTransfersIdRouteImport } from './routes/_authenticated/treasury/transfers.$id'
 import { Route as AuthenticatedTreasuryReceiptsNewRouteImport } from './routes/_authenticated/treasury/receipts.new'
@@ -830,12 +830,6 @@ const AuthenticatedAdministrationSyncRoute =
     path: '/administration/sync',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAdministrationSettingsRoute =
-  AuthenticatedAdministrationSettingsRouteImport.update({
-    id: '/administration/settings',
-    path: '/administration/settings',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedAdministrationOfflineQueueRoute =
   AuthenticatedAdministrationOfflineQueueRouteImport.update({
     id: '/administration/offline-queue',
@@ -1002,6 +996,12 @@ const AuthenticatedInventoryTransactionsIndexRoute =
   AuthenticatedInventoryTransactionsIndexRouteImport.update({
     id: '/inventory/transactions/',
     path: '/inventory/transactions/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdministrationSettingsIndexRoute =
+  AuthenticatedAdministrationSettingsIndexRouteImport.update({
+    id: '/administration/settings/',
+    path: '/administration/settings/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedTreasuryTransfersNewRoute =
@@ -1290,7 +1290,6 @@ export interface FileRoutesByFullPath {
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
-  '/administration/settings': typeof AuthenticatedAdministrationSettingsRoute
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1434,6 +1433,7 @@ export interface FileRoutesByFullPath {
   '/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
   '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
+  '/administration/settings/': typeof AuthenticatedAdministrationSettingsIndexRoute
   '/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
   '/purchase/suppliers/': typeof AuthenticatedPurchaseSuppliersIndexRoute
   '/sales/customers/': typeof AuthenticatedSalesCustomersIndexRoute
@@ -1471,7 +1471,6 @@ export interface FileRoutesByTo {
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
-  '/administration/settings': typeof AuthenticatedAdministrationSettingsRoute
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1615,6 +1614,7 @@ export interface FileRoutesByTo {
   '/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
   '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
+  '/administration/settings': typeof AuthenticatedAdministrationSettingsIndexRoute
   '/inventory/transactions': typeof AuthenticatedInventoryTransactionsIndexRoute
   '/purchase/suppliers': typeof AuthenticatedPurchaseSuppliersIndexRoute
   '/sales/customers': typeof AuthenticatedSalesCustomersIndexRoute
@@ -1654,7 +1654,6 @@ export interface FileRoutesById {
   '/_authenticated/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
-  '/_authenticated/administration/settings': typeof AuthenticatedAdministrationSettingsRoute
   '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/_authenticated/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1798,6 +1797,7 @@ export interface FileRoutesById {
   '/_authenticated/treasury/receipts/new': typeof AuthenticatedTreasuryReceiptsNewRoute
   '/_authenticated/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/_authenticated/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
+  '/_authenticated/administration/settings/': typeof AuthenticatedAdministrationSettingsIndexRoute
   '/_authenticated/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
   '/_authenticated/purchase/suppliers/': typeof AuthenticatedPurchaseSuppliersIndexRoute
   '/_authenticated/sales/customers/': typeof AuthenticatedSalesCustomersIndexRoute
@@ -1837,7 +1837,6 @@ export interface FileRouteTypes {
     | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
-    | '/administration/settings'
     | '/administration/sync'
     | '/administration/workflow'
     | '/approvals/$id'
@@ -1981,6 +1980,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts/new'
     | '/treasury/transfers/$id'
     | '/treasury/transfers/new'
+    | '/administration/settings/'
     | '/inventory/transactions/'
     | '/purchase/suppliers/'
     | '/sales/customers/'
@@ -2018,7 +2018,6 @@ export interface FileRouteTypes {
     | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
-    | '/administration/settings'
     | '/administration/sync'
     | '/administration/workflow'
     | '/approvals/$id'
@@ -2162,6 +2161,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts/new'
     | '/treasury/transfers/$id'
     | '/treasury/transfers/new'
+    | '/administration/settings'
     | '/inventory/transactions'
     | '/purchase/suppliers'
     | '/sales/customers'
@@ -2200,7 +2200,6 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/notifications'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
-    | '/_authenticated/administration/settings'
     | '/_authenticated/administration/sync'
     | '/_authenticated/administration/workflow'
     | '/_authenticated/approvals/$id'
@@ -2344,6 +2343,7 @@ export interface FileRouteTypes {
     | '/_authenticated/treasury/receipts/new'
     | '/_authenticated/treasury/transfers/$id'
     | '/_authenticated/treasury/transfers/new'
+    | '/_authenticated/administration/settings/'
     | '/_authenticated/inventory/transactions/'
     | '/_authenticated/purchase/suppliers/'
     | '/_authenticated/sales/customers/'
@@ -3121,13 +3121,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationSyncRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/administration/settings': {
-      id: '/_authenticated/administration/settings'
-      path: '/administration/settings'
-      fullPath: '/administration/settings'
-      preLoaderRoute: typeof AuthenticatedAdministrationSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/administration/offline-queue': {
       id: '/_authenticated/administration/offline-queue'
       path: '/administration/offline-queue'
@@ -3322,6 +3315,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory/transactions'
       fullPath: '/inventory/transactions/'
       preLoaderRoute: typeof AuthenticatedInventoryTransactionsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/settings/': {
+      id: '/_authenticated/administration/settings/'
+      path: '/administration/settings'
+      fullPath: '/administration/settings/'
+      preLoaderRoute: typeof AuthenticatedAdministrationSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/treasury/transfers/new': {
@@ -3994,7 +3994,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationNotificationsRoute: typeof AuthenticatedAdministrationNotificationsRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
-  AuthenticatedAdministrationSettingsRoute: typeof AuthenticatedAdministrationSettingsRoute
   AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
   AuthenticatedAdministrationWorkflowRoute: typeof AuthenticatedAdministrationWorkflowRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
@@ -4100,6 +4099,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPricingPriceListsIdRoute: typeof AuthenticatedPricingPriceListsIdRoute
   AuthenticatedPurchaseSuppliersIdRoute: typeof AuthenticatedPurchaseSuppliersIdRoute
   AuthenticatedSalesCustomersIdRoute: typeof AuthenticatedSalesCustomersIdRoute
+  AuthenticatedAdministrationSettingsIndexRoute: typeof AuthenticatedAdministrationSettingsIndexRoute
   AuthenticatedInventoryTransactionsIndexRoute: typeof AuthenticatedInventoryTransactionsIndexRoute
   AuthenticatedPurchaseSuppliersIndexRoute: typeof AuthenticatedPurchaseSuppliersIndexRoute
   AuthenticatedSalesCustomersIndexRoute: typeof AuthenticatedSalesCustomersIndexRoute
@@ -4156,8 +4156,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationOfflineRoute,
   AuthenticatedAdministrationOfflineQueueRoute:
     AuthenticatedAdministrationOfflineQueueRouteWithChildren,
-  AuthenticatedAdministrationSettingsRoute:
-    AuthenticatedAdministrationSettingsRoute,
   AuthenticatedAdministrationSyncRoute: AuthenticatedAdministrationSyncRoute,
   AuthenticatedAdministrationWorkflowRoute:
     AuthenticatedAdministrationWorkflowRoute,
@@ -4311,6 +4309,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPricingPriceListsIdRoute: AuthenticatedPricingPriceListsIdRoute,
   AuthenticatedPurchaseSuppliersIdRoute: AuthenticatedPurchaseSuppliersIdRoute,
   AuthenticatedSalesCustomersIdRoute: AuthenticatedSalesCustomersIdRoute,
+  AuthenticatedAdministrationSettingsIndexRoute:
+    AuthenticatedAdministrationSettingsIndexRoute,
   AuthenticatedInventoryTransactionsIndexRoute:
     AuthenticatedInventoryTransactionsIndexRoute,
   AuthenticatedPurchaseSuppliersIndexRoute:

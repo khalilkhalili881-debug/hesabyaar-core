@@ -14,7 +14,7 @@ import {
 } from "@/lib/settings";
 import { VERSION } from "@/lib/release";
 
-export const Route = createFileRoute("/_authenticated/administration/settings")({
+export const Route = createFileRoute("/_authenticated/administration/settings/")({
   component: SettingsHome,
   head: () => ({
     meta: [
