@@ -796,6 +796,38 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "control-center",
+    emoji: "🛰️",
+    title: "Enterprise Control Center",
+    tagline:
+      "Unified operations dashboard — system health, sync, backup, offline, security, license and device visibility.",
+    groups: [
+      {
+        title: "Dashboards",
+        items: [
+          { label: "Open Enterprise Control Center", to: "/administration/control-center" },
+          { label: "System Overview", to: "/administration/control-center" },
+          { label: "Operational Alerts", to: "/administration/control-center" },
+          { label: "Role Permissions", to: "/administration/control-center" },
+          { label: "Unified Search", to: "/administration/control-center" },
+        ],
+      },
+      {
+        title: "Deep-links",
+        items: [
+          { label: "Offline Status", to: "/administration/offline" },
+          { label: "Synchronization", to: "/administration/sync" },
+          { label: "Backup & Recovery", to: "/administration/backup" },
+          { label: "File Storage", to: "/administration/files" },
+          { label: "Authentication", to: "/administration/authentication" },
+          { label: "Devices", to: "/administration/devices" },
+          { label: "License Management", to: "/administration/license" },
+          { label: "Conflicts", to: "/administration/conflicts" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -805,7 +837,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.8 — Offline License & Enterprise Resilience", status: "read-only" },
+          { label: "Version 1.8.9 — Enterprise Administration Center", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
