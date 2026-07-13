@@ -194,7 +194,7 @@ function ServerPolicyPanel({
 }: {
   companyId: string;
   canManage: boolean;
-  policies: ReturnType<typeof useServerPolicies>["data"] extends readonly (infer T)[] ? T[] : never;
+  policies: ServerRetentionPolicy[];
 }) {
   const [module, setModule] = useState<ServerGovernanceModule>("customers");
   const [retention, setRetention] = useState(7);
@@ -364,7 +364,7 @@ function ServerArchivePanel({
 }: {
   companyId: string;
   canManage: boolean;
-  archives: ReturnType<typeof useServerArchives>["data"] extends readonly (infer T)[] ? T[] : never;
+  archives: ServerArchiveEntry[];
 }) {
   const [module, setModule] = useState<ServerGovernanceModule>("customers");
   const [recordId, setRecordId] = useState("");
@@ -532,7 +532,7 @@ function ServerArchivePanel({
 function ServerEventsPanel({
   events,
 }: {
-  events: ReturnType<typeof useServerEvents>["data"] extends readonly (infer T)[] ? T[] : never;
+  events: ServerGovernanceEvent[];
 }) {
   return (
     <SectionCard
