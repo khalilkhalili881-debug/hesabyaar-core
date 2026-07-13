@@ -42,6 +42,7 @@ import { Route as AuthenticatedTradeDeliveryNotesRouteImport } from './routes/_a
 import { Route as AuthenticatedTradeDebitNotesRouteImport } from './routes/_authenticated/trade/debit-notes'
 import { Route as AuthenticatedTradeCreditNotesRouteImport } from './routes/_authenticated/trade/credit-notes'
 import { Route as AuthenticatedReportsTrialBalanceRouteImport } from './routes/_authenticated/reports/trial-balance'
+import { Route as AuthenticatedReportsTemplatesRouteImport } from './routes/_authenticated/reports/templates'
 import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authenticated/reports/pnl'
 import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
 import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
@@ -338,6 +339,12 @@ const AuthenticatedReportsTrialBalanceRoute =
   AuthenticatedReportsTrialBalanceRouteImport.update({
     id: '/reports/trial-balance',
     path: '/reports/trial-balance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsTemplatesRoute =
+  AuthenticatedReportsTemplatesRouteImport.update({
+    id: '/reports/templates',
+    path: '/reports/templates',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsPnlRoute = AuthenticatedReportsPnlRouteImport.update({
@@ -1052,6 +1059,7 @@ export interface FileRoutesByFullPath {
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1193,6 +1201,7 @@ export interface FileRoutesByTo {
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1336,6 +1345,7 @@ export interface FileRoutesById {
   '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/_authenticated/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/_authenticated/reports/templates': typeof AuthenticatedReportsTemplatesRoute
   '/_authenticated/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/_authenticated/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/_authenticated/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1479,6 +1489,7 @@ export interface FileRouteTypes {
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
     | '/reports/pnl'
+    | '/reports/templates'
     | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
@@ -1620,6 +1631,7 @@ export interface FileRouteTypes {
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
     | '/reports/pnl'
+    | '/reports/templates'
     | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
@@ -1762,6 +1774,7 @@ export interface FileRouteTypes {
     | '/_authenticated/reports/cash-flow'
     | '/_authenticated/reports/cfo-dashboard'
     | '/_authenticated/reports/pnl'
+    | '/_authenticated/reports/templates'
     | '/_authenticated/reports/trial-balance'
     | '/_authenticated/trade/credit-notes'
     | '/_authenticated/trade/debit-notes'
@@ -2069,6 +2082,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/trial-balance'
       fullPath: '/reports/trial-balance'
       preLoaderRoute: typeof AuthenticatedReportsTrialBalanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/templates': {
+      id: '/_authenticated/reports/templates'
+      path: '/reports/templates'
+      fullPath: '/reports/templates'
+      preLoaderRoute: typeof AuthenticatedReportsTemplatesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/pnl': {
@@ -3207,6 +3227,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
   AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
   AuthenticatedReportsPnlRoute: typeof AuthenticatedReportsPnlRoute
+  AuthenticatedReportsTemplatesRoute: typeof AuthenticatedReportsTemplatesRoute
   AuthenticatedReportsTrialBalanceRoute: typeof AuthenticatedReportsTrialBalanceRoute
   AuthenticatedTradeCreditNotesRoute: typeof AuthenticatedTradeCreditNotesRouteWithChildren
   AuthenticatedTradeDebitNotesRoute: typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -3344,6 +3365,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
   AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
   AuthenticatedReportsPnlRoute: AuthenticatedReportsPnlRoute,
+  AuthenticatedReportsTemplatesRoute: AuthenticatedReportsTemplatesRoute,
   AuthenticatedReportsTrialBalanceRoute: AuthenticatedReportsTrialBalanceRoute,
   AuthenticatedTradeCreditNotesRoute:
     AuthenticatedTradeCreditNotesRouteWithChildren,

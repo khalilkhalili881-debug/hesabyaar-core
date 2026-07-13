@@ -33,6 +33,9 @@ import {
   ArrowRightLeft,
   Coins,
   ScrollText,
+  BarChart3,
+  PieChart,
+  Scale,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
