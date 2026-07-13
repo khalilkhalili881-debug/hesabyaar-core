@@ -42,13 +42,20 @@ import { Route as AuthenticatedTradeDeliveryNotesRouteImport } from './routes/_a
 import { Route as AuthenticatedTradeDebitNotesRouteImport } from './routes/_authenticated/trade/debit-notes'
 import { Route as AuthenticatedTradeCreditNotesRouteImport } from './routes/_authenticated/trade/credit-notes'
 import { Route as AuthenticatedReportsTrialBalanceRouteImport } from './routes/_authenticated/reports/trial-balance'
+import { Route as AuthenticatedReportsTreasuryPositionRouteImport } from './routes/_authenticated/reports/treasury-position'
 import { Route as AuthenticatedReportsTemplatesRouteImport } from './routes/_authenticated/reports/templates'
+import { Route as AuthenticatedReportsTaxSummaryRouteImport } from './routes/_authenticated/reports/tax-summary'
+import { Route as AuthenticatedReportsSchedulesRouteImport } from './routes/_authenticated/reports/schedules'
 import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authenticated/reports/pnl'
 import { Route as AuthenticatedReportsLedgerRouteImport } from './routes/_authenticated/reports/ledger'
+import { Route as AuthenticatedReportsInventoryValuationRouteImport } from './routes/_authenticated/reports/inventory-valuation'
 import { Route as AuthenticatedReportsForecastVsActualRouteImport } from './routes/_authenticated/reports/forecast-vs-actual'
+import { Route as AuthenticatedReportsExpenseSummaryRouteImport } from './routes/_authenticated/reports/expense-summary'
+import { Route as AuthenticatedReportsEquityChangesRouteImport } from './routes/_authenticated/reports/equity-changes'
 import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
 import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
 import { Route as AuthenticatedReportsBudgetVsActualRouteImport } from './routes/_authenticated/reports/budget-vs-actual'
+import { Route as AuthenticatedReportsBankReconciliationRouteImport } from './routes/_authenticated/reports/bank-reconciliation'
 import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
 import { Route as AuthenticatedReportsAnalyticsRouteImport } from './routes/_authenticated/reports/analytics'
 import { Route as AuthenticatedReportsAlertsRouteImport } from './routes/_authenticated/reports/alerts'
@@ -346,10 +353,28 @@ const AuthenticatedReportsTrialBalanceRoute =
     path: '/reports/trial-balance',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedReportsTreasuryPositionRoute =
+  AuthenticatedReportsTreasuryPositionRouteImport.update({
+    id: '/reports/treasury-position',
+    path: '/reports/treasury-position',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReportsTemplatesRoute =
   AuthenticatedReportsTemplatesRouteImport.update({
     id: '/reports/templates',
     path: '/reports/templates',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsTaxSummaryRoute =
+  AuthenticatedReportsTaxSummaryRouteImport.update({
+    id: '/reports/tax-summary',
+    path: '/reports/tax-summary',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsSchedulesRoute =
+  AuthenticatedReportsSchedulesRouteImport.update({
+    id: '/reports/schedules',
+    path: '/reports/schedules',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsPnlRoute = AuthenticatedReportsPnlRouteImport.update({
@@ -363,10 +388,28 @@ const AuthenticatedReportsLedgerRoute =
     path: '/reports/ledger',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedReportsInventoryValuationRoute =
+  AuthenticatedReportsInventoryValuationRouteImport.update({
+    id: '/reports/inventory-valuation',
+    path: '/reports/inventory-valuation',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReportsForecastVsActualRoute =
   AuthenticatedReportsForecastVsActualRouteImport.update({
     id: '/reports/forecast-vs-actual',
     path: '/reports/forecast-vs-actual',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsExpenseSummaryRoute =
+  AuthenticatedReportsExpenseSummaryRouteImport.update({
+    id: '/reports/expense-summary',
+    path: '/reports/expense-summary',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsEquityChangesRoute =
+  AuthenticatedReportsEquityChangesRouteImport.update({
+    id: '/reports/equity-changes',
+    path: '/reports/equity-changes',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsCfoDashboardRoute =
@@ -385,6 +428,12 @@ const AuthenticatedReportsBudgetVsActualRoute =
   AuthenticatedReportsBudgetVsActualRouteImport.update({
     id: '/reports/budget-vs-actual',
     path: '/reports/budget-vs-actual',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsBankReconciliationRoute =
+  AuthenticatedReportsBankReconciliationRouteImport.update({
+    id: '/reports/bank-reconciliation',
+    path: '/reports/bank-reconciliation',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsBalanceSheetRoute =
@@ -1093,13 +1142,20 @@ export interface FileRoutesByFullPath {
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/bank-reconciliation': typeof AuthenticatedReportsBankReconciliationRoute
   '/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/equity-changes': typeof AuthenticatedReportsEquityChangesRoute
+  '/reports/expense-summary': typeof AuthenticatedReportsExpenseSummaryRoute
   '/reports/forecast-vs-actual': typeof AuthenticatedReportsForecastVsActualRoute
+  '/reports/inventory-valuation': typeof AuthenticatedReportsInventoryValuationRoute
   '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/schedules': typeof AuthenticatedReportsSchedulesRoute
+  '/reports/tax-summary': typeof AuthenticatedReportsTaxSummaryRoute
   '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
+  '/reports/treasury-position': typeof AuthenticatedReportsTreasuryPositionRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1240,13 +1296,20 @@ export interface FileRoutesByTo {
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/bank-reconciliation': typeof AuthenticatedReportsBankReconciliationRoute
   '/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/equity-changes': typeof AuthenticatedReportsEquityChangesRoute
+  '/reports/expense-summary': typeof AuthenticatedReportsExpenseSummaryRoute
   '/reports/forecast-vs-actual': typeof AuthenticatedReportsForecastVsActualRoute
+  '/reports/inventory-valuation': typeof AuthenticatedReportsInventoryValuationRoute
   '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/schedules': typeof AuthenticatedReportsSchedulesRoute
+  '/reports/tax-summary': typeof AuthenticatedReportsTaxSummaryRoute
   '/reports/templates': typeof AuthenticatedReportsTemplatesRoute
+  '/reports/treasury-position': typeof AuthenticatedReportsTreasuryPositionRoute
   '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1389,13 +1452,20 @@ export interface FileRoutesById {
   '/_authenticated/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/_authenticated/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/_authenticated/reports/bank-reconciliation': typeof AuthenticatedReportsBankReconciliationRoute
   '/_authenticated/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/_authenticated/reports/equity-changes': typeof AuthenticatedReportsEquityChangesRoute
+  '/_authenticated/reports/expense-summary': typeof AuthenticatedReportsExpenseSummaryRoute
   '/_authenticated/reports/forecast-vs-actual': typeof AuthenticatedReportsForecastVsActualRoute
+  '/_authenticated/reports/inventory-valuation': typeof AuthenticatedReportsInventoryValuationRoute
   '/_authenticated/reports/ledger': typeof AuthenticatedReportsLedgerRoute
   '/_authenticated/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/_authenticated/reports/schedules': typeof AuthenticatedReportsSchedulesRoute
+  '/_authenticated/reports/tax-summary': typeof AuthenticatedReportsTaxSummaryRoute
   '/_authenticated/reports/templates': typeof AuthenticatedReportsTemplatesRoute
+  '/_authenticated/reports/treasury-position': typeof AuthenticatedReportsTreasuryPositionRoute
   '/_authenticated/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/_authenticated/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/_authenticated/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -1538,13 +1608,20 @@ export interface FileRouteTypes {
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
+    | '/reports/bank-reconciliation'
     | '/reports/budget-vs-actual'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
+    | '/reports/equity-changes'
+    | '/reports/expense-summary'
     | '/reports/forecast-vs-actual'
+    | '/reports/inventory-valuation'
     | '/reports/ledger'
     | '/reports/pnl'
+    | '/reports/schedules'
+    | '/reports/tax-summary'
     | '/reports/templates'
+    | '/reports/treasury-position'
     | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
@@ -1685,13 +1762,20 @@ export interface FileRouteTypes {
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
+    | '/reports/bank-reconciliation'
     | '/reports/budget-vs-actual'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
+    | '/reports/equity-changes'
+    | '/reports/expense-summary'
     | '/reports/forecast-vs-actual'
+    | '/reports/inventory-valuation'
     | '/reports/ledger'
     | '/reports/pnl'
+    | '/reports/schedules'
+    | '/reports/tax-summary'
     | '/reports/templates'
+    | '/reports/treasury-position'
     | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
@@ -1833,13 +1917,20 @@ export interface FileRouteTypes {
     | '/_authenticated/reports/alerts'
     | '/_authenticated/reports/analytics'
     | '/_authenticated/reports/balance-sheet'
+    | '/_authenticated/reports/bank-reconciliation'
     | '/_authenticated/reports/budget-vs-actual'
     | '/_authenticated/reports/cash-flow'
     | '/_authenticated/reports/cfo-dashboard'
+    | '/_authenticated/reports/equity-changes'
+    | '/_authenticated/reports/expense-summary'
     | '/_authenticated/reports/forecast-vs-actual'
+    | '/_authenticated/reports/inventory-valuation'
     | '/_authenticated/reports/ledger'
     | '/_authenticated/reports/pnl'
+    | '/_authenticated/reports/schedules'
+    | '/_authenticated/reports/tax-summary'
     | '/_authenticated/reports/templates'
+    | '/_authenticated/reports/treasury-position'
     | '/_authenticated/reports/trial-balance'
     | '/_authenticated/trade/credit-notes'
     | '/_authenticated/trade/debit-notes'
@@ -2149,11 +2240,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReportsTrialBalanceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reports/treasury-position': {
+      id: '/_authenticated/reports/treasury-position'
+      path: '/reports/treasury-position'
+      fullPath: '/reports/treasury-position'
+      preLoaderRoute: typeof AuthenticatedReportsTreasuryPositionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/reports/templates': {
       id: '/_authenticated/reports/templates'
       path: '/reports/templates'
       fullPath: '/reports/templates'
       preLoaderRoute: typeof AuthenticatedReportsTemplatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/tax-summary': {
+      id: '/_authenticated/reports/tax-summary'
+      path: '/reports/tax-summary'
+      fullPath: '/reports/tax-summary'
+      preLoaderRoute: typeof AuthenticatedReportsTaxSummaryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/schedules': {
+      id: '/_authenticated/reports/schedules'
+      path: '/reports/schedules'
+      fullPath: '/reports/schedules'
+      preLoaderRoute: typeof AuthenticatedReportsSchedulesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/pnl': {
@@ -2170,11 +2282,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReportsLedgerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reports/inventory-valuation': {
+      id: '/_authenticated/reports/inventory-valuation'
+      path: '/reports/inventory-valuation'
+      fullPath: '/reports/inventory-valuation'
+      preLoaderRoute: typeof AuthenticatedReportsInventoryValuationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/reports/forecast-vs-actual': {
       id: '/_authenticated/reports/forecast-vs-actual'
       path: '/reports/forecast-vs-actual'
       fullPath: '/reports/forecast-vs-actual'
       preLoaderRoute: typeof AuthenticatedReportsForecastVsActualRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/expense-summary': {
+      id: '/_authenticated/reports/expense-summary'
+      path: '/reports/expense-summary'
+      fullPath: '/reports/expense-summary'
+      preLoaderRoute: typeof AuthenticatedReportsExpenseSummaryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/equity-changes': {
+      id: '/_authenticated/reports/equity-changes'
+      path: '/reports/equity-changes'
+      fullPath: '/reports/equity-changes'
+      preLoaderRoute: typeof AuthenticatedReportsEquityChangesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/cfo-dashboard': {
@@ -2196,6 +2329,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/budget-vs-actual'
       fullPath: '/reports/budget-vs-actual'
       preLoaderRoute: typeof AuthenticatedReportsBudgetVsActualRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/bank-reconciliation': {
+      id: '/_authenticated/reports/bank-reconciliation'
+      path: '/reports/bank-reconciliation'
+      fullPath: '/reports/bank-reconciliation'
+      preLoaderRoute: typeof AuthenticatedReportsBankReconciliationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/balance-sheet': {
@@ -3326,13 +3466,20 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReportsAlertsRoute: typeof AuthenticatedReportsAlertsRoute
   AuthenticatedReportsAnalyticsRoute: typeof AuthenticatedReportsAnalyticsRoute
   AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
+  AuthenticatedReportsBankReconciliationRoute: typeof AuthenticatedReportsBankReconciliationRoute
   AuthenticatedReportsBudgetVsActualRoute: typeof AuthenticatedReportsBudgetVsActualRoute
   AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
   AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
+  AuthenticatedReportsEquityChangesRoute: typeof AuthenticatedReportsEquityChangesRoute
+  AuthenticatedReportsExpenseSummaryRoute: typeof AuthenticatedReportsExpenseSummaryRoute
   AuthenticatedReportsForecastVsActualRoute: typeof AuthenticatedReportsForecastVsActualRoute
+  AuthenticatedReportsInventoryValuationRoute: typeof AuthenticatedReportsInventoryValuationRoute
   AuthenticatedReportsLedgerRoute: typeof AuthenticatedReportsLedgerRoute
   AuthenticatedReportsPnlRoute: typeof AuthenticatedReportsPnlRoute
+  AuthenticatedReportsSchedulesRoute: typeof AuthenticatedReportsSchedulesRoute
+  AuthenticatedReportsTaxSummaryRoute: typeof AuthenticatedReportsTaxSummaryRoute
   AuthenticatedReportsTemplatesRoute: typeof AuthenticatedReportsTemplatesRoute
+  AuthenticatedReportsTreasuryPositionRoute: typeof AuthenticatedReportsTreasuryPositionRoute
   AuthenticatedReportsTrialBalanceRoute: typeof AuthenticatedReportsTrialBalanceRoute
   AuthenticatedTradeCreditNotesRoute: typeof AuthenticatedTradeCreditNotesRouteWithChildren
   AuthenticatedTradeDebitNotesRoute: typeof AuthenticatedTradeDebitNotesRouteWithChildren
@@ -3469,15 +3616,27 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReportsAlertsRoute: AuthenticatedReportsAlertsRoute,
   AuthenticatedReportsAnalyticsRoute: AuthenticatedReportsAnalyticsRoute,
   AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
+  AuthenticatedReportsBankReconciliationRoute:
+    AuthenticatedReportsBankReconciliationRoute,
   AuthenticatedReportsBudgetVsActualRoute:
     AuthenticatedReportsBudgetVsActualRoute,
   AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
   AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
+  AuthenticatedReportsEquityChangesRoute:
+    AuthenticatedReportsEquityChangesRoute,
+  AuthenticatedReportsExpenseSummaryRoute:
+    AuthenticatedReportsExpenseSummaryRoute,
   AuthenticatedReportsForecastVsActualRoute:
     AuthenticatedReportsForecastVsActualRoute,
+  AuthenticatedReportsInventoryValuationRoute:
+    AuthenticatedReportsInventoryValuationRoute,
   AuthenticatedReportsLedgerRoute: AuthenticatedReportsLedgerRoute,
   AuthenticatedReportsPnlRoute: AuthenticatedReportsPnlRoute,
+  AuthenticatedReportsSchedulesRoute: AuthenticatedReportsSchedulesRoute,
+  AuthenticatedReportsTaxSummaryRoute: AuthenticatedReportsTaxSummaryRoute,
   AuthenticatedReportsTemplatesRoute: AuthenticatedReportsTemplatesRoute,
+  AuthenticatedReportsTreasuryPositionRoute:
+    AuthenticatedReportsTreasuryPositionRoute,
   AuthenticatedReportsTrialBalanceRoute: AuthenticatedReportsTrialBalanceRoute,
   AuthenticatedTradeCreditNotesRoute:
     AuthenticatedTradeCreditNotesRouteWithChildren,

@@ -105,7 +105,14 @@ const NAV = [
   { to: "/reports/ledger", icon: ListTree, label: "Account Ledger" },
   { to: "/reports/budget-vs-actual", icon: Scale, label: "Budget vs Actual" },
   { to: "/reports/forecast-vs-actual", icon: PieChart, label: "Forecast vs Actual" },
+  { to: "/reports/equity-changes", icon: Scale, label: "Changes in Equity" },
+  { to: "/reports/treasury-position", icon: Wallet, label: "Treasury Position" },
+  { to: "/reports/bank-reconciliation", icon: Banknote, label: "Bank Reconciliation" },
+  { to: "/reports/inventory-valuation", icon: Warehouse, label: "Inventory Valuation" },
+  { to: "/reports/expense-summary", icon: PieChart, label: "Expense Analysis" },
+  { to: "/reports/tax-summary", icon: Percent, label: "Tax Summary" },
   { to: "/reports/alerts", icon: AlertTriangle, label: "Executive Alerts" },
+  { to: "/reports/schedules", icon: Calendar, label: "Report Schedules" },
   { to: "/reports/templates", icon: FileText, label: "Saved Reports" },
 ] as const;
 
