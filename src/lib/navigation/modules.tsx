@@ -277,7 +277,20 @@ const modules: NavModule[] = [
   { id: "adm-px-txg",   label: "Tax Groups",          to: "/pricing/tax-groups",          icon: Percent,    categoryId: "administration", subcategory: "Pricing & Tax", order: 63, roles: ["owner", "admin", "finance_manager"] },
   { id: "adm-px-txj",   label: "Tax Jurisdictions",   to: "/pricing/tax-jurisdictions",   icon: Percent,    categoryId: "administration", subcategory: "Pricing & Tax", order: 64, roles: ["owner", "admin", "finance_manager"] },
   { id: "adm-px-txe",   label: "Tax Exemptions",      to: "/pricing/tax-exemptions",      icon: Percent,    categoryId: "administration", subcategory: "Pricing & Tax", order: 65, roles: ["owner", "admin", "finance_manager"] },
+
+  // -- System / Enterprise Operations (v1.9.1 visibility fix)
+  { id: "adm-sys-cc",    label: "Control Center",       to: "/administration/control-center", icon: Activity,    categoryId: "administration", subcategory: "System", order: 70, roles: ["owner", "admin"], keywords: ["operations", "health", "monitoring"] },
+  { id: "adm-sys-auth",  label: "Authentication",       to: "/administration/authentication", icon: KeyRound,    categoryId: "administration", subcategory: "System", order: 71, roles: ["owner", "admin"], keywords: ["security", "otp", "mfa"] },
+  { id: "adm-sys-dev",   label: "Devices",              to: "/administration/devices",        icon: Smartphone,  categoryId: "administration", subcategory: "System", order: 72, roles: ["owner", "admin"], keywords: ["mobile", "sessions"] },
+  { id: "adm-sys-lic",   label: "License",              to: "/administration/license",        icon: BadgeCheck,  categoryId: "administration", subcategory: "System", order: 73, roles: ["owner", "admin"], keywords: ["subscription", "activation"] },
+  { id: "adm-sys-bkp",   label: "Backup & Recovery",    to: "/administration/backup",         icon: HardDrive,   categoryId: "administration", subcategory: "System", order: 74, roles: ["owner", "admin"], keywords: ["backup", "restore", "disaster"] },
+  { id: "adm-sys-sync",  label: "Sync Engine",          to: "/administration/sync",           icon: RefreshCw,   categoryId: "administration", subcategory: "System", order: 75, roles: ["owner", "admin"] },
+  { id: "adm-sys-off",   label: "Offline Mode",         to: "/administration/offline",        icon: CloudOff,    categoryId: "administration", subcategory: "System", order: 76, roles: ["owner", "admin"] },
+  { id: "adm-sys-oq",    label: "Offline Queue",        to: "/administration/offline-queue",  icon: ShieldCheck, categoryId: "administration", subcategory: "System", order: 77, roles: ["owner", "admin"] },
+  { id: "adm-sys-conf",  label: "Conflict Resolution",  to: "/administration/conflicts",      icon: GitMerge,    categoryId: "administration", subcategory: "System", order: 78, roles: ["owner", "admin"] },
+  { id: "adm-sys-files", label: "File Storage",         to: "/administration/files",          icon: FolderCog,   categoryId: "administration", subcategory: "System", order: 79, roles: ["owner", "admin"] },
 ];
+
 
 registerModules(modules);
 
