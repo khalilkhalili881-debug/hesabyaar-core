@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { balanceSheet } from "@/lib/reports/reports.functions";
@@ -96,7 +96,7 @@ function BalanceSheetPage() {
               const total = sectionTotal(section);
               const v = compare(total.current, total.previous);
               return (
-                <>
+                <Fragment key={section}>
                   <TableRow key={section} className="bg-muted/30">
                     <TableCell className="font-semibold">{SECTION_LABELS[section]}</TableCell>
                     <TableCell className="text-right font-semibold tabular-nums">{fmt(total.current)}</TableCell>
@@ -118,7 +118,7 @@ function BalanceSheetPage() {
                       </TableRow>
                     );
                   })}
-                </>
+                </Fragment>
               );
             })}
           </TableBody>

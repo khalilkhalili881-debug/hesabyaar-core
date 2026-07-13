@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { Fragment, useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { pnl } from "@/lib/reports/reports.functions";
@@ -118,7 +118,7 @@ function PnlReport() {
               const total = sumBySection(merged, s.key);
               const v = compare(total.current, total.previous);
               return (
-                <>
+                <Fragment key={s.key}>
                   <TableRow key={s.key} className="bg-muted/30">
                     <TableCell className="font-semibold">{s.label}</TableCell>
                     <TableCell className="text-right font-semibold tabular-nums">{fmt(total.current)}</TableCell>
@@ -142,7 +142,7 @@ function PnlReport() {
                       </TableRow>
                     );
                   })}
-                </>
+                </Fragment>
               );
             })}
             <TableRow className="border-t-2 bg-muted/60">
