@@ -1,0 +1,211 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertCompanyRole, READ_ROLES } from "@/lib/accounting/_helpers";
+
+/**
+ * CRM analytics helpers — additive read-only aggregates over certified
+ * sales_invoices / purchase_invoices / treasury_transactions data.
+ * Does not modify posting rules, ledgers, or business logic.
+ */
+
+const Base = z.object({
+  companyId: z.string().uuid(),
+  partnerId: z.string().uuid(),
+  from: z.string().optional(),
+  to: z.string().optional(),
+});
+
+type Kind = "customer" | "supplier";
+
+function bucket(days: number): "current" | "d1_30" | "d31_60" | "d61_90" | "d90p" {
+  if (days <= 0) return "current";
+  if (days <= 30) return "d1_30";
+  if (days <= 60) return "d31_60";
+  if (days <= 90) return "d61_90";
+  return "d90p";
+}
+
+async function statementImpl(
+  supabase: Awaited<ReturnType<typeof requireSupabaseAuth>>["supabase"] extends never ? never : any,
+  companyId: string,
+  partnerId: string,
+  kind: Kind,
+  from?: string,
+  to?: string,
+) {
+  const invTable = kind === "customer" ? "sales_invoices" : "purchase_invoices";
+  const txnTypes = kind === "customer" ? ["receipt", "receipt_refund"] : ["payment", "payment_refund"];
+
+  let invQ = supabase
+    .from(invTable)
+    .select("id, doc_no, doc_date, due_date, total, paid_amount, balance_due, status, currency_code")
+    .eq("company_id", companyId)
+    .eq("partner_id", partnerId)
+    .is("deleted_at", null)
+    .order("doc_date", { ascending: true });
+  if (from) invQ = invQ.gte("doc_date", from);
+  if (to) invQ = invQ.lte("doc_date", to);
+  const { data: invoices, error: e1 } = await invQ;
+  if (e1) throw new Error(e1.message);
+
+  let payQ = supabase
+    .from("treasury_transactions")
+    .select("id, doc_no, doc_date, doc_type, amount, currency_code, reference, description, status")
+    .eq("company_id", companyId)
+    .eq("partner_id", partnerId)
+    .is("deleted_at", null)
+    .in("doc_type", txnTypes as never)
+    .order("doc_date", { ascending: true });
+  if (from) payQ = payQ.gte("doc_date", from);
+  if (to) payQ = payQ.lte("doc_date", to);
+  const { data: payments, error: e2 } = await payQ;
+  if (e2) throw new Error(e2.message);
+
+  const inv = (invoices ?? []) as Array<Record<string, any>>;
+  const pay = (payments ?? []) as Array<Record<string, any>>;
+
+  const lines: Array<{
+    date: string; doc_no: string | null; kind: "invoice" | "payment";
+    debit: number; credit: number; balance: number; status: string;
+  }> = [];
+  const combined = [
+    ...inv.map((r) => ({ ...r, _k: "invoice" as const })),
+    ...pay.map((r) => ({ ...r, _k: "payment" as const })),
+  ].sort((a, b) => String(a.doc_date).localeCompare(String(b.doc_date)));
+
+  let bal = 0;
+  for (const r of combined) {
+    const amt = Number(r.total ?? r.amount ?? 0) || 0;
+    const isInv = r._k === "invoice";
+    // customer invoice = debit (receivable up); customer payment = credit (receivable down).
+    // supplier invoice = credit (payable up); supplier payment = debit (payable down).
+    const debit = kind === "customer" ? (isInv ? amt : 0) : (isInv ? 0 : amt);
+    const credit = kind === "customer" ? (isInv ? 0 : amt) : (isInv ? amt : 0);
+    bal += debit - credit;
+    lines.push({
+      date: String(r.doc_date),
+      doc_no: (r.doc_no as string | null) ?? null,
+      kind: r._k,
+      debit, credit, balance: bal,
+      status: String(r.status ?? ""),
+    });
+  }
+
+  // Aging on open invoices only
+  const today = new Date();
+  const aging = { current: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90p: 0, total: 0 };
+  for (const r of inv) {
+    const open = Number(r.balance_due ?? 0) || 0;
+    if (open <= 0.0001) continue;
+    const dueStr = (r.due_date as string) ?? (r.doc_date as string);
+    const due = new Date(dueStr);
+    const days = Math.floor((today.getTime() - due.getTime()) / 86400000);
+    const b = bucket(days);
+    aging[b] += open;
+    aging.total += open;
+  }
+
+  const totals = {
+    invoiced: inv.reduce((s, r) => s + (Number(r.total) || 0), 0),
+    paid: inv.reduce((s, r) => s + (Number(r.paid_amount) || 0), 0),
+    outstanding: inv.reduce((s, r) => s + (Number(r.balance_due) || 0), 0),
+    invoiceCount: inv.length,
+    paymentCount: pay.length,
+  };
+
+  return { kind, lines, invoices: inv, payments: pay, aging, totals };
+}
+
+export const getPartnerStatement = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => Base.extend({ kind: z.enum(["customer", "supplier"]) }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertCompanyRole(context.supabase, context.userId, data.companyId, READ_ROLES);
+    return statementImpl(context.supabase, data.companyId, data.partnerId, data.kind, data.from, data.to);
+  });
+
+const ListAgingInput = z.object({
+  companyId: z.string().uuid(),
+  kind: z.enum(["customer", "supplier"]),
+  asOf: z.string().optional(),
+  limit: z.number().int().min(1).max(500).optional().default(200),
+});
+
+export const listPartnerAging = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => ListAgingInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertCompanyRole(context.supabase, context.userId, data.companyId, READ_ROLES);
+    const invTable = data.kind === "customer" ? "sales_invoices" : "purchase_invoices";
+    const { data: rows, error } = await context.supabase
+      .from(invTable)
+      .select("partner_id, partner_name, doc_date, due_date, balance_due, total, currency_code")
+      .eq("company_id", data.companyId)
+      .is("deleted_at", null)
+      .gt("balance_due", 0)
+      .limit(5000);
+    if (error) throw new Error(error.message);
+    const asOf = data.asOf ? new Date(data.asOf) : new Date();
+    const map = new Map<string, {
+      partner_id: string; partner_name: string;
+      current: number; d1_30: number; d31_60: number; d61_90: number; d90p: number; total: number;
+    }>();
+    for (const r of (rows ?? []) as Array<Record<string, any>>) {
+      if (!r.partner_id) continue;
+      const key = String(r.partner_id);
+      const cur = map.get(key) ?? {
+        partner_id: key, partner_name: (r.partner_name as string) ?? "—",
+        current: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90p: 0, total: 0,
+      };
+      const open = Number(r.balance_due) || 0;
+      const due = new Date((r.due_date as string) ?? (r.doc_date as string));
+      const days = Math.floor((asOf.getTime() - due.getTime()) / 86400000);
+      cur[bucket(days)] += open;
+      cur.total += open;
+      map.set(key, cur);
+    }
+    const arr = Array.from(map.values()).sort((a, b) => b.total - a.total).slice(0, data.limit);
+    const summary = arr.reduce((acc, r) => ({
+      current: acc.current + r.current, d1_30: acc.d1_30 + r.d1_30,
+      d31_60: acc.d31_60 + r.d31_60, d61_90: acc.d61_90 + r.d61_90,
+      d90p: acc.d90p + r.d90p, total: acc.total + r.total,
+    }), { current: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90p: 0, total: 0 });
+    return { rows: arr, summary };
+  });
+
+const TopInput = z.object({
+  companyId: z.string().uuid(),
+  kind: z.enum(["customer", "supplier"]),
+  from: z.string().optional(),
+  to: z.string().optional(),
+  limit: z.number().int().min(1).max(50).optional().default(10),
+});
+
+export const listTopPartners = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => TopInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertCompanyRole(context.supabase, context.userId, data.companyId, READ_ROLES);
+    const invTable = data.kind === "customer" ? "sales_invoices" : "purchase_invoices";
+    let q = context.supabase
+      .from(invTable)
+      .select("partner_id, partner_name, total")
+      .eq("company_id", data.companyId)
+      .is("deleted_at", null)
+      .limit(5000);
+    if (data.from) q = q.gte("doc_date", data.from);
+    if (data.to) q = q.lte("doc_date", data.to);
+    const { data: rows, error } = await q;
+    if (error) throw new Error(error.message);
+    const map = new Map<string, { partner_id: string; partner_name: string; total: number; count: number }>();
+    for (const r of (rows ?? []) as Array<Record<string, any>>) {
+      if (!r.partner_id) continue;
+      const key = String(r.partner_id);
+      const cur = map.get(key) ?? { partner_id: key, partner_name: (r.partner_name as string) ?? "—", total: 0, count: 0 };
+      cur.total += Number(r.total) || 0;
+      cur.count += 1;
+      map.set(key, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.total - a.total).slice(0, data.limit);
+  });
