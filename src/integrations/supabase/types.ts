@@ -153,6 +153,172 @@ export type Database = {
           },
         ]
       }
+      alert_configs: {
+        Row: {
+          branch_id: string | null
+          company_id: string
+          comparison: string | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          description: string | null
+          enabled: boolean
+          extra: Json
+          id: string
+          kind: Database["public"]["Enums"]["alert_kind"]
+          name: string
+          notify_email: boolean
+          notify_inapp: boolean
+          recipients: Json
+          severity: Database["public"]["Enums"]["alert_severity"]
+          threshold: number | null
+          updated_at: string
+          updated_by: string | null
+          window_days: number | null
+        }
+        Insert: {
+          branch_id?: string | null
+          company_id: string
+          comparison?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          enabled?: boolean
+          extra?: Json
+          id?: string
+          kind: Database["public"]["Enums"]["alert_kind"]
+          name: string
+          notify_email?: boolean
+          notify_inapp?: boolean
+          recipients?: Json
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          threshold?: number | null
+          updated_at?: string
+          updated_by?: string | null
+          window_days?: number | null
+        }
+        Update: {
+          branch_id?: string | null
+          company_id?: string
+          comparison?: string | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          description?: string | null
+          enabled?: boolean
+          extra?: Json
+          id?: string
+          kind?: Database["public"]["Enums"]["alert_kind"]
+          name?: string
+          notify_email?: boolean
+          notify_inapp?: boolean
+          recipients?: Json
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          threshold?: number | null
+          updated_at?: string
+          updated_by?: string | null
+          window_days?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_configs_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alert_configs_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alert_events: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          branch_id: string | null
+          company_id: string
+          config_id: string | null
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["alert_kind"]
+          message: string | null
+          metric_value: number | null
+          payload: Json
+          resolved_at: string | null
+          severity: Database["public"]["Enums"]["alert_severity"]
+          status: Database["public"]["Enums"]["alert_status"]
+          threshold: number | null
+          title: string
+          triggered_at: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          branch_id?: string | null
+          company_id: string
+          config_id?: string | null
+          created_at?: string
+          id?: string
+          kind: Database["public"]["Enums"]["alert_kind"]
+          message?: string | null
+          metric_value?: number | null
+          payload?: Json
+          resolved_at?: string | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          status?: Database["public"]["Enums"]["alert_status"]
+          threshold?: number | null
+          title: string
+          triggered_at?: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          branch_id?: string | null
+          company_id?: string
+          config_id?: string | null
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["alert_kind"]
+          message?: string | null
+          metric_value?: number | null
+          payload?: Json
+          resolved_at?: string | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          status?: Database["public"]["Enums"]["alert_status"]
+          threshold?: number | null
+          title?: string
+          triggered_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alert_events_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alert_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alert_events_config_id_fkey"
+            columns: ["config_id"]
+            isOneToOne: false
+            referencedRelation: "alert_configs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       attachments: {
         Row: {
           company_id: string
@@ -364,6 +530,162 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budget_lines: {
+        Row: {
+          account_id: string
+          amount: number
+          branch_id: string | null
+          budget_id: string
+          company_id: string
+          cost_center: string | null
+          created_at: string
+          department: string | null
+          id: string
+          notes: string | null
+          period_month: string
+          project: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          amount?: number
+          branch_id?: string | null
+          budget_id: string
+          company_id: string
+          cost_center?: string | null
+          created_at?: string
+          department?: string | null
+          id?: string
+          notes?: string | null
+          period_month: string
+          project?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          branch_id?: string | null
+          budget_id?: string
+          company_id?: string
+          cost_center?: string | null
+          created_at?: string
+          department?: string | null
+          id?: string
+          notes?: string | null
+          period_month?: string
+          project?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_lines_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_lines_budget_id_fkey"
+            columns: ["budget_id"]
+            isOneToOne: false
+            referencedRelation: "budgets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_lines_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budgets: {
+        Row: {
+          branch_id: string | null
+          code: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          end_date: string
+          fiscal_year_id: string | null
+          id: string
+          name: string
+          notes: string | null
+          start_date: string
+          status: Database["public"]["Enums"]["budget_status"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          code?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          end_date: string
+          fiscal_year_id?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          start_date: string
+          status?: Database["public"]["Enums"]["budget_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          code?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          end_date?: string
+          fiscal_year_id?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          start_date?: string
+          status?: Database["public"]["Enums"]["budget_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budgets_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budgets_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budgets_fiscal_year_id_fkey"
+            columns: ["fiscal_year_id"]
+            isOneToOne: false
+            referencedRelation: "fiscal_years"
             referencedColumns: ["id"]
           },
         ]
@@ -2733,6 +3055,165 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      forecast_lines: {
+        Row: {
+          account_id: string
+          amount: number
+          branch_id: string | null
+          company_id: string
+          cost_center: string | null
+          created_at: string
+          department: string | null
+          forecast_id: string
+          id: string
+          notes: string | null
+          period_month: string
+          project: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          amount?: number
+          branch_id?: string | null
+          company_id: string
+          cost_center?: string | null
+          created_at?: string
+          department?: string | null
+          forecast_id: string
+          id?: string
+          notes?: string | null
+          period_month: string
+          project?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          branch_id?: string | null
+          company_id?: string
+          cost_center?: string | null
+          created_at?: string
+          department?: string | null
+          forecast_id?: string
+          id?: string
+          notes?: string | null
+          period_month?: string
+          project?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "forecast_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "forecast_lines_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "forecast_lines_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "forecast_lines_forecast_id_fkey"
+            columns: ["forecast_id"]
+            isOneToOne: false
+            referencedRelation: "forecasts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      forecasts: {
+        Row: {
+          branch_id: string | null
+          code: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          end_date: string
+          fiscal_year_id: string | null
+          id: string
+          name: string
+          notes: string | null
+          scenario: string | null
+          start_date: string
+          status: Database["public"]["Enums"]["budget_status"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          branch_id?: string | null
+          code?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          end_date: string
+          fiscal_year_id?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          scenario?: string | null
+          start_date: string
+          status?: Database["public"]["Enums"]["budget_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          branch_id?: string | null
+          code?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          end_date?: string
+          fiscal_year_id?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          scenario?: string | null
+          start_date?: string
+          status?: Database["public"]["Enums"]["budget_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "forecasts_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "forecasts_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "forecasts_fiscal_year_id_fkey"
+            columns: ["fiscal_year_id"]
+            isOneToOne: false
+            referencedRelation: "fiscal_years"
             referencedColumns: ["id"]
           },
         ]
@@ -7411,6 +7892,113 @@ export type Database = {
           },
         ]
       }
+      report_favorites: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          label: string | null
+          report_key: string
+          sort_order: number
+          template_id: string | null
+          user_id: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          label?: string | null
+          report_key: string
+          sort_order?: number
+          template_id?: string | null
+          user_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          label?: string | null
+          report_key?: string
+          sort_order?: number
+          template_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_favorites_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "report_favorites_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "report_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      report_templates: {
+        Row: {
+          columns: Json
+          company_id: string
+          created_at: string
+          description: string | null
+          filters: Json
+          grouping: Json
+          id: string
+          is_shared: boolean
+          layout: Json
+          name: string
+          report_key: string
+          sort: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          columns?: Json
+          company_id: string
+          created_at?: string
+          description?: string | null
+          filters?: Json
+          grouping?: Json
+          id?: string
+          is_shared?: boolean
+          layout?: Json
+          name: string
+          report_key: string
+          sort?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          columns?: Json
+          company_id?: string
+          created_at?: string
+          description?: string | null
+          filters?: Json
+          grouping?: Json
+          id?: string
+          is_shared?: boolean
+          layout?: Json
+          name?: string
+          report_key?: string
+          sort?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_templates_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sales_invoice_items: {
         Row: {
           company_id: string
@@ -10731,6 +11319,66 @@ export type Database = {
         }
         Returns: string
       }
+      fin_balance_sheet: {
+        Args: { _as_of: string; _branch?: string; _company: string }
+        Returns: {
+          account_id: string
+          balance: number
+          code: string
+          name: string
+          section: string
+        }[]
+      }
+      fin_cash_flow_summary: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          inflow: number
+          net: number
+          outflow: number
+        }[]
+      }
+      fin_kpi_snapshot: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: Json
+      }
+      fin_pnl: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          account_id: string
+          amount: number
+          code: string
+          name: string
+          section: string
+        }[]
+      }
+      fin_top_n: {
+        Args: {
+          _branch?: string
+          _company: string
+          _entity: string
+          _from: string
+          _limit?: number
+          _to: string
+        }
+        Returns: {
+          amount: number
+          id: string
+          label: string
+        }[]
+      }
+      fin_trial_balance: {
+        Args: { _branch?: string; _company: string; _from: string; _to: string }
+        Returns: {
+          account_class: string
+          account_id: string
+          balance: number
+          code: string
+          credit: number
+          debit: number
+          name: string
+          normal_balance: string
+        }[]
+      }
       generate_due_recurring_journals: {
         Args: { _as_of?: string; _company: string }
         Returns: number
@@ -11009,6 +11657,21 @@ export type Database = {
         | "other_expense"
         | "tax"
         | "contra"
+      alert_kind:
+        | "revenue_drop"
+        | "expense_spike"
+        | "low_cash"
+        | "negative_cashflow"
+        | "low_margin"
+        | "low_stock"
+        | "overstock"
+        | "overdue_receivable"
+        | "overdue_payable"
+        | "inactive_customer"
+        | "inactive_inventory"
+        | "custom"
+      alert_severity: "info" | "warning" | "critical"
+      alert_status: "open" | "acknowledged" | "resolved" | "dismissed"
       allocation_target:
         | "sales_invoice"
         | "purchase_invoice"
@@ -11037,6 +11700,7 @@ export type Database = {
         | "upc"
         | "isbn"
         | "other"
+      budget_status: "draft" | "active" | "locked" | "archived"
       business_type:
         | "retail"
         | "wholesale"
@@ -11456,6 +12120,22 @@ export const Constants = {
         "tax",
         "contra",
       ],
+      alert_kind: [
+        "revenue_drop",
+        "expense_spike",
+        "low_cash",
+        "negative_cashflow",
+        "low_margin",
+        "low_stock",
+        "overstock",
+        "overdue_receivable",
+        "overdue_payable",
+        "inactive_customer",
+        "inactive_inventory",
+        "custom",
+      ],
+      alert_severity: ["info", "warning", "critical"],
+      alert_status: ["open", "acknowledged", "resolved", "dismissed"],
       allocation_target: [
         "sales_invoice",
         "purchase_invoice",
@@ -11487,6 +12167,7 @@ export const Constants = {
         "isbn",
         "other",
       ],
+      budget_status: ["draft", "active", "locked", "archived"],
       business_type: [
         "retail",
         "wholesale",
