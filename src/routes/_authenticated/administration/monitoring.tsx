@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PageContainer, PageHeader, SectionCard } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
+import { VERSION } from "@/lib/release";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -170,7 +171,7 @@ function MonitoringPage() {
         description="Live enterprise health, alerts, performance metrics and structured logs."
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">v1.9.4</Badge>
+            <Badge variant="secondary">{VERSION.displayVersion}</Badge>
             <Button size="sm" variant="outline" onClick={runDiagnostics} disabled={runningHealth}>
               <RefreshCw className={`mr-2 h-4 w-4 ${runningHealth ? "animate-spin" : ""}`} />
               Run diagnostics
