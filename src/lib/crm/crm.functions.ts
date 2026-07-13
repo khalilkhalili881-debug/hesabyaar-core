@@ -70,10 +70,11 @@ async function statementImpl(
     date: string; doc_no: string | null; kind: "invoice" | "payment";
     debit: number; credit: number; balance: number; status: string;
   }> = [];
-  const combined = [
+  const combined: Array<Record<string, any> & { _k: "invoice" | "payment" }> = [
     ...inv.map((r) => ({ ...r, _k: "invoice" as const })),
     ...pay.map((r) => ({ ...r, _k: "payment" as const })),
   ].sort((a, b) => String(a.doc_date).localeCompare(String(b.doc_date)));
+
 
   let bal = 0;
   for (const r of combined) {
