@@ -485,15 +485,28 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   {
     slug: "backup",
     emoji: "💾",
-    title: "Backup & Maintenance",
-    tagline: "Automatic backups, restore and platform maintenance windows.",
+    title: "Backup & Recovery Center",
+    tagline: "Enterprise backup, restore and disaster-recovery — local snapshots today, cloud targets ready to connect.",
     groups: [
       {
         title: "Backup",
         items: [
-          { label: "Managed Backups", status: "read-only" },
-          { label: "Backup Schedule", status: "coming-soon" },
-          { label: "Restore Configuration", status: "coming-soon" },
+          { label: "Open Backup & Recovery Center", to: "/administration/backup" },
+          { label: "Create backup now", to: "/administration/backup" },
+          { label: "Automatic schedule", to: "/administration/backup" },
+          { label: "Retention policy", to: "/administration/backup" },
+          { label: "Download backup bundle", to: "/administration/backup" },
+        ],
+      },
+      {
+        title: "Restore & disaster recovery",
+        items: [
+          { label: "Restore latest / selected backup", to: "/administration/backup" },
+          { label: "Preview before restore", to: "/administration/backup" },
+          { label: "Health check", to: "/administration/backup" },
+          { label: "Rebuild index", to: "/administration/backup" },
+          { label: "Repair local storage", to: "/administration/backup" },
+          { label: "Emergency export", to: "/administration/backup" },
         ],
       },
       {
