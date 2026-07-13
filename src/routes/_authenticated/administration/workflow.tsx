@@ -37,10 +37,7 @@ function WorkflowAdminPage() {
   }, [reqs]);
 
   return (
-    <AppShell
-      title="Workflow & Approval Engine"
-      description="Configure enterprise approval workflows, rules, and monitor request throughput."
-    >
+    <AppShell>
       <div className="space-y-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <MetricCard icon={<ListChecks className="h-4 w-4" />} label="Definitions" value={defs.length} />

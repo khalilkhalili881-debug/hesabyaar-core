@@ -72,7 +72,7 @@ function ApprovalDetail() {
   const currentStep = def?.steps.find((s) => s.id === req.currentStepId);
 
   return (
-    <AppShell title={req.title} description={`${req.reference} • ${req.documentType}`}>
+    <AppShell>
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/approvals" })}>
