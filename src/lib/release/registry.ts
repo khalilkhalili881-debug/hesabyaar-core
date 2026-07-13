@@ -82,11 +82,14 @@ export const CURRENT_RELEASE: ReleaseEntry =
 
 const ENV_CHANNEL: ReleaseChannel = (() => {
   try {
-    // @ts-expect-error import.meta guarded
-    const mode = (import.meta as { env?: { MODE?: string } })?.env?.MODE;
+    const mode = (import.meta as unknown as { env?: { MODE?: string } })?.env?.MODE;
     if (mode === "production") return "production";
     if (mode === "staging") return "staging";
     return "development";
+  } catch {
+    return "development";
+  }
+})();
   } catch {
     return "development";
   }
