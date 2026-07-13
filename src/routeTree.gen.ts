@@ -134,6 +134,8 @@ import { Route as AuthenticatedAccountingChartOfAccountsRouteImport } from './ro
 import { Route as AuthenticatedAccountingApprovalQueueRouteImport } from './routes/_authenticated/accounting/approval-queue'
 import { Route as AuthenticatedAccountingAccountingPeriodsRouteImport } from './routes/_authenticated/accounting/accounting-periods'
 import { Route as AuthenticatedAccountingAccountTypesRouteImport } from './routes/_authenticated/accounting/account-types'
+import { Route as AuthenticatedSalesCustomersIndexRouteImport } from './routes/_authenticated/sales/customers.index'
+import { Route as AuthenticatedPurchaseSuppliersIndexRouteImport } from './routes/_authenticated/purchase/suppliers.index'
 import { Route as AuthenticatedInventoryTransactionsIndexRouteImport } from './routes/_authenticated/inventory/transactions.index'
 import { Route as AuthenticatedTreasuryTransfersNewRouteImport } from './routes/_authenticated/treasury/transfers.new'
 import { Route as AuthenticatedTreasuryTransfersIdRouteImport } from './routes/_authenticated/treasury/transfers.$id'
@@ -167,6 +169,8 @@ import { Route as AuthenticatedTradeDebitNotesNewRouteImport } from './routes/_a
 import { Route as AuthenticatedTradeDebitNotesIdRouteImport } from './routes/_authenticated/trade/debit-notes.$id'
 import { Route as AuthenticatedTradeCreditNotesNewRouteImport } from './routes/_authenticated/trade/credit-notes.new'
 import { Route as AuthenticatedTradeCreditNotesIdRouteImport } from './routes/_authenticated/trade/credit-notes.$id'
+import { Route as AuthenticatedSalesCustomersIdRouteImport } from './routes/_authenticated/sales/customers.$id'
+import { Route as AuthenticatedPurchaseSuppliersIdRouteImport } from './routes/_authenticated/purchase/suppliers.$id'
 import { Route as AuthenticatedPricingPriceListsIdRouteImport } from './routes/_authenticated/pricing/price-lists.$id'
 import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
 import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
@@ -915,6 +919,18 @@ const AuthenticatedAccountingAccountTypesRoute =
     path: '/accounting/account-types',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSalesCustomersIndexRoute =
+  AuthenticatedSalesCustomersIndexRouteImport.update({
+    id: '/sales/customers/',
+    path: '/sales/customers/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPurchaseSuppliersIndexRoute =
+  AuthenticatedPurchaseSuppliersIndexRouteImport.update({
+    id: '/purchase/suppliers/',
+    path: '/purchase/suppliers/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedInventoryTransactionsIndexRoute =
   AuthenticatedInventoryTransactionsIndexRouteImport.update({
     id: '/inventory/transactions/',
@@ -1113,6 +1129,18 @@ const AuthenticatedTradeCreditNotesIdRoute =
     path: '/$id',
     getParentRoute: () => AuthenticatedTradeCreditNotesRoute,
   } as any)
+const AuthenticatedSalesCustomersIdRoute =
+  AuthenticatedSalesCustomersIdRouteImport.update({
+    id: '/sales/customers/$id',
+    path: '/sales/customers/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPurchaseSuppliersIdRoute =
+  AuthenticatedPurchaseSuppliersIdRouteImport.update({
+    id: '/purchase/suppliers/$id',
+    path: '/purchase/suppliers/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPricingPriceListsIdRoute =
   AuthenticatedPricingPriceListsIdRouteImport.update({
     id: '/pricing/price-lists/$id',
@@ -1295,6 +1323,8 @@ export interface FileRoutesByFullPath {
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/purchase/suppliers/$id': typeof AuthenticatedPurchaseSuppliersIdRoute
+  '/sales/customers/$id': typeof AuthenticatedSalesCustomersIdRoute
   '/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
   '/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
   '/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
@@ -1328,6 +1358,8 @@ export interface FileRoutesByFullPath {
   '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
+  '/purchase/suppliers/': typeof AuthenticatedPurchaseSuppliersIndexRoute
+  '/sales/customers/': typeof AuthenticatedSalesCustomersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1462,6 +1494,8 @@ export interface FileRoutesByTo {
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/purchase/suppliers/$id': typeof AuthenticatedPurchaseSuppliersIdRoute
+  '/sales/customers/$id': typeof AuthenticatedSalesCustomersIdRoute
   '/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
   '/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
   '/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
@@ -1495,6 +1529,8 @@ export interface FileRoutesByTo {
   '/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/inventory/transactions': typeof AuthenticatedInventoryTransactionsIndexRoute
+  '/purchase/suppliers': typeof AuthenticatedPurchaseSuppliersIndexRoute
+  '/sales/customers': typeof AuthenticatedSalesCustomersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1631,6 +1667,8 @@ export interface FileRoutesById {
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/_authenticated/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
+  '/_authenticated/purchase/suppliers/$id': typeof AuthenticatedPurchaseSuppliersIdRoute
+  '/_authenticated/sales/customers/$id': typeof AuthenticatedSalesCustomersIdRoute
   '/_authenticated/trade/credit-notes/$id': typeof AuthenticatedTradeCreditNotesIdRoute
   '/_authenticated/trade/credit-notes/new': typeof AuthenticatedTradeCreditNotesNewRoute
   '/_authenticated/trade/debit-notes/$id': typeof AuthenticatedTradeDebitNotesIdRoute
@@ -1664,6 +1702,8 @@ export interface FileRoutesById {
   '/_authenticated/treasury/transfers/$id': typeof AuthenticatedTreasuryTransfersIdRoute
   '/_authenticated/treasury/transfers/new': typeof AuthenticatedTreasuryTransfersNewRoute
   '/_authenticated/inventory/transactions/': typeof AuthenticatedInventoryTransactionsIndexRoute
+  '/_authenticated/purchase/suppliers/': typeof AuthenticatedPurchaseSuppliersIndexRoute
+  '/_authenticated/sales/customers/': typeof AuthenticatedSalesCustomersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1800,6 +1840,8 @@ export interface FileRouteTypes {
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
+    | '/purchase/suppliers/$id'
+    | '/sales/customers/$id'
     | '/trade/credit-notes/$id'
     | '/trade/credit-notes/new'
     | '/trade/debit-notes/$id'
@@ -1833,6 +1875,8 @@ export interface FileRouteTypes {
     | '/treasury/transfers/$id'
     | '/treasury/transfers/new'
     | '/inventory/transactions/'
+    | '/purchase/suppliers/'
+    | '/sales/customers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1967,6 +2011,8 @@ export interface FileRouteTypes {
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
+    | '/purchase/suppliers/$id'
+    | '/sales/customers/$id'
     | '/trade/credit-notes/$id'
     | '/trade/credit-notes/new'
     | '/trade/debit-notes/$id'
@@ -2000,6 +2046,8 @@ export interface FileRouteTypes {
     | '/treasury/transfers/$id'
     | '/treasury/transfers/new'
     | '/inventory/transactions'
+    | '/purchase/suppliers'
+    | '/sales/customers'
   id:
     | '__root__'
     | '/'
@@ -2135,6 +2183,8 @@ export interface FileRouteTypes {
     | '/_authenticated/inventory/transactions/$id'
     | '/_authenticated/inventory/transactions/new'
     | '/_authenticated/pricing/price-lists/$id'
+    | '/_authenticated/purchase/suppliers/$id'
+    | '/_authenticated/sales/customers/$id'
     | '/_authenticated/trade/credit-notes/$id'
     | '/_authenticated/trade/credit-notes/new'
     | '/_authenticated/trade/debit-notes/$id'
@@ -2168,6 +2218,8 @@ export interface FileRouteTypes {
     | '/_authenticated/treasury/transfers/$id'
     | '/_authenticated/treasury/transfers/new'
     | '/_authenticated/inventory/transactions/'
+    | '/_authenticated/purchase/suppliers/'
+    | '/_authenticated/sales/customers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -3053,6 +3105,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountingAccountTypesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/sales/customers/': {
+      id: '/_authenticated/sales/customers/'
+      path: '/sales/customers'
+      fullPath: '/sales/customers/'
+      preLoaderRoute: typeof AuthenticatedSalesCustomersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/purchase/suppliers/': {
+      id: '/_authenticated/purchase/suppliers/'
+      path: '/purchase/suppliers'
+      fullPath: '/purchase/suppliers/'
+      preLoaderRoute: typeof AuthenticatedPurchaseSuppliersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/inventory/transactions/': {
       id: '/_authenticated/inventory/transactions/'
       path: '/inventory/transactions'
@@ -3283,6 +3349,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/trade/credit-notes/$id'
       preLoaderRoute: typeof AuthenticatedTradeCreditNotesIdRouteImport
       parentRoute: typeof AuthenticatedTradeCreditNotesRoute
+    }
+    '/_authenticated/sales/customers/$id': {
+      id: '/_authenticated/sales/customers/$id'
+      path: '/sales/customers/$id'
+      fullPath: '/sales/customers/$id'
+      preLoaderRoute: typeof AuthenticatedSalesCustomersIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/purchase/suppliers/$id': {
+      id: '/_authenticated/purchase/suppliers/$id'
+      path: '/purchase/suppliers/$id'
+      fullPath: '/purchase/suppliers/$id'
+      preLoaderRoute: typeof AuthenticatedPurchaseSuppliersIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/pricing/price-lists/$id': {
       id: '/_authenticated/pricing/price-lists/$id'
@@ -3798,7 +3878,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
   AuthenticatedInventoryTransactionsNewRoute: typeof AuthenticatedInventoryTransactionsNewRoute
   AuthenticatedPricingPriceListsIdRoute: typeof AuthenticatedPricingPriceListsIdRoute
+  AuthenticatedPurchaseSuppliersIdRoute: typeof AuthenticatedPurchaseSuppliersIdRoute
+  AuthenticatedSalesCustomersIdRoute: typeof AuthenticatedSalesCustomersIdRoute
   AuthenticatedInventoryTransactionsIndexRoute: typeof AuthenticatedInventoryTransactionsIndexRoute
+  AuthenticatedPurchaseSuppliersIndexRoute: typeof AuthenticatedPurchaseSuppliersIndexRoute
+  AuthenticatedSalesCustomersIndexRoute: typeof AuthenticatedSalesCustomersIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -3993,8 +4077,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInventoryTransactionsNewRoute:
     AuthenticatedInventoryTransactionsNewRoute,
   AuthenticatedPricingPriceListsIdRoute: AuthenticatedPricingPriceListsIdRoute,
+  AuthenticatedPurchaseSuppliersIdRoute: AuthenticatedPurchaseSuppliersIdRoute,
+  AuthenticatedSalesCustomersIdRoute: AuthenticatedSalesCustomersIdRoute,
   AuthenticatedInventoryTransactionsIndexRoute:
     AuthenticatedInventoryTransactionsIndexRoute,
+  AuthenticatedPurchaseSuppliersIndexRoute:
+    AuthenticatedPurchaseSuppliersIndexRoute,
+  AuthenticatedSalesCustomersIndexRoute: AuthenticatedSalesCustomersIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
