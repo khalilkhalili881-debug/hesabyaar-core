@@ -83,6 +83,7 @@ const NAV = [
   { to: "/accounting/chart-of-accounts", icon: ListTree, label: "Chart of Accounts" },
   { to: "/accounting/account-types", icon: Layers, label: "Account Types" },
   { to: "/accounting/journal-entries", icon: BookOpen, label: "Journal Entries" },
+  { to: "/accounting/recurring-journals", icon: Calendar, label: "Recurring Journals" },
   { to: "/accounting/approval-queue", icon: CheckSquare, label: "Approval Queue" },
   { to: "/accounting/posting-rules", icon: Workflow, label: "Posting Rules" },
   { to: "/accounting/voucher-series", icon: Hash, label: "Voucher Series" },
