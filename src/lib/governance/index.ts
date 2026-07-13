@@ -201,9 +201,13 @@ export function recordExport(input: {
       pushNotification({
         title: "Large export detected",
         message: `${input.actor} exported ${input.rowCount} rows from ${input.module}.`,
-        severity: "warning",
+        priority: "high",
         category: "system",
+        companyId: null,
+        branchId: null,
+        audienceRoles: ["owner", "sysadmin", "admin", "auditor"],
       });
+
     } catch {
       /* best-effort */
     }
