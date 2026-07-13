@@ -43,6 +43,7 @@ import { useTheme } from "@/lib/navigation/user-prefs";
 import { normalizePhone, formatPhoneDisplay } from "@/lib/auth/phone";
 import { requestOtp, verifyOtp, DEFAULT_OTP_POLICY } from "@/lib/auth/otp";
 import { loadAuthSettings } from "@/lib/auth/settings";
+import { ClientMountGuard, FullscreenLoadingFallback } from "@/components/system/ClientMountGuard";
 
 import { VERSION } from "@/lib/release";
 const APP_VERSION = VERSION.displayVersion;
