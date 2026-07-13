@@ -15,6 +15,7 @@ import { QuickActionsMenu } from "./QuickActionsMenu";
 import { NotificationCenter } from "./NotificationCenter";
 import { UserMenu } from "./UserMenu";
 import { StatusBadgeBar } from "./StatusBadgeBar";
+import { AnnouncementBanner } from "./AnnouncementBanner";
 import { getModules } from "@/lib/navigation/registry";
 import { useRecent, useMostUsed } from "@/lib/navigation/user-prefs";
 import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
@@ -177,6 +178,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <AnnouncementBanner />
           <div className="mx-auto w-full max-w-[1440px]">{children}</div>
         </main>
       </div>

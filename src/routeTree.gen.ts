@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedInboxRouteImport } from './routes/_authenticated/inbox'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedTreasuryIndexRouteImport } from './routes/_authenticated/treasury/index'
 import { Route as AuthenticatedTradeIndexRouteImport } from './routes/_authenticated/trade/index'
@@ -116,6 +117,7 @@ import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_auth
 import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_authenticated/administration/sync'
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
+import { Route as AuthenticatedAdministrationNotificationsRouteImport } from './routes/_authenticated/administration/notifications'
 import { Route as AuthenticatedAdministrationMonitoringRouteImport } from './routes/_authenticated/administration/monitoring'
 import { Route as AuthenticatedAdministrationLicenseRouteImport } from './routes/_authenticated/administration/license'
 import { Route as AuthenticatedAdministrationFilesRouteImport } from './routes/_authenticated/administration/files'
@@ -204,6 +206,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInboxRoute = AuthenticatedInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -812,6 +819,12 @@ const AuthenticatedAdministrationOfflineRoute =
     path: '/administration/offline',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationNotificationsRoute =
+  AuthenticatedAdministrationNotificationsRouteImport.update({
+    id: '/administration/notifications',
+    path: '/administration/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationMonitoringRoute =
   AuthenticatedAdministrationMonitoringRouteImport.update({
     id: '/administration/monitoring',
@@ -1208,6 +1221,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/inbox': typeof AuthenticatedInboxRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
@@ -1229,6 +1243,7 @@ export interface FileRoutesByFullPath {
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
+  '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1381,6 +1396,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/inbox': typeof AuthenticatedInboxRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
@@ -1402,6 +1418,7 @@ export interface FileRoutesByTo {
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
+  '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1556,6 +1573,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/inbox': typeof AuthenticatedInboxRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/accounting/account-types': typeof AuthenticatedAccountingAccountTypesRoute
   '/_authenticated/accounting/accounting-periods': typeof AuthenticatedAccountingAccountingPeriodsRoute
@@ -1577,6 +1595,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/_authenticated/administration/license': typeof AuthenticatedAdministrationLicenseRoute
   '/_authenticated/administration/monitoring': typeof AuthenticatedAdministrationMonitoringRoute
+  '/_authenticated/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1731,6 +1750,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/inbox'
     | '/onboarding'
     | '/accounting/account-types'
     | '/accounting/accounting-periods'
@@ -1752,6 +1772,7 @@ export interface FileRouteTypes {
     | '/administration/files'
     | '/administration/license'
     | '/administration/monitoring'
+    | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
@@ -1904,6 +1925,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/inbox'
     | '/onboarding'
     | '/accounting/account-types'
     | '/accounting/accounting-periods'
@@ -1925,6 +1947,7 @@ export interface FileRouteTypes {
     | '/administration/files'
     | '/administration/license'
     | '/administration/monitoring'
+    | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
@@ -2078,6 +2101,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/inbox'
     | '/_authenticated/onboarding'
     | '/_authenticated/accounting/account-types'
     | '/_authenticated/accounting/accounting-periods'
@@ -2099,6 +2123,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/files'
     | '/_authenticated/administration/license'
     | '/_authenticated/administration/monitoring'
+    | '/_authenticated/administration/notifications'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
     | '/_authenticated/administration/sync'
@@ -2289,6 +2314,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inbox': {
+      id: '/_authenticated/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof AuthenticatedInboxRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -3003,6 +3035,13 @@ declare module '@tanstack/react-router' {
       path: '/administration/offline'
       fullPath: '/administration/offline'
       preLoaderRoute: typeof AuthenticatedAdministrationOfflineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/notifications': {
+      id: '/_authenticated/administration/notifications'
+      path: '/administration/notifications'
+      fullPath: '/administration/notifications'
+      preLoaderRoute: typeof AuthenticatedAdministrationNotificationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/administration/monitoring': {
@@ -3794,6 +3833,7 @@ const AuthenticatedTreasuryTransfersRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedInboxRoute: typeof AuthenticatedInboxRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedAccountingAccountTypesRoute: typeof AuthenticatedAccountingAccountTypesRoute
   AuthenticatedAccountingAccountingPeriodsRoute: typeof AuthenticatedAccountingAccountingPeriodsRoute
@@ -3815,6 +3855,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationFilesRoute: typeof AuthenticatedAdministrationFilesRoute
   AuthenticatedAdministrationLicenseRoute: typeof AuthenticatedAdministrationLicenseRoute
   AuthenticatedAdministrationMonitoringRoute: typeof AuthenticatedAdministrationMonitoringRoute
+  AuthenticatedAdministrationNotificationsRoute: typeof AuthenticatedAdministrationNotificationsRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
@@ -3928,6 +3969,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedInboxRoute: AuthenticatedInboxRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedAccountingAccountTypesRoute:
     AuthenticatedAccountingAccountTypesRoute,
@@ -3967,6 +4009,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationLicenseRoute,
   AuthenticatedAdministrationMonitoringRoute:
     AuthenticatedAdministrationMonitoringRoute,
+  AuthenticatedAdministrationNotificationsRoute:
+    AuthenticatedAdministrationNotificationsRoute,
   AuthenticatedAdministrationOfflineRoute:
     AuthenticatedAdministrationOfflineRoute,
   AuthenticatedAdministrationOfflineQueueRoute:

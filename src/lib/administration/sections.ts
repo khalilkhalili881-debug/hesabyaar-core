@@ -334,9 +334,12 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         title: "Channels",
         items: [
+          { label: "Notification Center", to: "/administration/notifications" },
+          { label: "Enterprise Inbox", to: "/inbox" },
+          { label: "Preferences (Categories, Mute, Desktop)", to: "/administration/notifications" },
           { label: "Email Notifications", status: "coming-soon" },
-          { label: "In-App Notifications", status: "coming-soon" },
-          { label: "Approval Notifications", status: "coming-soon" },
+          { label: "SMS Notifications", status: "coming-soon" },
+          { label: "Push Notifications", status: "coming-soon" },
         ],
       },
       {
@@ -344,7 +347,8 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         items: [
           { label: "Business Alerts", to: "/reports/alerts" },
           { label: "Low Stock Alerts", to: "/inventory/alerts" },
-          { label: "Payment Alerts", status: "coming-soon" },
+          { label: "Announcements", to: "/administration/notifications" },
+          { label: "Notification Audit", to: "/administration/notifications" },
         ],
       },
     ],
