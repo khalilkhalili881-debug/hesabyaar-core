@@ -16,6 +16,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedInboxRouteImport } from './routes/_authenticated/inbox'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedTreasuryIndexRouteImport } from './routes/_authenticated/treasury/index'
 import { Route as AuthenticatedTradeIndexRouteImport } from './routes/_authenticated/trade/index'
 import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports/index'
@@ -114,6 +115,8 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
+import { Route as AuthenticatedAdministrationWorkflowRouteImport } from './routes/_authenticated/administration/workflow'
 import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_authenticated/administration/sync'
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
@@ -216,6 +219,11 @@ const AuthenticatedInboxRoute = AuthenticatedInboxRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedApprovalsRoute = AuthenticatedApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTreasuryIndexRoute =
@@ -801,6 +809,18 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedApprovalsIdRoute =
+  AuthenticatedApprovalsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedApprovalsRoute,
+  } as any)
+const AuthenticatedAdministrationWorkflowRoute =
+  AuthenticatedAdministrationWorkflowRouteImport.update({
+    id: '/administration/workflow',
+    path: '/administration/workflow',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationSyncRoute =
   AuthenticatedAdministrationSyncRouteImport.update({
     id: '/administration/sync',
@@ -1220,6 +1240,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/approvals': typeof AuthenticatedApprovalsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/inbox': typeof AuthenticatedInboxRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -1247,6 +1268,8 @@ export interface FileRoutesByFullPath {
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
+  '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
+  '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1395,6 +1418,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/approvals': typeof AuthenticatedApprovalsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/inbox': typeof AuthenticatedInboxRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -1422,6 +1446,8 @@ export interface FileRoutesByTo {
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
+  '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
+  '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1572,6 +1598,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/approvals': typeof AuthenticatedApprovalsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/inbox': typeof AuthenticatedInboxRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
@@ -1599,6 +1626,8 @@ export interface FileRoutesById {
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
+  '/_authenticated/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
+  '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1749,6 +1778,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/approvals'
     | '/dashboard'
     | '/inbox'
     | '/onboarding'
@@ -1776,6 +1806,8 @@ export interface FileRouteTypes {
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
+    | '/administration/workflow'
+    | '/approvals/$id'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1924,6 +1956,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/approvals'
     | '/dashboard'
     | '/inbox'
     | '/onboarding'
@@ -1951,6 +1984,8 @@ export interface FileRouteTypes {
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
+    | '/administration/workflow'
+    | '/approvals/$id'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -2100,6 +2135,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/approvals'
     | '/_authenticated/dashboard'
     | '/_authenticated/inbox'
     | '/_authenticated/onboarding'
@@ -2127,6 +2163,8 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
     | '/_authenticated/administration/sync'
+    | '/_authenticated/administration/workflow'
+    | '/_authenticated/approvals/$id'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -2328,6 +2366,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/approvals': {
+      id: '/_authenticated/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof AuthenticatedApprovalsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/treasury/': {
@@ -3016,6 +3061,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/approvals/$id': {
+      id: '/_authenticated/approvals/$id'
+      path: '/$id'
+      fullPath: '/approvals/$id'
+      preLoaderRoute: typeof AuthenticatedApprovalsIdRouteImport
+      parentRoute: typeof AuthenticatedApprovalsRoute
+    }
+    '/_authenticated/administration/workflow': {
+      id: '/_authenticated/administration/workflow'
+      path: '/administration/workflow'
+      fullPath: '/administration/workflow'
+      preLoaderRoute: typeof AuthenticatedAdministrationWorkflowRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/sync': {
       id: '/_authenticated/administration/sync'
       path: '/administration/sync'
@@ -3502,6 +3561,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedApprovalsRouteChildren {
+  AuthenticatedApprovalsIdRoute: typeof AuthenticatedApprovalsIdRoute
+}
+
+const AuthenticatedApprovalsRouteChildren: AuthenticatedApprovalsRouteChildren =
+  {
+    AuthenticatedApprovalsIdRoute: AuthenticatedApprovalsIdRoute,
+  }
+
+const AuthenticatedApprovalsRouteWithChildren =
+  AuthenticatedApprovalsRoute._addFileChildren(
+    AuthenticatedApprovalsRouteChildren,
+  )
+
 interface AuthenticatedAccountingJournalEntriesRouteChildren {
   AuthenticatedAccountingJournalEntriesIdRoute: typeof AuthenticatedAccountingJournalEntriesIdRoute
   AuthenticatedAccountingJournalEntriesNewRoute: typeof AuthenticatedAccountingJournalEntriesNewRoute
@@ -3832,6 +3905,7 @@ const AuthenticatedTreasuryTransfersRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedInboxRoute: typeof AuthenticatedInboxRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
@@ -3859,6 +3933,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
+  AuthenticatedAdministrationWorkflowRoute: typeof AuthenticatedAdministrationWorkflowRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3968,6 +4043,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedApprovalsRoute: AuthenticatedApprovalsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedInboxRoute: AuthenticatedInboxRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
@@ -4016,6 +4092,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministrationOfflineQueueRoute:
     AuthenticatedAdministrationOfflineQueueRouteWithChildren,
   AuthenticatedAdministrationSyncRoute: AuthenticatedAdministrationSyncRoute,
+  AuthenticatedAdministrationWorkflowRoute:
+    AuthenticatedAdministrationWorkflowRoute,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,

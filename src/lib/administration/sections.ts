@@ -309,9 +309,12 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         title: "Approvals",
         items: [
-          { label: "Approval Chains", status: "coming-soon" },
-          { label: "Approval Matrix", status: "coming-soon" },
-          { label: "Delegation", status: "coming-soon" },
+          { label: "Workflow & Approval Engine", to: "/administration/workflow" },
+          { label: "Approval Inbox", to: "/approvals" },
+          { label: "Approval Chains", to: "/administration/workflow" },
+          { label: "Approval Matrix", to: "/administration/workflow" },
+          { label: "Delegation", to: "/approvals" },
+          { label: "Workflow Audit", to: "/administration/workflow" },
         ],
       },
       {

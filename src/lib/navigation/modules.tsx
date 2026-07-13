@@ -74,6 +74,7 @@ const modules: NavModule[] = [
   { id: "dash-exec",    label: "Executive Dashboard", to: "/reports/cfo-dashboard", icon: TrendingUp,      categoryId: "dashboard", order: 2,  keywords: ["cfo", "kpi"], roles: ["owner", "admin", "finance_manager", "auditor"] },
   { id: "dash-biz",     label: "Business Overview",   to: "/reports",               icon: BarChart3,       categoryId: "dashboard", order: 3,  keywords: ["reports hub"] },
   { id: "dash-inbox",   label: "Inbox",               to: "/inbox",                 icon: Bell,            categoryId: "dashboard", order: 4,  keywords: ["notifications", "messages", "alerts"] },
+  { id: "dash-approv",  label: "Approvals",           to: "/approvals",             icon: CheckSquare,     categoryId: "dashboard", order: 5,  keywords: ["workflow", "pending", "review", "approve"] },
 
   // ==================================================================
   // 2. FINANCE  (Accounting + Financial Statements + Treasury)
