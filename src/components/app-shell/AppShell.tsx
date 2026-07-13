@@ -15,20 +15,26 @@ import { QuickActionsMenu } from "./QuickActionsMenu";
 import { NotificationCenter } from "./NotificationCenter";
 import { UserMenu } from "./UserMenu";
 import { getModules } from "@/lib/navigation/registry";
-import { useRecent } from "@/lib/navigation/user-prefs";
+import { useRecent, useMostUsed } from "@/lib/navigation/user-prefs";
+import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
 
 const COLLAPSE_KEY = "hy_sidebar_collapsed";
 
 function usePathnameRecent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { push } = useRecent();
+  const { bump } = useMostUsed();
   useEffect(() => {
     const mod = getModules()
       .filter((m) => pathname === m.to || pathname.startsWith(m.to + "/"))
       .sort((a, b) => b.to.length - a.to.length)[0];
-    if (mod) push({ path: mod.to, label: mod.label, visitedAt: Date.now() });
-  }, [pathname, push]);
+    if (mod) {
+      push({ path: mod.to, label: mod.label, visitedAt: Date.now() });
+      bump({ path: mod.to, label: mod.label });
+    }
+  }, [pathname, push, bump]);
 }
+
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { companies, branches, companyId, branchId, setCompanyId, setBranchId, hasNoCompanies } =
@@ -37,6 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   usePathnameRecent();
 
@@ -51,6 +58,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      const isTyping = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPaletteOpen((v) => !v);
@@ -59,10 +68,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         e.preventDefault();
         setCollapsed((v) => !v);
       }
+      if (!isTyping && e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
 
   if (hasNoCompanies) return <OnboardingGate>{children}</OnboardingGate>;
 
@@ -165,9 +179,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </div>
   );
 }
+
 
 function OnboardingGate({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });

@@ -16,6 +16,8 @@ import {
   ShoppingBag, Package, AlertTriangle, BookOpen, Users, FilePlus,
   ArrowRight, LayoutDashboard, BarChart3, Coins,
 } from "lucide-react";
+import { PersonalizationPanel } from "@/components/app-shell/PersonalizationPanel";
+
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
@@ -61,6 +63,7 @@ function Dashboard() {
     <div className="space-y-6 p-4 sm:p-6">
       <Header company={company} role={role} />
       <QuickActionsBar role={role} />
+      <PersonalizationPanel />
 
       {isExec(role) && <ExecutiveSection companyId={companyId} />}
       {role === "accountant" && <AccountantSection companyId={companyId} />}
@@ -72,6 +75,7 @@ function Dashboard() {
     </div>
   );
 }
+
 
 // ---------- Header ----------
 function Header({ company, role }: { company: { name: string } | null; role: Role }) {
