@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import { VERSION } from "@/lib/release";
 
 interface Props {
   onNav?: () => void;
@@ -61,8 +62,8 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <div className="text-sm font-semibold leading-tight">HesabYaar</div>
-            <div className="text-[10px] text-muted-foreground">Enterprise v1.1.0</div>
+            <div className="text-sm font-semibold leading-tight">{VERSION.application}</div>
+            <div className="text-[10px] text-muted-foreground">{VERSION.edition} {VERSION.displayVersion}</div>
           </div>
         )}
       </div>
