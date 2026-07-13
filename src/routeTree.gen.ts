@@ -49,6 +49,7 @@ import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_auth
 import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
 import { Route as AuthenticatedReportsAnalyticsRouteImport } from './routes/_authenticated/reports/analytics'
 import { Route as AuthenticatedReportsAlertsRouteImport } from './routes/_authenticated/reports/alerts'
+import { Route as AuthenticatedReportsAgingRouteImport } from './routes/_authenticated/reports/aging'
 import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
 import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
@@ -381,6 +382,12 @@ const AuthenticatedReportsAlertsRoute =
   AuthenticatedReportsAlertsRouteImport.update({
     id: '/reports/alerts',
     path: '/reports/alerts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsAgingRoute =
+  AuthenticatedReportsAgingRouteImport.update({
+    id: '/reports/aging',
+    path: '/reports/aging',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProductsNewRoute =
@@ -1061,6 +1068,7 @@ export interface FileRoutesByFullPath {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/reports/aging': typeof AuthenticatedReportsAgingRoute
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
@@ -1204,6 +1212,7 @@ export interface FileRoutesByTo {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/reports/aging': typeof AuthenticatedReportsAgingRoute
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
@@ -1349,6 +1358,7 @@ export interface FileRoutesById {
   '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
+  '/_authenticated/reports/aging': typeof AuthenticatedReportsAgingRoute
   '/_authenticated/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/_authenticated/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
@@ -1494,6 +1504,7 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/reports/aging'
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
@@ -1637,6 +1648,7 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/reports/aging'
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
@@ -1781,6 +1793,7 @@ export interface FileRouteTypes {
     | '/_authenticated/products/barcodes'
     | '/_authenticated/products/dashboard'
     | '/_authenticated/products/new'
+    | '/_authenticated/reports/aging'
     | '/_authenticated/reports/alerts'
     | '/_authenticated/reports/analytics'
     | '/_authenticated/reports/balance-sheet'
@@ -2144,6 +2157,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/alerts'
       fullPath: '/reports/alerts'
       preLoaderRoute: typeof AuthenticatedReportsAlertsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/aging': {
+      id: '/_authenticated/reports/aging'
+      path: '/reports/aging'
+      fullPath: '/reports/aging'
+      preLoaderRoute: typeof AuthenticatedReportsAgingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products/new': {
@@ -3242,6 +3262,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
   AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
+  AuthenticatedReportsAgingRoute: typeof AuthenticatedReportsAgingRoute
   AuthenticatedReportsAlertsRoute: typeof AuthenticatedReportsAlertsRoute
   AuthenticatedReportsAnalyticsRoute: typeof AuthenticatedReportsAnalyticsRoute
   AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
@@ -3381,6 +3402,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
   AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
+  AuthenticatedReportsAgingRoute: AuthenticatedReportsAgingRoute,
   AuthenticatedReportsAlertsRoute: AuthenticatedReportsAlertsRoute,
   AuthenticatedReportsAnalyticsRoute: AuthenticatedReportsAnalyticsRoute,
   AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
