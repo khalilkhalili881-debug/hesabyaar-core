@@ -112,6 +112,7 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_authenticated/administration/sync'
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
@@ -775,6 +776,12 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationSyncRoute =
+  AuthenticatedAdministrationSyncRouteImport.update({
+    id: '/administration/sync',
+    path: '/administration/sync',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationOfflineQueueRoute =
   AuthenticatedAdministrationOfflineQueueRouteImport.update({
     id: '/administration/offline-queue',
@@ -1125,6 +1132,7 @@ export interface FileRoutesByFullPath {
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1284,6 +1292,7 @@ export interface FileRoutesByTo {
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1445,6 +1454,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1606,6 +1616,7 @@ export interface FileRouteTypes {
     | '/administration/$section'
     | '/administration/offline'
     | '/administration/offline-queue'
+    | '/administration/sync'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1765,6 +1776,7 @@ export interface FileRouteTypes {
     | '/administration/$section'
     | '/administration/offline'
     | '/administration/offline-queue'
+    | '/administration/sync'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1925,6 +1937,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/$section'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
+    | '/_authenticated/administration/sync'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -2795,6 +2808,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/sync': {
+      id: '/_authenticated/administration/sync'
+      path: '/administration/sync'
+      fullPath: '/administration/sync'
+      preLoaderRoute: typeof AuthenticatedAdministrationSyncRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/offline-queue': {
       id: '/_authenticated/administration/offline-queue'
       path: '/administration/offline-queue'
@@ -3529,6 +3549,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3663,6 +3684,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationOfflineRoute,
   AuthenticatedAdministrationOfflineQueueRoute:
     AuthenticatedAdministrationOfflineQueueRouteWithChildren,
+  AuthenticatedAdministrationSyncRoute: AuthenticatedAdministrationSyncRoute,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,

@@ -606,6 +606,32 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "sync",
+    emoji: "🔁",
+    title: "Synchronization Center",
+    tagline: "Enterprise sync engine — pending items, retries, delta sync, history and controls.",
+    groups: [
+      {
+        title: "Engine",
+        items: [
+          { label: "Open Synchronization Center", to: "/administration/sync" },
+          { label: "Manual sync", to: "/administration/sync" },
+          { label: "Automatic sync", to: "/administration/sync" },
+          { label: "Pause / Resume / Cancel", to: "/administration/sync" },
+          { label: "Retry failed", to: "/administration/sync" },
+        ],
+      },
+      {
+        title: "History & Diagnostics",
+        items: [
+          { label: "Sync history log", to: "/administration/sync" },
+          { label: "Pending, failed & conflict counts", to: "/administration/sync" },
+          { label: "Last sync time", to: "/administration/sync" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -615,7 +641,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.2 — Offline Transaction Engine", status: "read-only" },
+          { label: "Version 1.8.3 — Enterprise Sync Engine", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
