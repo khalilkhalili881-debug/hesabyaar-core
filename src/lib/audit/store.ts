@@ -164,7 +164,9 @@ export function verifyChain(items: AuditEvent[]): { valid: boolean; brokenAt?: s
   let prevId: string | undefined;
   for (const e of chrono) {
     if ((e.prevId ?? undefined) !== prevId) return { valid: false, brokenAt: e.id };
-    if (hashEvent({ ...e, hash: "" }) !== e.hash) return { valid: false, brokenAt: e.id };
+    const { hash: _h, ...rest } = e;
+    void _h;
+    if (hashEvent(rest) !== e.hash) return { valid: false, brokenAt: e.id };
     prevId = e.id;
   }
   return { valid: true };
