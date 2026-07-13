@@ -27,6 +27,59 @@ export interface AdminSection {
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   {
+    slug: "settings-center",
+    emoji: "⚙️",
+    title: "Settings Center",
+    tagline:
+      "Unified enterprise configuration — general, security, permissions, notifications, backup, appearance and localization.",
+    groups: [
+      {
+        title: "Configuration",
+        items: [
+          { label: "Open Settings Center", to: "/administration/settings" },
+          { label: "General", to: "/administration/settings/general" },
+          { label: "Company", to: "/administration/settings/company" },
+          { label: "Branches", to: "/administration/settings/branches" },
+          { label: "Localization", to: "/administration/settings/localization" },
+        ],
+      },
+      {
+        title: "People & Access",
+        items: [
+          { label: "Users", to: "/administration/settings/users" },
+          { label: "Roles & Permissions", to: "/administration/settings/roles" },
+        ],
+      },
+      {
+        title: "Security & Audit",
+        items: [
+          { label: "Security", to: "/administration/settings/security" },
+          { label: "Authentication", to: "/administration/settings/authentication" },
+          { label: "Audit", to: "/administration/settings/audit" },
+        ],
+      },
+      {
+        title: "Operations",
+        items: [
+          { label: "Notifications", to: "/administration/settings/notifications" },
+          { label: "Offline", to: "/administration/settings/offline" },
+          { label: "Synchronization", to: "/administration/settings/sync" },
+          { label: "Backup", to: "/administration/settings/backup" },
+          { label: "Storage", to: "/administration/settings/storage" },
+          { label: "Workflow", to: "/administration/settings/workflow" },
+        ],
+      },
+      {
+        title: "Platform & Experience",
+        items: [
+          { label: "License", to: "/administration/settings/license", status: "read-only" },
+          { label: "Release Management", to: "/administration/settings/release", status: "read-only" },
+          { label: "Appearance", to: "/administration/settings/appearance" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "organization",
     emoji: "🏢",
     title: "Organization",
