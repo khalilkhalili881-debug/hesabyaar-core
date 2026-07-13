@@ -100,6 +100,11 @@ const NAV = [
   { to: "/reports/balance-sheet", icon: Scale, label: "Balance Sheet" },
   { to: "/reports/trial-balance", icon: ListTree, label: "Trial Balance" },
   { to: "/reports/cash-flow", icon: Wallet, label: "Cash Flow" },
+  { to: "/reports/analytics", icon: BarChart3, label: "Interactive Analytics" },
+  { to: "/reports/aging", icon: AlertTriangle, label: "Aging (AR/AP)" },
+  { to: "/reports/ledger", icon: ListTree, label: "Account Ledger" },
+  { to: "/reports/budget-vs-actual", icon: Scale, label: "Budget vs Actual" },
+  { to: "/reports/forecast-vs-actual", icon: PieChart, label: "Forecast vs Actual" },
   { to: "/reports/alerts", icon: AlertTriangle, label: "Executive Alerts" },
   { to: "/reports/templates", icon: FileText, label: "Saved Reports" },
 ] as const;
