@@ -94,7 +94,16 @@ const NAV = [
   { to: "/accounting/accounting-periods", icon: Calendar, label: "Periods" },
   { to: "/accounting/currencies", icon: CircleDollarSign, label: "Currencies" },
   { to: "/accounting/settings", icon: Settings, label: "Settings" },
+  { to: "/reports", icon: BarChart3, label: "Reports & Analytics" },
+  { to: "/reports/cfo-dashboard", icon: BarChart3, label: "CFO Dashboard" },
+  { to: "/reports/pnl", icon: PieChart, label: "Profit & Loss" },
+  { to: "/reports/balance-sheet", icon: Scale, label: "Balance Sheet" },
+  { to: "/reports/trial-balance", icon: ListTree, label: "Trial Balance" },
+  { to: "/reports/cash-flow", icon: Wallet, label: "Cash Flow" },
+  { to: "/reports/alerts", icon: AlertTriangle, label: "Executive Alerts" },
+  { to: "/reports/templates", icon: FileText, label: "Saved Reports" },
 ] as const;
+
 
 
 function SidebarContent({ onNav }: { onNav?: () => void }) {
