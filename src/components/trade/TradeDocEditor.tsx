@@ -143,7 +143,7 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
                     <TableCell><Input type="number" step="0.01" value={r.unit_price} onChange={(e) => setRow(i, { unit_price: Number(e.target.value) })} /></TableCell>
                     <TableCell><Input type="number" step="0.01" value={r.discount_percent} onChange={(e) => setRow(i, { discount_percent: Number(e.target.value) })} /></TableCell>
                     <TableCell><Input type="number" step="0.01" value={r.tax_rate} onChange={(e) => setRow(i, { tax_rate: Number(e.target.value) })} /></TableCell>
-                    <TableCell><Button size="icon" variant="ghost" onClick={() => removeRow(i)}><Trash2 className="h-4 w-4" /></Button></TableCell>
+                    <TableCell><Button size="icon" variant="ghost" aria-label="Remove row" onClick={() => removeRow(i)}><Trash2 className="h-4 w-4" /></Button></TableCell>
                   </TableRow>
                 ))}
                 {items.length === 0 && <TableRow><TableCell colSpan={6} className="text-muted-foreground">No lines yet.</TableCell></TableRow>}

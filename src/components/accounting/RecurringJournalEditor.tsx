@@ -264,7 +264,7 @@ export function RecurringJournalEditor({
                 }} />
               </div>
               <div className="col-span-2 md:col-span-1 flex justify-end">
-                <Button variant="ghost" size="icon" disabled={lines.length <= 2} onClick={() => setLines(lines.filter((_, j) => j !== i))}>
+                <Button variant="ghost" size="icon" aria-label="Remove line" disabled={lines.length <= 2} onClick={() => setLines(lines.filter((_, j) => j !== i))}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
