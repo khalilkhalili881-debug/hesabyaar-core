@@ -130,6 +130,7 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
                         label={m.label}
                         badge={m.badge}
                         featureFlag={m.featureFlag}
+                        dynamicBadge={dynamicBadgeFor(m.to)}
                         active={isActive(m.to)}
                         onNav={onNav}
                         collapsed={collapsed}
