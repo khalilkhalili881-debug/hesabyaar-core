@@ -116,6 +116,7 @@ import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_a
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationLicenseRouteImport } from './routes/_authenticated/administration/license'
+import { Route as AuthenticatedAdministrationControlCenterRouteImport } from './routes/_authenticated/administration/control-center'
 import { Route as AuthenticatedAdministrationFilesRouteImport } from './routes/_authenticated/administration/files'
 import { Route as AuthenticatedAdministrationDevicesRouteImport } from './routes/_authenticated/administration/devices'
 import { Route as AuthenticatedAdministrationControlCenterRouteImport } from './routes/_authenticated/administration/control-center'
@@ -807,6 +808,12 @@ const AuthenticatedAdministrationLicenseRoute =
     path: '/administration/license',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationControlCenterRoute =
+  AuthenticatedAdministrationControlCenterRouteImport.update({
+    id: '/administration/control-center',
+    path: '/administration/control-center',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationFilesRoute =
   AuthenticatedAdministrationFilesRouteImport.update({
     id: '/administration/files',
@@ -1186,6 +1193,7 @@ export interface FileRoutesByFullPath {
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
+  '/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1353,6 +1361,7 @@ export interface FileRoutesByTo {
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
+  '/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1522,6 +1531,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/_authenticated/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/_authenticated/administration/license': typeof AuthenticatedAdministrationLicenseRoute
+  '/_authenticated/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
@@ -1691,6 +1701,7 @@ export interface FileRouteTypes {
     | '/administration/devices'
     | '/administration/files'
     | '/administration/license'
+    | '/administration/control-center'
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
@@ -1858,6 +1869,7 @@ export interface FileRouteTypes {
     | '/administration/devices'
     | '/administration/files'
     | '/administration/license'
+    | '/administration/control-center'
     | '/administration/offline'
     | '/administration/offline-queue'
     | '/administration/sync'
@@ -2026,6 +2038,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/devices'
     | '/_authenticated/administration/files'
     | '/_authenticated/administration/license'
+    | '/_authenticated/administration/control-center'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
     | '/_authenticated/administration/sync'
@@ -2927,6 +2940,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationLicenseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/control-center': {
+      id: '/_authenticated/administration/control-center'
+      path: '/administration/control-center'
+      fullPath: '/administration/control-center'
+      preLoaderRoute: typeof AuthenticatedAdministrationControlCenterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/files': {
       id: '/_authenticated/administration/files'
       path: '/administration/files'
@@ -3694,6 +3714,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationDevicesRoute: typeof AuthenticatedAdministrationDevicesRoute
   AuthenticatedAdministrationFilesRoute: typeof AuthenticatedAdministrationFilesRoute
   AuthenticatedAdministrationLicenseRoute: typeof AuthenticatedAdministrationLicenseRoute
+  AuthenticatedAdministrationControlCenterRoute: typeof AuthenticatedAdministrationControlCenterRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
@@ -3840,6 +3861,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministrationFilesRoute: AuthenticatedAdministrationFilesRoute,
   AuthenticatedAdministrationLicenseRoute:
     AuthenticatedAdministrationLicenseRoute,
+  AuthenticatedAdministrationControlCenterRoute:
+    AuthenticatedAdministrationControlCenterRoute,
   AuthenticatedAdministrationOfflineRoute:
     AuthenticatedAdministrationOfflineRoute,
   AuthenticatedAdministrationOfflineQueueRoute:
