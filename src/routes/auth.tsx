@@ -74,6 +74,15 @@ type View =
   | { kind: "done"; message: string };
 
 function AuthPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted) return null;
+  return <AuthPageInner />;
+}
+
+function AuthPageInner() {
   const navigate = useNavigate();
   const { theme, toggle: toggleTheme } = useTheme();
   const [view, setView] = useState<View>({ kind: "signin" });
