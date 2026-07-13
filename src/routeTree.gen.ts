@@ -22,6 +22,7 @@ import { Route as AuthenticatedPricingIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedPartnersIndexRouteImport } from './routes/_authenticated/partners/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
 import { Route as AuthenticatedInventoryIndexRouteImport } from './routes/_authenticated/inventory/index'
+import { Route as AuthenticatedAdministrationIndexRouteImport } from './routes/_authenticated/administration/index'
 import { Route as AuthenticatedTreasuryTransfersRouteImport } from './routes/_authenticated/treasury/transfers'
 import { Route as AuthenticatedTreasurySessionsRouteImport } from './routes/_authenticated/treasury/sessions'
 import { Route as AuthenticatedTreasuryReceiptsRouteImport } from './routes/_authenticated/treasury/receipts'
@@ -232,6 +233,12 @@ const AuthenticatedInventoryIndexRoute =
   AuthenticatedInventoryIndexRouteImport.update({
     id: '/inventory/',
     path: '/inventory/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdministrationIndexRoute =
+  AuthenticatedAdministrationIndexRouteImport.update({
+    id: '/administration/',
+    path: '/administration/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedTreasuryTransfersRoute =
@@ -1176,6 +1183,7 @@ export interface FileRoutesByFullPath {
   '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/administration/': typeof AuthenticatedAdministrationIndexRoute
   '/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/partners/': typeof AuthenticatedPartnersIndexRoute
@@ -1330,6 +1338,7 @@ export interface FileRoutesByTo {
   '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/administration': typeof AuthenticatedAdministrationIndexRoute
   '/inventory': typeof AuthenticatedInventoryIndexRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/partners': typeof AuthenticatedPartnersIndexRoute
@@ -1486,6 +1495,7 @@ export interface FileRoutesById {
   '/_authenticated/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/_authenticated/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/_authenticated/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/_authenticated/administration/': typeof AuthenticatedAdministrationIndexRoute
   '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/partners/': typeof AuthenticatedPartnersIndexRoute
@@ -1642,6 +1652,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts'
     | '/treasury/sessions'
     | '/treasury/transfers'
+    | '/administration/'
     | '/inventory/'
     | '/master-data/'
     | '/partners/'
@@ -1796,6 +1807,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts'
     | '/treasury/sessions'
     | '/treasury/transfers'
+    | '/administration'
     | '/inventory'
     | '/master-data'
     | '/partners'
@@ -1951,6 +1963,7 @@ export interface FileRouteTypes {
     | '/_authenticated/treasury/receipts'
     | '/_authenticated/treasury/sessions'
     | '/_authenticated/treasury/transfers'
+    | '/_authenticated/administration/'
     | '/_authenticated/inventory/'
     | '/_authenticated/master-data/'
     | '/_authenticated/partners/'
@@ -2098,6 +2111,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory/'
       preLoaderRoute: typeof AuthenticatedInventoryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/': {
+      id: '/_authenticated/administration/'
+      path: '/administration'
+      fullPath: '/administration/'
+      preLoaderRoute: typeof AuthenticatedAdministrationIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/treasury/transfers': {
@@ -3500,6 +3520,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTreasuryReceiptsRoute: typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   AuthenticatedTreasurySessionsRoute: typeof AuthenticatedTreasurySessionsRoute
   AuthenticatedTreasuryTransfersRoute: typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  AuthenticatedAdministrationIndexRoute: typeof AuthenticatedAdministrationIndexRoute
   AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
   AuthenticatedPartnersIndexRoute: typeof AuthenticatedPartnersIndexRoute
@@ -3672,6 +3693,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedTreasurySessionsRoute: AuthenticatedTreasurySessionsRoute,
   AuthenticatedTreasuryTransfersRoute:
     AuthenticatedTreasuryTransfersRouteWithChildren,
+  AuthenticatedAdministrationIndexRoute: AuthenticatedAdministrationIndexRoute,
   AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
   AuthenticatedPartnersIndexRoute: AuthenticatedPartnersIndexRoute,
