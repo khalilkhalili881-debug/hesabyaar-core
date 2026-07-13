@@ -169,6 +169,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Select>
           </div>
 
+          <StatusBadgeBar className="hidden md:flex" />
+          <StatusBadgeBar className="flex md:hidden" compact />
           <QuickActionsMenu />
           <NotificationCenter />
           <UserMenu />
