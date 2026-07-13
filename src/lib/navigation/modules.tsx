@@ -73,6 +73,7 @@ const modules: NavModule[] = [
   { id: "dash-main",    label: "Main Dashboard",     to: "/dashboard",              icon: LayoutDashboard, categoryId: "dashboard", order: 1,  keywords: ["home", "overview"] },
   { id: "dash-exec",    label: "Executive Dashboard", to: "/reports/cfo-dashboard", icon: TrendingUp,      categoryId: "dashboard", order: 2,  keywords: ["cfo", "kpi"], roles: ["owner", "admin", "finance_manager", "auditor"] },
   { id: "dash-biz",     label: "Business Overview",   to: "/reports",               icon: BarChart3,       categoryId: "dashboard", order: 3,  keywords: ["reports hub"] },
+  { id: "dash-inbox",   label: "Inbox",               to: "/inbox",                 icon: Bell,            categoryId: "dashboard", order: 4,  keywords: ["notifications", "messages", "alerts"] },
 
   // ==================================================================
   // 2. FINANCE  (Accounting + Financial Statements + Treasury)
@@ -289,6 +290,7 @@ const modules: NavModule[] = [
   { id: "adm-sys-oq",    label: "Offline Queue",        to: "/administration/offline-queue",  icon: ShieldCheck, categoryId: "administration", subcategory: "System", order: 77, roles: ["owner", "admin"] },
   { id: "adm-sys-conf",  label: "Conflict Resolution",  to: "/administration/conflicts",      icon: GitMerge,    categoryId: "administration", subcategory: "System", order: 78, roles: ["owner", "admin"] },
   { id: "adm-sys-files", label: "File Storage",         to: "/administration/files",          icon: FolderCog,   categoryId: "administration", subcategory: "System", order: 79, roles: ["owner", "admin"] },
+  { id: "adm-sys-notif", label: "Notification Center",  to: "/administration/notifications",  icon: Bell,        categoryId: "administration", subcategory: "System", order: 80, roles: ["owner", "admin"], keywords: ["announcements", "preferences", "audit"] },
 ];
 
 
