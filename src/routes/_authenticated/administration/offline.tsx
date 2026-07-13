@@ -139,7 +139,7 @@ function OfflineSettingsPage() {
           value={available ? "Ready" : "Unavailable"}
           hint={available ? "IndexedDB attached" : "Browser storage disabled"}
           icon={<Database className="h-5 w-5" />}
-          tone={available ? "success" : "destructive"}
+          tone={available ? "success" : "danger"}
         />
         <StatCard
           label="Cached Records"

@@ -112,6 +112,7 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
@@ -772,6 +773,12 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationOfflineRoute =
+  AuthenticatedAdministrationOfflineRouteImport.update({
+    id: '/administration/offline',
+    path: '/administration/offline',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationSectionRoute =
   AuthenticatedAdministrationSectionRouteImport.update({
     id: '/administration/$section',
@@ -1102,6 +1109,7 @@ export interface FileRoutesByFullPath {
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1258,6 +1266,7 @@ export interface FileRoutesByTo {
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1416,6 +1425,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1574,6 +1584,7 @@ export interface FileRouteTypes {
     | '/accounting/settings'
     | '/accounting/voucher-series'
     | '/administration/$section'
+    | '/administration/offline'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1730,6 +1741,7 @@ export interface FileRouteTypes {
     | '/accounting/settings'
     | '/accounting/voucher-series'
     | '/administration/$section'
+    | '/administration/offline'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1887,6 +1899,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
     | '/_authenticated/administration/$section'
+    | '/_authenticated/administration/offline'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -2756,6 +2769,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/offline': {
+      id: '/_authenticated/administration/offline'
+      path: '/administration/offline'
+      fullPath: '/administration/offline'
+      preLoaderRoute: typeof AuthenticatedAdministrationOfflineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/$section': {
       id: '/_authenticated/administration/$section'
       path: '/administration/$section'
@@ -3452,6 +3472,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
   AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
+  AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3582,6 +3603,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAccountingVoucherSeriesRoute,
   AuthenticatedAdministrationSectionRoute:
     AuthenticatedAdministrationSectionRoute,
+  AuthenticatedAdministrationOfflineRoute:
+    AuthenticatedAdministrationOfflineRoute,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,
