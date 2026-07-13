@@ -291,11 +291,14 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         title: "Security",
         items: [
+          { label: "Audit Center", to: "/administration/audit" },
+          { label: "Activity Timeline", to: "/administration/audit" },
+          { label: "Login History", to: "/administration/audit" },
+          { label: "Activity Logs", to: "/administration/audit" },
+          { label: "Access Log", to: "/administration/audit" },
           { label: "Password Policy", status: "coming-soon" },
-          { label: "Login History", status: "coming-soon" },
           { label: "Session Management", status: "coming-soon" },
           { label: "Device Management", status: "coming-soon" },
-          { label: "Activity Logs", status: "coming-soon" },
         ],
       },
     ],
