@@ -159,7 +159,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <UserMenu />
         </header>
 
-        <main className="flex-1 p-3 sm:p-6">{children}</main>
+        <main className="flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1440px]">{children}</div>
+        </main>
       </div>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
