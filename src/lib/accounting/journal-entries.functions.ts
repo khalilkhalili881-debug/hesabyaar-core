@@ -354,6 +354,32 @@ export const cancelJournal = createServerFn({ method: "POST" })
     return row;
   });
 
+export const deleteJournal = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => StatusTransition.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertCompanyRole(context.supabase, context.userId, data.companyId, ["owner", "admin", "accountant"]);
+    const { data: current, error: ce } = await context.supabase
+      .from("journal_entries").select("status")
+      .eq("id", data.id).eq("company_id", data.companyId).maybeSingle();
+    if (ce) throw new Error(ce.message);
+    if (!current) throw new Error("Not found");
+    if (!["draft", "rejected", "cancelled"].includes(current.status)) {
+      throw new Error(`Cannot delete a ${current.status} entry. Reverse it instead.`);
+    }
+    const { error } = await context.supabase
+      .from("journal_entries")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", data.id).eq("company_id", data.companyId);
+    if (error) throw new Error(error.message);
+    await writeAudit(context.supabase, {
+      companyId: data.companyId, entity: "journal_entry", entityId: data.id,
+      action: "delete", userId: context.userId,
+    });
+    return { ok: true };
+  });
+
+
 export const postJournal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => StatusTransition.parse(d))
