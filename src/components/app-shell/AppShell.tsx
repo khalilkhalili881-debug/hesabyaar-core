@@ -192,9 +192,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function OnboardingGate({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (pathname === "/onboarding") return <div className="min-h-screen bg-muted/30">{children}</div>;
+  if (pathname === "/onboarding") return <div className="min-h-dvh bg-muted/30">{children}</div>;
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
+    <div className="flex min-h-dvh items-center justify-center bg-muted/30 p-4">
       <div className="w-full max-w-md rounded-lg border bg-background p-6 text-center shadow-sm">
         <BookOpen className="mx-auto mb-3 h-10 w-10 text-primary" />
         <h2 className="text-lg font-semibold">Welcome to HesabYaar</h2>
