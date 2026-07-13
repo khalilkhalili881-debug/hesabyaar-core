@@ -112,6 +112,7 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
 import { Route as AuthenticatedAccountingRecurringJournalsRouteImport } from './routes/_authenticated/accounting/recurring-journals'
@@ -771,6 +772,12 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationSectionRoute =
+  AuthenticatedAdministrationSectionRouteImport.update({
+    id: '/administration/$section',
+    path: '/administration/$section',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingVoucherSeriesRoute =
   AuthenticatedAccountingVoucherSeriesRouteImport.update({
     id: '/accounting/voucher-series',
@@ -1094,6 +1101,7 @@ export interface FileRoutesByFullPath {
   '/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1249,6 +1257,7 @@ export interface FileRoutesByTo {
   '/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1406,6 +1415,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1563,6 +1573,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/administration/$section'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1718,6 +1729,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/administration/$section'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1874,6 +1886,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/recurring-journals'
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/administration/$section'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -2743,6 +2756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/$section': {
+      id: '/_authenticated/administration/$section'
+      path: '/administration/$section'
+      fullPath: '/administration/$section'
+      preLoaderRoute: typeof AuthenticatedAdministrationSectionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/accounting/voucher-series': {
       id: '/_authenticated/accounting/voucher-series'
       path: '/accounting/voucher-series'
@@ -3431,6 +3451,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingRecurringJournalsRoute: typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
+  AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3559,6 +3580,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
   AuthenticatedAccountingVoucherSeriesRoute:
     AuthenticatedAccountingVoucherSeriesRoute,
+  AuthenticatedAdministrationSectionRoute:
+    AuthenticatedAdministrationSectionRoute,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,

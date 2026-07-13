@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Circle, Clock, Eye, Sparkles } from "lucide-react";
 import { PageContainer, PageHeader, SectionCard } from "@/components/ui/page-header";
