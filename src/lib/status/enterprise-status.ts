@@ -93,7 +93,7 @@ export function useEnterpriseStatus(): EnterpriseStatus {
       ]);
       const pending = txns.filter((t) => t.status === "pending_sync" || t.status === "syncing").length;
       const failed = txns.filter((t) => t.status === "failed").length;
-      const open = conflicts.filter((c) => c.status === "open" || c.status === "detected").length;
+      const open = conflicts.filter((c) => c.status === "open").length;
       return { pending, failed, conflicts: open };
     },
   });
