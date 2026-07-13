@@ -22,6 +22,29 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
   const groups = useMemo(() => getVisibleModulesByCategory(role), [role]);
   const { favorites, isFavorite, toggle } = useFavorites();
   const { recent } = useRecent();
+  const status = useEnterpriseStatus();
+
+  const dynamicBadgeFor = (path: string): { count: number; tone: StatusTone } | null => {
+    if (path === "/administration/sync" || path === "/administration/offline-queue") {
+      const count = status.pendingSync + status.failedSync;
+      if (!count) return null;
+      return { count, tone: status.failedSync > 0 ? "critical" : "info" };
+    }
+    if (path === "/administration/conflicts") return status.conflicts ? { count: status.conflicts, tone: "warning" } : null;
+    if (path === "/administration/backup") {
+      if (status.backup.tone === "critical") return { count: 1, tone: "critical" };
+      if (status.backup.tone === "warning") return { count: 1, tone: "warning" };
+      return null;
+    }
+    if (path === "/administration/license") {
+      if (status.license.tone === "critical" || status.license.tone === "warning") return { count: 1, tone: status.license.tone };
+      return null;
+    }
+    if (path === "/administration/offline") return !status.online ? { count: 1, tone: "warning" } : null;
+    if (path === "/accounting/approval-queue") return status.pendingApprovals ? { count: status.pendingApprovals, tone: "info" } : null;
+    if (path === "/reports/alerts") return status.unreadAlerts ? { count: status.unreadAlerts, tone: "info" } : null;
+    return null;
+  };
 
   const favModules = useMemo(() => {
     const all = groups.flatMap((g) => g.modules);
