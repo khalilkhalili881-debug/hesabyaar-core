@@ -1,0 +1,576 @@
+/**
+ * Enterprise Administration Center (v1.7.2)
+ * Presentation-only registry — every entry links to an existing certified
+ * route or is marked as a future capability. No business logic is defined here.
+ */
+export type AdminItemStatus = "available" | "beta" | "coming-soon" | "read-only";
+
+export interface AdminItem {
+  label: string;
+  description?: string;
+  to?: string;
+  status?: AdminItemStatus;
+}
+
+export interface AdminGroup {
+  title: string;
+  items: AdminItem[];
+}
+
+export interface AdminSection {
+  slug: string;
+  emoji: string;
+  title: string;
+  tagline: string;
+  groups: AdminGroup[];
+}
+
+export const ADMIN_SECTIONS: AdminSection[] = [
+  {
+    slug: "organization",
+    emoji: "🏢",
+    title: "Organization",
+    tagline: "Company profile, branches, currencies, fiscal calendars and regional settings.",
+    groups: [
+      {
+        title: "Company",
+        items: [
+          { label: "Company Profile & Setup", to: "/onboarding" },
+          { label: "Business Information", to: "/onboarding" },
+          { label: "Company Logo", status: "coming-soon" },
+          { label: "Company Stamp", status: "coming-soon" },
+          { label: "Multiple Companies", to: "/onboarding" },
+        ],
+      },
+      {
+        title: "Structure",
+        items: [
+          { label: "Branches", to: "/onboarding" },
+          { label: "Warehouses", to: "/master-data/warehouses" },
+          { label: "Warehouse Locations", to: "/master-data/warehouse-locations" },
+          { label: "Departments", to: "/master-data/departments" },
+          { label: "Cost Centers", to: "/master-data/cost-centers" },
+        ],
+      },
+      {
+        title: "Financial Calendar",
+        items: [
+          { label: "Currencies", to: "/accounting/currencies" },
+          { label: "Exchange Rates", to: "/accounting/currencies" },
+          { label: "Fiscal Years", to: "/accounting/fiscal-years" },
+          { label: "Accounting Periods", to: "/accounting/accounting-periods" },
+        ],
+      },
+      {
+        title: "Regional",
+        items: [
+          { label: "Languages", status: "coming-soon" },
+          { label: "Time Zone", status: "coming-soon" },
+          { label: "Date Format", status: "coming-soon" },
+          { label: "Number Format", status: "coming-soon" },
+          { label: "Invoice Prefixes", to: "/accounting/voucher-series" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "finance",
+    emoji: "💰",
+    title: "Finance & Accounting",
+    tagline: "Accounting foundations, tax setup, budgets and approval configuration.",
+    groups: [
+      {
+        title: "Ledger",
+        items: [
+          { label: "Chart of Accounts", to: "/accounting/chart-of-accounts" },
+          { label: "Account Types", to: "/accounting/account-types" },
+          { label: "Default Accounts", to: "/accounting/settings" },
+          { label: "Journal Configuration", to: "/accounting/settings" },
+          { label: "Voucher Series", to: "/accounting/voucher-series" },
+          { label: "Posting Rules", to: "/accounting/posting-rules", status: "read-only" },
+        ],
+      },
+      {
+        title: "Controls",
+        items: [
+          { label: "Approval Configuration", to: "/accounting/approval-queue" },
+          { label: "Period Lock", to: "/accounting/accounting-periods" },
+          { label: "Recurring Journals", to: "/accounting/recurring-journals" },
+        ],
+      },
+      {
+        title: "Tax & Budgeting",
+        items: [
+          { label: "Tax Groups", to: "/pricing/tax-groups" },
+          { label: "Tax Rates", to: "/master-data/tax-rates" },
+          { label: "Tax Jurisdictions", to: "/pricing/tax-jurisdictions" },
+          { label: "Tax Exemptions", to: "/pricing/tax-exemptions" },
+          { label: "Budget Settings", status: "coming-soon" },
+          { label: "Forecast Settings", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Preferences",
+        items: [
+          { label: "Financial Preferences", to: "/accounting/settings" },
+          { label: "Cost Centers", to: "/master-data/cost-centers" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sales",
+    emoji: "🛒",
+    title: "Sales",
+    tagline: "Sales numbering, pricing, discounting and customer segmentation.",
+    groups: [
+      {
+        title: "Documents",
+        items: [
+          { label: "Sales Numbering", to: "/accounting/voucher-series" },
+          { label: "Invoice Settings", to: "/accounting/settings" },
+          { label: "Sales Approval", to: "/pricing/approvals" },
+        ],
+      },
+      {
+        title: "Customer Segmentation",
+        items: [
+          { label: "Customer Categories", to: "/master-data/customer-categories" },
+          { label: "Customer Groups", to: "/master-data/customer-categories" },
+        ],
+      },
+      {
+        title: "Pricing",
+        items: [
+          { label: "Price Lists", to: "/master-data/price-lists" },
+          { label: "Price Rules", to: "/pricing/price-rules" },
+          { label: "Discount Rules", to: "/pricing/discount-rules" },
+          { label: "Discount Groups", to: "/master-data/discount-groups" },
+          { label: "Promotions", to: "/pricing/promotions" },
+          { label: "Coupons", to: "/pricing/coupons" },
+          { label: "Payment Terms", to: "/master-data/payment-terms" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "purchase",
+    emoji: "📦",
+    title: "Purchase",
+    tagline: "Procurement numbering, supplier segmentation and purchase controls.",
+    groups: [
+      {
+        title: "Documents",
+        items: [
+          { label: "Purchase Numbering", to: "/accounting/voucher-series" },
+          { label: "Purchase Approval", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Supplier Segmentation",
+        items: [
+          { label: "Supplier Categories", to: "/master-data/supplier-categories" },
+          { label: "Supplier Groups", to: "/master-data/supplier-categories" },
+        ],
+      },
+      {
+        title: "Terms & Tax",
+        items: [
+          { label: "Purchase Taxes", to: "/master-data/tax-rates" },
+          { label: "Payment Terms", to: "/master-data/payment-terms" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "inventory",
+    emoji: "📋",
+    title: "Inventory",
+    tagline: "Warehouses, valuation, reorder policy and stock control rules.",
+    groups: [
+      {
+        title: "Catalog",
+        items: [
+          { label: "Product Categories", to: "/master-data/product-categories" },
+          { label: "Product Subcategories", to: "/master-data/product-subcategories" },
+          { label: "Units of Measure", to: "/master-data/units-of-measure" },
+          { label: "Measurement Categories", to: "/master-data/measurement-categories" },
+        ],
+      },
+      {
+        title: "Warehouses",
+        items: [
+          { label: "Warehouses", to: "/master-data/warehouses" },
+          { label: "Warehouse Locations", to: "/master-data/warehouse-locations" },
+        ],
+      },
+      {
+        title: "Policy",
+        items: [
+          { label: "Stock Valuation (FIFO / Average)", to: "/inventory/settings" },
+          { label: "Reorder Rules", to: "/inventory/settings" },
+          { label: "Transfer Rules", to: "/inventory/settings" },
+          { label: "Adjustment Rules", to: "/inventory/settings" },
+          { label: "Barcode Settings", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "treasury",
+    emoji: "🏦",
+    title: "Treasury",
+    tagline: "Cash & bank accounts, payment methods and cheque configuration.",
+    groups: [
+      {
+        title: "Accounts",
+        items: [
+          { label: "Cash & Bank Accounts", to: "/treasury/accounts" },
+          { label: "Payment Methods", to: "/master-data/payment-methods" },
+        ],
+      },
+      {
+        title: "Instruments",
+        items: [
+          { label: "Cheque Settings", to: "/treasury/cheques" },
+          { label: "Transfer Rules", to: "/treasury/transfers" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "reports",
+    emoji: "📊",
+    title: "Reports",
+    tagline: "Templates, scheduling, export defaults and branding for reports.",
+    groups: [
+      {
+        title: "Templates & Scheduling",
+        items: [
+          { label: "Report Templates", to: "/reports/templates" },
+          { label: "Saved Reports", to: "/reports" },
+          { label: "Report Scheduler", to: "/reports/schedules" },
+        ],
+      },
+      {
+        title: "Defaults",
+        items: [
+          { label: "Export Defaults", status: "coming-soon" },
+          { label: "Company Branding", status: "coming-soon" },
+          { label: "Report Preferences", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "users-security",
+    emoji: "👥",
+    title: "Users & Security",
+    tagline: "Identity, roles, permissions and session governance.",
+    groups: [
+      {
+        title: "Identity",
+        items: [
+          { label: "Users", status: "coming-soon" },
+          { label: "Roles", status: "coming-soon" },
+          { label: "Role Templates", status: "coming-soon" },
+          { label: "Permission Matrix", status: "coming-soon" },
+          { label: "Custom Role Builder", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Access Control",
+        items: [
+          { label: "Field Level Security", status: "coming-soon" },
+          { label: "Row Level Access", status: "coming-soon" },
+          { label: "Menu Management", status: "coming-soon" },
+          { label: "Report Permissions", status: "coming-soon" },
+          { label: "Dashboard Permissions", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Security",
+        items: [
+          { label: "Password Policy", status: "coming-soon" },
+          { label: "Login History", status: "coming-soon" },
+          { label: "Session Management", status: "coming-soon" },
+          { label: "Device Management", status: "coming-soon" },
+          { label: "Activity Logs", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "workflow",
+    emoji: "🔄",
+    title: "Workflow & Automation",
+    tagline: "Approval chains, recurring jobs and background automation.",
+    groups: [
+      {
+        title: "Approvals",
+        items: [
+          { label: "Approval Chains", status: "coming-soon" },
+          { label: "Approval Matrix", status: "coming-soon" },
+          { label: "Delegation", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Automation",
+        items: [
+          { label: "Recurring Journals", to: "/accounting/recurring-journals" },
+          { label: "Automation Rules", status: "coming-soon" },
+          { label: "Scheduled Jobs", status: "coming-soon" },
+          { label: "Background Jobs", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "notifications",
+    emoji: "🔔",
+    title: "Notifications",
+    tagline: "Channels, alert configuration and business event notifications.",
+    groups: [
+      {
+        title: "Channels",
+        items: [
+          { label: "Email Notifications", status: "coming-soon" },
+          { label: "In-App Notifications", status: "coming-soon" },
+          { label: "Approval Notifications", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Business Alerts",
+        items: [
+          { label: "Business Alerts", to: "/reports/alerts" },
+          { label: "Low Stock Alerts", to: "/inventory/alerts" },
+          { label: "Payment Alerts", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "appearance",
+    emoji: "🎨",
+    title: "Appearance",
+    tagline: "Theme, density, sidebar and company branding.",
+    groups: [
+      {
+        title: "Theme",
+        items: [
+          { label: "Light Mode", status: "available" },
+          { label: "Dark Mode", status: "available" },
+          { label: "Brand Colors", status: "read-only" },
+        ],
+      },
+      {
+        title: "Layout",
+        items: [
+          { label: "Sidebar", status: "available" },
+          { label: "Dashboard Layout", status: "available" },
+          { label: "Density (Compact / Comfortable)", status: "coming-soon" },
+          { label: "Company Branding", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "integrations",
+    emoji: "🔌",
+    title: "Integrations",
+    tagline: "Outbound and inbound connectors for third-party systems.",
+    groups: [
+      {
+        title: "Communications",
+        items: [
+          { label: "Email Provider", status: "coming-soon" },
+          { label: "SMS Provider", status: "coming-soon" },
+          { label: "WhatsApp", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Commerce & API",
+        items: [
+          { label: "Payment Gateway", status: "coming-soon" },
+          { label: "API Keys", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "system",
+    emoji: "⚙️",
+    title: "System",
+    tagline: "Environment, license, cache and diagnostic health.",
+    groups: [
+      {
+        title: "Runtime",
+        items: [
+          { label: "System Health", status: "available" },
+          { label: "Environment", status: "read-only" },
+          { label: "Version", status: "read-only" },
+          { label: "License", status: "read-only" },
+        ],
+      },
+      {
+        title: "Diagnostics",
+        items: [
+          { label: "Cache", status: "coming-soon" },
+          { label: "Logs", status: "coming-soon" },
+          { label: "Feature Flags", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "feature-manager",
+    emoji: "🧩",
+    title: "Feature Manager",
+    tagline: "Enable, disable or gate modules across the enterprise.",
+    groups: [
+      {
+        title: "Certified Modules",
+        items: [
+          { label: "Accounting", status: "available" },
+          { label: "Reporting", status: "available" },
+          { label: "Treasury", status: "available" },
+          { label: "Inventory", status: "available" },
+          { label: "Sales", status: "available" },
+          { label: "Purchase", status: "available" },
+          { label: "Analytics", status: "available" },
+        ],
+      },
+      {
+        title: "Future Modules",
+        items: [
+          { label: "CRM", status: "coming-soon" },
+          { label: "POS", status: "coming-soon" },
+          { label: "HR", status: "coming-soon" },
+          { label: "Payroll", status: "coming-soon" },
+          { label: "Manufacturing", status: "coming-soon" },
+          { label: "Projects", status: "coming-soon" },
+          { label: "Assets", status: "coming-soon" },
+          { label: "AI Assistant", status: "coming-soon" },
+          { label: "Document Management", status: "coming-soon" },
+          { label: "Customer Portal", status: "coming-soon" },
+          { label: "Supplier Portal", status: "coming-soon" },
+          { label: "E-Commerce", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "plugin-manager",
+    emoji: "🧩",
+    title: "Plugin Manager",
+    tagline: "Prepared architecture for enterprise plugins and marketplace.",
+    groups: [
+      {
+        title: "Installed Plugins",
+        items: [
+          { label: "No plugins installed", status: "read-only" },
+        ],
+      },
+      {
+        title: "Capabilities",
+        items: [
+          { label: "Enable / Disable Plugin", status: "coming-soon" },
+          { label: "Plugin Dependencies", status: "coming-soon" },
+          { label: "Plugin Health", status: "coming-soon" },
+          { label: "Marketplace", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "backup",
+    emoji: "💾",
+    title: "Backup & Maintenance",
+    tagline: "Automatic backups, restore and platform maintenance windows.",
+    groups: [
+      {
+        title: "Backup",
+        items: [
+          { label: "Managed Backups", status: "read-only" },
+          { label: "Backup Schedule", status: "coming-soon" },
+          { label: "Restore Configuration", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Import / Export",
+        items: [
+          { label: "Export Settings", status: "coming-soon" },
+          { label: "Import Settings", status: "coming-soon" },
+          { label: "Export Roles", status: "coming-soon" },
+          { label: "Import Roles", status: "coming-soon" },
+          { label: "Export Permissions", status: "coming-soon" },
+          { label: "Import Permissions", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "audit",
+    emoji: "📜",
+    title: "Audit Center",
+    tagline: "Immutable trail of administrative and business-critical events.",
+    groups: [
+      {
+        title: "Tracked Events",
+        items: [
+          { label: "User Creation / Deletion", status: "coming-soon" },
+          { label: "Role Assignment", status: "coming-soon" },
+          { label: "Permission Changes", status: "coming-soon" },
+          { label: "Settings Changes", status: "coming-soon" },
+          { label: "Feature / Plugin Changes", status: "coming-soon" },
+          { label: "Login (Success / Failure)", status: "coming-soon" },
+          { label: "Critical Events", status: "coming-soon" },
+        ],
+      },
+      {
+        title: "Tools",
+        items: [
+          { label: "Export Audit Logs", status: "coming-soon" },
+          { label: "Search History", status: "coming-soon" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "documentation",
+    emoji: "📖",
+    title: "Documentation",
+    tagline: "Product guides, architecture reference and admin playbooks.",
+    groups: [
+      {
+        title: "Guides",
+        items: [
+          { label: "Administration User Guide", status: "read-only" },
+          { label: "Design System", status: "read-only" },
+          { label: "UI Style Guide", status: "read-only" },
+          { label: "Brand Guidelines", status: "read-only" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "about",
+    emoji: "ℹ️",
+    title: "About HesabYaar",
+    tagline: "Product identity, version and licensing information.",
+    groups: [
+      {
+        title: "Product",
+        items: [
+          { label: "HesabYaar ERP", status: "read-only" },
+          { label: "Version 1.7.2 — Enterprise Administration Center", status: "read-only" },
+          { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
+        ],
+      },
+    ],
+  },
+];
+
+export function findAdminSection(slug: string): AdminSection | undefined {
+  return ADMIN_SECTIONS.find((s) => s.slug === slug);
+}
