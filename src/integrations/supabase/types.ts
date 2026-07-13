@@ -7183,6 +7183,234 @@ export type Database = {
           },
         ]
       }
+      recurring_journal_lines: {
+        Row: {
+          account_id: string
+          branch_id: string | null
+          company_id: string
+          cost_center: string | null
+          created_at: string
+          credit: number
+          currency_code: string
+          debit: number
+          department: string | null
+          description: string | null
+          exchange_rate: number
+          id: string
+          line_no: number
+          project: string | null
+          recurring_id: string
+        }
+        Insert: {
+          account_id: string
+          branch_id?: string | null
+          company_id: string
+          cost_center?: string | null
+          created_at?: string
+          credit?: number
+          currency_code: string
+          debit?: number
+          department?: string | null
+          description?: string | null
+          exchange_rate?: number
+          id?: string
+          line_no: number
+          project?: string | null
+          recurring_id: string
+        }
+        Update: {
+          account_id?: string
+          branch_id?: string | null
+          company_id?: string
+          cost_center?: string | null
+          created_at?: string
+          credit?: number
+          currency_code?: string
+          debit?: number
+          department?: string | null
+          description?: string | null
+          exchange_rate?: number
+          id?: string
+          line_no?: number
+          project?: string | null
+          recurring_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recurring_journal_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "chart_of_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recurring_journal_lines_recurring_id_fkey"
+            columns: ["recurring_id"]
+            isOneToOne: false
+            referencedRelation: "recurring_journals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recurring_journal_runs: {
+        Row: {
+          company_id: string
+          created_at: string
+          created_by: string | null
+          error: string | null
+          id: string
+          journal_id: string | null
+          recurring_id: string
+          run_date: string
+          status: string
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          error?: string | null
+          id?: string
+          journal_id?: string | null
+          recurring_id: string
+          run_date: string
+          status: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          error?: string | null
+          id?: string
+          journal_id?: string | null
+          recurring_id?: string
+          run_date?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recurring_journal_runs_journal_id_fkey"
+            columns: ["journal_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recurring_journal_runs_recurring_id_fkey"
+            columns: ["recurring_id"]
+            isOneToOne: false
+            referencedRelation: "recurring_journals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recurring_journals: {
+        Row: {
+          auto_post: boolean
+          branch_id: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          currency_code: string
+          deleted_at: string | null
+          description: string | null
+          end_date: string | null
+          frequency: Database["public"]["Enums"]["recurring_frequency"]
+          id: string
+          interval_count: number
+          last_run_date: string | null
+          max_occurrences: number | null
+          name: string
+          narration_template: string | null
+          next_run_date: string
+          notify_user_ids: string[]
+          occurrences_generated: number
+          reference_prefix: string | null
+          require_approval: boolean
+          start_date: string
+          status: Database["public"]["Enums"]["recurring_status"]
+          total_credit: number
+          total_debit: number
+          updated_at: string
+          updated_by: string | null
+          voucher_type: Database["public"]["Enums"]["voucher_type"]
+        }
+        Insert: {
+          auto_post?: boolean
+          branch_id?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          currency_code: string
+          deleted_at?: string | null
+          description?: string | null
+          end_date?: string | null
+          frequency: Database["public"]["Enums"]["recurring_frequency"]
+          id?: string
+          interval_count?: number
+          last_run_date?: string | null
+          max_occurrences?: number | null
+          name: string
+          narration_template?: string | null
+          next_run_date: string
+          notify_user_ids?: string[]
+          occurrences_generated?: number
+          reference_prefix?: string | null
+          require_approval?: boolean
+          start_date: string
+          status?: Database["public"]["Enums"]["recurring_status"]
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+          updated_by?: string | null
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Update: {
+          auto_post?: boolean
+          branch_id?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          currency_code?: string
+          deleted_at?: string | null
+          description?: string | null
+          end_date?: string | null
+          frequency?: Database["public"]["Enums"]["recurring_frequency"]
+          id?: string
+          interval_count?: number
+          last_run_date?: string | null
+          max_occurrences?: number | null
+          name?: string
+          narration_template?: string | null
+          next_run_date?: string
+          notify_user_ids?: string[]
+          occurrences_generated?: number
+          reference_prefix?: string | null
+          require_approval?: boolean
+          start_date?: string
+          status?: Database["public"]["Enums"]["recurring_status"]
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+          updated_by?: string | null
+          voucher_type?: Database["public"]["Enums"]["voucher_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recurring_journals_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recurring_journals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sales_invoice_items: {
         Row: {
           company_id: string
@@ -10495,6 +10723,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      advance_recurring_date: {
+        Args: {
+          _d: string
+          _freq: Database["public"]["Enums"]["recurring_frequency"]
+          _n: number
+        }
+        Returns: string
+      }
+      generate_due_recurring_journals: {
+        Args: { _as_of?: string; _company: string }
+        Returns: number
+      }
+      generate_recurring_journal: {
+        Args: { _as_of?: string; _recurring: string }
+        Returns: string
+      }
       has_company_role: {
         Args: {
           _company: string
@@ -10944,6 +11188,18 @@ export type Database = {
         | "paused"
         | "expired"
         | "archived"
+      recurring_frequency:
+        | "daily"
+        | "weekly"
+        | "monthly"
+        | "quarterly"
+        | "yearly"
+      recurring_status:
+        | "draft"
+        | "active"
+        | "paused"
+        | "cancelled"
+        | "completed"
       serial_status:
         | "in_stock"
         | "reserved"
@@ -11398,6 +11654,14 @@ export const Constants = {
         "expired",
         "archived",
       ],
+      recurring_frequency: [
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "yearly",
+      ],
+      recurring_status: ["draft", "active", "paused", "cancelled", "completed"],
       serial_status: [
         "in_stock",
         "reserved",
