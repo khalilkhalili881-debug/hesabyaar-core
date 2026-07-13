@@ -27,7 +27,8 @@ export function UserMenu() {
   const { theme, setTheme } = useTheme();
   const { density, setDensity } = useDensity();
   const { locale, setLocale } = useLocale();
-  const { role, company } = useActiveCompany();
+  const { role, company, branches, branchId } = useActiveCompany();
+  const status = useEnterpriseStatus();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [email, setEmail] = useState<string | null>(null);
