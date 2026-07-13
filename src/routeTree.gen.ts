@@ -116,8 +116,10 @@ import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_a
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationFilesRouteImport } from './routes/_authenticated/administration/files'
+import { Route as AuthenticatedAdministrationDevicesRouteImport } from './routes/_authenticated/administration/devices'
 import { Route as AuthenticatedAdministrationConflictsRouteImport } from './routes/_authenticated/administration/conflicts'
 import { Route as AuthenticatedAdministrationBackupRouteImport } from './routes/_authenticated/administration/backup'
+import { Route as AuthenticatedAdministrationAuthenticationRouteImport } from './routes/_authenticated/administration/authentication'
 import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
@@ -803,6 +805,12 @@ const AuthenticatedAdministrationFilesRoute =
     path: '/administration/files',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationDevicesRoute =
+  AuthenticatedAdministrationDevicesRouteImport.update({
+    id: '/administration/devices',
+    path: '/administration/devices',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationConflictsRoute =
   AuthenticatedAdministrationConflictsRouteImport.update({
     id: '/administration/conflicts',
@@ -813,6 +821,12 @@ const AuthenticatedAdministrationBackupRoute =
   AuthenticatedAdministrationBackupRouteImport.update({
     id: '/administration/backup',
     path: '/administration/backup',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdministrationAuthenticationRoute =
+  AuthenticatedAdministrationAuthenticationRouteImport.update({
+    id: '/administration/authentication',
+    path: '/administration/authentication',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdministrationSectionRoute =
@@ -1151,8 +1165,10 @@ export interface FileRoutesByFullPath {
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
@@ -1314,8 +1330,10 @@ export interface FileRoutesByTo {
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
@@ -1479,8 +1497,10 @@ export interface FileRoutesById {
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
+  '/_authenticated/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/_authenticated/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/_authenticated/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/_authenticated/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/_authenticated/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
@@ -1644,8 +1664,10 @@ export interface FileRouteTypes {
     | '/accounting/settings'
     | '/accounting/voucher-series'
     | '/administration/$section'
+    | '/administration/authentication'
     | '/administration/backup'
     | '/administration/conflicts'
+    | '/administration/devices'
     | '/administration/files'
     | '/administration/offline'
     | '/administration/offline-queue'
@@ -1807,8 +1829,10 @@ export interface FileRouteTypes {
     | '/accounting/settings'
     | '/accounting/voucher-series'
     | '/administration/$section'
+    | '/administration/authentication'
     | '/administration/backup'
     | '/administration/conflicts'
+    | '/administration/devices'
     | '/administration/files'
     | '/administration/offline'
     | '/administration/offline-queue'
@@ -1971,8 +1995,10 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
     | '/_authenticated/administration/$section'
+    | '/_authenticated/administration/authentication'
     | '/_authenticated/administration/backup'
     | '/_authenticated/administration/conflicts'
+    | '/_authenticated/administration/devices'
     | '/_authenticated/administration/files'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
@@ -2875,6 +2901,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationFilesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/devices': {
+      id: '/_authenticated/administration/devices'
+      path: '/administration/devices'
+      fullPath: '/administration/devices'
+      preLoaderRoute: typeof AuthenticatedAdministrationDevicesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/conflicts': {
       id: '/_authenticated/administration/conflicts'
       path: '/administration/conflicts'
@@ -2887,6 +2920,13 @@ declare module '@tanstack/react-router' {
       path: '/administration/backup'
       fullPath: '/administration/backup'
       preLoaderRoute: typeof AuthenticatedAdministrationBackupRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/authentication': {
+      id: '/_authenticated/administration/authentication'
+      path: '/administration/authentication'
+      fullPath: '/administration/authentication'
+      preLoaderRoute: typeof AuthenticatedAdministrationAuthenticationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/administration/$section': {
@@ -3607,8 +3647,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
   AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
+  AuthenticatedAdministrationAuthenticationRoute: typeof AuthenticatedAdministrationAuthenticationRoute
   AuthenticatedAdministrationBackupRoute: typeof AuthenticatedAdministrationBackupRoute
   AuthenticatedAdministrationConflictsRoute: typeof AuthenticatedAdministrationConflictsRoute
+  AuthenticatedAdministrationDevicesRoute: typeof AuthenticatedAdministrationDevicesRoute
   AuthenticatedAdministrationFilesRoute: typeof AuthenticatedAdministrationFilesRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
@@ -3743,10 +3785,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAccountingVoucherSeriesRoute,
   AuthenticatedAdministrationSectionRoute:
     AuthenticatedAdministrationSectionRoute,
+  AuthenticatedAdministrationAuthenticationRoute:
+    AuthenticatedAdministrationAuthenticationRoute,
   AuthenticatedAdministrationBackupRoute:
     AuthenticatedAdministrationBackupRoute,
   AuthenticatedAdministrationConflictsRoute:
     AuthenticatedAdministrationConflictsRoute,
+  AuthenticatedAdministrationDevicesRoute:
+    AuthenticatedAdministrationDevicesRoute,
   AuthenticatedAdministrationFilesRoute: AuthenticatedAdministrationFilesRoute,
   AuthenticatedAdministrationOfflineRoute:
     AuthenticatedAdministrationOfflineRoute,

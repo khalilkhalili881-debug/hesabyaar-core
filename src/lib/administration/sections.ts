@@ -671,6 +671,58 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "authentication",
+    emoji: "🔐",
+    title: "Authentication Settings",
+    tagline:
+      "Enterprise authentication foundation — mobile OTP, providers, sessions and identity methods.",
+    groups: [
+      {
+        title: "Foundation",
+        items: [
+          { label: "Open Authentication Settings", to: "/administration/authentication" },
+          { label: "Sign-in methods", to: "/administration/authentication" },
+          { label: "OTP policy", to: "/administration/authentication" },
+          { label: "Session security", to: "/administration/authentication" },
+          { label: "Verification providers", to: "/administration/authentication" },
+          { label: "Mobile verification sandbox", to: "/administration/authentication" },
+        ],
+      },
+      {
+        title: "Multi-country readiness",
+        items: [
+          { label: "Afghanistan (+93)", to: "/administration/authentication" },
+          { label: "Pakistan (+92)", to: "/administration/authentication" },
+          { label: "India (+91)", to: "/administration/authentication" },
+          { label: "United Arab Emirates (+971)", to: "/administration/authentication" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "devices",
+    emoji: "📱",
+    title: "Trusted Devices",
+    tagline: "Registered devices, login history, trust management and revocation.",
+    groups: [
+      {
+        title: "Devices",
+        items: [
+          { label: "Open Trusted Devices", to: "/administration/devices" },
+          { label: "Trust / untrust device", to: "/administration/devices" },
+          { label: "Revoke device", to: "/administration/devices" },
+          { label: "Rename device", to: "/administration/devices" },
+        ],
+      },
+      {
+        title: "Audit",
+        items: [
+          { label: "Login & security history", to: "/administration/devices" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "file-storage",
     emoji: "🗂️",
     title: "File Storage Settings",
@@ -714,7 +766,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.6 — Offline File Storage & Attachment Sync", status: "read-only" },
+          { label: "Version 1.8.7 — Enterprise Authentication Foundation", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
