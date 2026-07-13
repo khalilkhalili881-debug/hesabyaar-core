@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { LogOut, Moon, Sun, User, Palette, Languages, Rows3 } from "lucide-react";
+import { LogOut, Moon, Sun, User, Palette, Languages, Rows3, Keyboard } from "lucide-react";
 import { useTheme, useDensity, useLocale } from "@/lib/navigation/user-prefs";
 import { useActiveCompany } from "@/lib/active-company";
 
