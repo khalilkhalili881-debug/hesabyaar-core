@@ -43,6 +43,7 @@ import { useTheme } from "@/lib/navigation/user-prefs";
 import { normalizePhone, formatPhoneDisplay } from "@/lib/auth/phone";
 import { requestOtp, verifyOtp, DEFAULT_OTP_POLICY } from "@/lib/auth/otp";
 import { loadAuthSettings } from "@/lib/auth/settings";
+import { ClientMountGuard, FullscreenLoadingFallback } from "@/components/system/ClientMountGuard";
 
 import { VERSION } from "@/lib/release";
 const APP_VERSION = VERSION.displayVersion;
@@ -74,25 +75,27 @@ type View =
   | { kind: "done"; message: string };
 
 function AuthPage() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  if (!mounted) return null;
-  return <AuthPageInner />;
+  return (
+    <ClientMountGuard fallback={<FullscreenLoadingFallback label="Loading sign-in…" />}>
+      <AuthPageInner />
+    </ClientMountGuard>
+  );
 }
 
 function AuthPageInner() {
   const navigate = useNavigate();
   const { theme, toggle: toggleTheme } = useTheme();
   const [view, setView] = useState<View>({ kind: "signin" });
-  const [lang, setLang] = useState<Lang>(() => {
-    if (typeof localStorage === "undefined") return "en";
-    return (localStorage.getItem(LS_LANG) as Lang) ?? "en";
-  });
-  const [online, setOnline] = useState(
-    typeof navigator === "undefined" ? true : navigator.onLine,
-  );
+  // Browser-only reads deferred to useEffect to keep initial render deterministic.
+  const [lang, setLang] = useState<Lang>("en");
+  const [online, setOnline] = useState(true);
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(LS_LANG) as Lang | null;
+      if (stored) setLang(stored);
+    } catch { /* ignore */ }
+    setOnline(navigator.onLine);
+  }, []);
   const settings = useMemo(() => loadAuthSettings(), []);
 
   useEffect(() => {

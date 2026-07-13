@@ -8,11 +8,23 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertTriangle, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { loadAuthSettings } from "@/lib/auth/settings";
+import {
+  ClientMountGuard,
+  FullscreenLoadingFallback,
+} from "@/components/system/ClientMountGuard";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
-  component: ResetPasswordPage,
+  component: ResetPasswordRoute,
 });
+
+function ResetPasswordRoute() {
+  return (
+    <ClientMountGuard fallback={<FullscreenLoadingFallback label="Loading password reset…" />}>
+      <ResetPasswordPage />
+    </ClientMountGuard>
+  );
+}
 
 function ResetPasswordPage() {
   const navigate = useNavigate();
