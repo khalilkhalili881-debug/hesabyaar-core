@@ -1,4 +1,4 @@
-# Bug Fix Register — v2.0.1
+# Bug Fix Register — v2.0.1 → v2.0.2
 
 Living register for the Full Audit & Stabilization Sprint. Status values: `fixed`, `deferred-schedule`, `deferred-approval`.
 
