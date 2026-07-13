@@ -166,3 +166,28 @@ export function UserMenu() {
     </DropdownMenu>
   );
 }
+
+function StatusRow({
+  icon: Icon,
+  label,
+  value,
+  tone,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  tone: StatusTone;
+}) {
+  const cls = toneClasses(tone);
+  return (
+    <div className="flex items-center gap-1.5 rounded-md border bg-muted/30 px-2 py-1.5 min-w-0">
+      <span className={cn("h-1.5 w-1.5 rounded-full shrink-0", cls.dot)} aria-hidden />
+      <Icon className="h-3 w-3 text-muted-foreground shrink-0" />
+      <div className="flex min-w-0 flex-col">
+        <span className="text-[9px] uppercase tracking-wide text-muted-foreground leading-none">{label}</span>
+        <span className={cn("text-[11px] font-medium truncate leading-tight", cls.text)}>{value}</span>
+      </div>
+    </div>
+  );
+}
+
