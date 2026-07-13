@@ -118,6 +118,7 @@ import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes
 import { Route as AuthenticatedAdministrationLicenseRouteImport } from './routes/_authenticated/administration/license'
 import { Route as AuthenticatedAdministrationFilesRouteImport } from './routes/_authenticated/administration/files'
 import { Route as AuthenticatedAdministrationDevicesRouteImport } from './routes/_authenticated/administration/devices'
+import { Route as AuthenticatedAdministrationControlCenterRouteImport } from './routes/_authenticated/administration/control-center'
 import { Route as AuthenticatedAdministrationConflictsRouteImport } from './routes/_authenticated/administration/conflicts'
 import { Route as AuthenticatedAdministrationBackupRouteImport } from './routes/_authenticated/administration/backup'
 import { Route as AuthenticatedAdministrationAuthenticationRouteImport } from './routes/_authenticated/administration/authentication'
@@ -818,6 +819,12 @@ const AuthenticatedAdministrationDevicesRoute =
     path: '/administration/devices',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationControlCenterRoute =
+  AuthenticatedAdministrationControlCenterRouteImport.update({
+    id: '/administration/control-center',
+    path: '/administration/control-center',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationConflictsRoute =
   AuthenticatedAdministrationConflictsRouteImport.update({
     id: '/administration/conflicts',
@@ -1175,6 +1182,7 @@ export interface FileRoutesByFullPath {
   '/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
@@ -1341,6 +1349,7 @@ export interface FileRoutesByTo {
   '/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/administration/license': typeof AuthenticatedAdministrationLicenseRoute
@@ -1509,6 +1518,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/authentication': typeof AuthenticatedAdministrationAuthenticationRoute
   '/_authenticated/administration/backup': typeof AuthenticatedAdministrationBackupRoute
   '/_authenticated/administration/conflicts': typeof AuthenticatedAdministrationConflictsRoute
+  '/_authenticated/administration/control-center': typeof AuthenticatedAdministrationControlCenterRoute
   '/_authenticated/administration/devices': typeof AuthenticatedAdministrationDevicesRoute
   '/_authenticated/administration/files': typeof AuthenticatedAdministrationFilesRoute
   '/_authenticated/administration/license': typeof AuthenticatedAdministrationLicenseRoute
@@ -1677,6 +1687,7 @@ export interface FileRouteTypes {
     | '/administration/authentication'
     | '/administration/backup'
     | '/administration/conflicts'
+    | '/administration/control-center'
     | '/administration/devices'
     | '/administration/files'
     | '/administration/license'
@@ -1843,6 +1854,7 @@ export interface FileRouteTypes {
     | '/administration/authentication'
     | '/administration/backup'
     | '/administration/conflicts'
+    | '/administration/control-center'
     | '/administration/devices'
     | '/administration/files'
     | '/administration/license'
@@ -2010,6 +2022,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/authentication'
     | '/_authenticated/administration/backup'
     | '/_authenticated/administration/conflicts'
+    | '/_authenticated/administration/control-center'
     | '/_authenticated/administration/devices'
     | '/_authenticated/administration/files'
     | '/_authenticated/administration/license'
@@ -2928,6 +2941,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationDevicesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/control-center': {
+      id: '/_authenticated/administration/control-center'
+      path: '/administration/control-center'
+      fullPath: '/administration/control-center'
+      preLoaderRoute: typeof AuthenticatedAdministrationControlCenterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/conflicts': {
       id: '/_authenticated/administration/conflicts'
       path: '/administration/conflicts'
@@ -3670,6 +3690,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationAuthenticationRoute: typeof AuthenticatedAdministrationAuthenticationRoute
   AuthenticatedAdministrationBackupRoute: typeof AuthenticatedAdministrationBackupRoute
   AuthenticatedAdministrationConflictsRoute: typeof AuthenticatedAdministrationConflictsRoute
+  AuthenticatedAdministrationControlCenterRoute: typeof AuthenticatedAdministrationControlCenterRoute
   AuthenticatedAdministrationDevicesRoute: typeof AuthenticatedAdministrationDevicesRoute
   AuthenticatedAdministrationFilesRoute: typeof AuthenticatedAdministrationFilesRoute
   AuthenticatedAdministrationLicenseRoute: typeof AuthenticatedAdministrationLicenseRoute
@@ -3812,6 +3833,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationBackupRoute,
   AuthenticatedAdministrationConflictsRoute:
     AuthenticatedAdministrationConflictsRoute,
+  AuthenticatedAdministrationControlCenterRoute:
+    AuthenticatedAdministrationControlCenterRoute,
   AuthenticatedAdministrationDevicesRoute:
     AuthenticatedAdministrationDevicesRoute,
   AuthenticatedAdministrationFilesRoute: AuthenticatedAdministrationFilesRoute,
