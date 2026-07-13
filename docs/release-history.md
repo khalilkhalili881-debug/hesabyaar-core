@@ -46,3 +46,11 @@ for Release Management.
 - Type: patch · Channel: production · QA: certified · Certification: enterprise-certified
 - Highlights: end-to-end system audit, accessibility fixes (aria-labels, tap targets), SEO & head metadata, mobile viewport (`min-h-dvh`), documentation reconciliation, production certification.
 - Deliverables: `docs/final-system-audit.md`, `docs/bug-fix-register.md`, `docs/security-final-audit.md`, `docs/performance-final-audit.md`, `docs/ux-final-audit.md`, `docs/production-certification.md`.
+
+## v2.0.2 — Enterprise Production Hardening & Final Optimization (2026-07-13)
+
+- Build: 2020 · HY-2026-018
+- Type: patch · Channel: production · QA: certified · Certification: enterprise-certified
+- Highlights: mobile viewport hardening (AppShell / OnboardingGate → `dvh`), server-side governance enforcement blueprint (`src/lib/governance/enforcement.ts`), security & performance review, bug-fix register reconciled, Health Score 98/100.
+- Deliverables: `docs/production-hardening-report.md`, `docs/final-readiness-score.md`, updated `docs/bug-fix-register.md`, `docs/changelog.md`, `docs/release-history.md`.
+- Certified modules: untouched.
