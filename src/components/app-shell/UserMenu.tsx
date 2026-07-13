@@ -100,10 +100,19 @@ export function UserMenu() {
         <DropdownMenuItem onSelect={() => navigate({ to: "/accounting/settings" })}>
           <Palette className="h-4 w-4" /> Settings
         </DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={() => {
+            // Dispatch a synthetic "?" keypress so AppShell's global listener opens the dialog
+            window.dispatchEvent(new KeyboardEvent("keydown", { key: "?", bubbles: true }));
+          }}
+        >
+          <Keyboard className="h-4 w-4" /> Keyboard shortcuts
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={signOut}>
           <LogOut className="h-4 w-4" /> Sign out
         </DropdownMenuItem>
+
       </DropdownMenuContent>
     </DropdownMenu>
   );
