@@ -129,7 +129,7 @@ export function useEnterpriseStatus(): EnterpriseStatus {
           .from("journal_entries")
           .select("id", { count: "exact", head: true })
           .eq("company_id", companyId)
-          .eq("status", "pending_approval")
+          .eq("status", "pending")
           .then((r) => (r.error ? { count: 0 } : r)),
       ]);
       return { unread: unread ?? 0, approvals: approvals ?? 0 };
