@@ -757,6 +757,45 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "license",
+    emoji: "🔑",
+    title: "License Management",
+    tagline:
+      "Enterprise license framework — cloud, offline, enterprise and self-hosted plans with grace periods, installation tracking and audit.",
+    groups: [
+      {
+        title: "License",
+        items: [
+          { label: "Open License Management", to: "/administration/license" },
+          { label: "Current license & status", to: "/administration/license" },
+          { label: "Activate license", to: "/administration/license" },
+          { label: "Deactivate license", to: "/administration/license" },
+          { label: "Change plan", to: "/administration/license" },
+          { label: "Review expiration & grace", to: "/administration/license" },
+        ],
+      },
+      {
+        title: "Plans",
+        items: [
+          { label: "Cloud License", to: "/administration/license" },
+          { label: "Offline License", to: "/administration/license" },
+          { label: "Enterprise License", to: "/administration/license" },
+          { label: "Self-hosted License", to: "/administration/license" },
+          { label: "Trial License", to: "/administration/license" },
+        ],
+      },
+      {
+        title: "Entitlements & installations",
+        items: [
+          { label: "Module entitlements", to: "/administration/license" },
+          { label: "Enterprise add-ons", to: "/administration/license" },
+          { label: "Installations & devices", to: "/administration/license" },
+          { label: "License audit log", to: "/administration/license" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -766,7 +805,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.7 — Enterprise Authentication Foundation", status: "read-only" },
+          { label: "Version 1.8.8 — Offline License & Enterprise Resilience", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
