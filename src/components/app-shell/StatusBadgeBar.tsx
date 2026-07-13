@@ -4,7 +4,7 @@
  * derived from useEnterpriseStatus().
  */
 import { Link } from "@tanstack/react-router";
-import { Tooltip, TooltipContent, TooltipTrigger, n as TooltipProvider } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useEnterpriseStatus, badgesFor, toneClasses } from "@/lib/status/enterprise-status";
 import { Wifi, WifiOff } from "lucide-react";
