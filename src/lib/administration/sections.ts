@@ -406,17 +406,21 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         title: "Runtime",
         items: [
-          { label: "System Health", status: "available" },
+          { label: "System Health", to: "/administration/monitoring" },
+          { label: "Monitoring & Observability", to: "/administration/monitoring" },
+          { label: "Alert Center", to: "/administration/monitoring" },
+          { label: "Performance Metrics", to: "/administration/monitoring" },
+          { label: "Structured Logs", to: "/administration/monitoring" },
           { label: "Environment", status: "read-only" },
           { label: "Version", status: "read-only" },
-          { label: "License", status: "read-only" },
+          { label: "License", to: "/administration/license" },
         ],
       },
       {
         title: "Diagnostics",
         items: [
+          { label: "Self Health Check", to: "/administration/monitoring" },
           { label: "Cache", status: "coming-soon" },
-          { label: "Logs", status: "coming-soon" },
           { label: "Feature Flags", status: "coming-soon" },
         ],
       },
