@@ -2,6 +2,26 @@
 
 All notable changes to HesabYaar ERP. Format: Keep-a-Changelog + SemVer.
 
+## v2.0.2 — Enterprise Production Hardening & Final Optimization (2026-07-13)
+Mobile viewport hardening (AppShell / OnboardingGate → `dvh`),
+server-side governance enforcement blueprint (`src/lib/governance/enforcement.ts`)
+with policy validation, enforcement hooks and compliance checks. Bug-fix
+register reconciled, production-hardening report and final readiness
+score published. Health Score: **98/100**. Certified modules untouched.
+QA: certified · Cert: enterprise-certified.
+
+## v2.0.1 — Full Audit & Stabilization Sprint (2026-07-13)
+End-to-end system audit, accessibility fixes, SEO / head metadata,
+mobile viewport (`h-dvh` on root), documentation reconciliation,
+production certification.
+QA: certified.
+
+## v2.0.0 — Enterprise Data Governance & Compliance Center (2026-07-13)
+Data governance center, catalog, retention, archives, quality, privacy,
+compliance dashboard, financial data protection.
+QA: certified.
+
+
 ## v1.9.7 — Enterprise Release Management (2026-07-13)
 Central version registry, semver-enforced release history, About page,
 build metadata, registry-integrity audit. UI reads exclusively from
