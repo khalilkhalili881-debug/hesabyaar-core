@@ -142,3 +142,12 @@
     color: var(--color-foreground);
   }
 }
+
+/* Compact density modifier (v1.1.0 Enterprise UX) */
+:root[data-density="compact"] {
+  --radius: 0.4rem;
+}
+:root[data-density="compact"] main {
+  padding: 0.75rem;
+}
+:root[data-density="compact"] .h-14 { height: 3rem; }
