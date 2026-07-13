@@ -90,10 +90,6 @@ const ENV_CHANNEL: ReleaseChannel = (() => {
     return "development";
   }
 })();
-  } catch {
-    return "development";
-  }
-})();
 
 export const BUILD_INFO = {
   buildId: `${CURRENT_RELEASE.buildNumber}-${CURRENT_RELEASE.releaseId}`,
