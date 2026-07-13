@@ -3430,6 +3430,168 @@ export type Database = {
           },
         ]
       }
+      governance_archive_entries: {
+        Row: {
+          archived_at: string
+          archived_by: string | null
+          company_id: string
+          created_at: string
+          id: string
+          module: string
+          protected: boolean
+          reason: string | null
+          record_id: string
+          record_label: string
+          restored_at: string | null
+          restored_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          archived_at?: string
+          archived_by?: string | null
+          company_id: string
+          created_at?: string
+          id?: string
+          module: string
+          protected?: boolean
+          reason?: string | null
+          record_id: string
+          record_label: string
+          restored_at?: string | null
+          restored_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string
+          archived_by?: string | null
+          company_id?: string
+          created_at?: string
+          id?: string
+          module?: string
+          protected?: boolean
+          reason?: string | null
+          record_id?: string
+          record_label?: string
+          restored_at?: string | null
+          restored_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_archive_entries_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      governance_events: {
+        Row: {
+          action: string
+          actor: string | null
+          company_id: string
+          created_at: string
+          detail: string | null
+          id: string
+          module: string
+          ok: boolean
+          severity: string
+        }
+        Insert: {
+          action: string
+          actor?: string | null
+          company_id: string
+          created_at?: string
+          detail?: string | null
+          id?: string
+          module: string
+          ok?: boolean
+          severity?: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          company_id?: string
+          created_at?: string
+          detail?: string | null
+          id?: string
+          module?: string
+          ok?: boolean
+          severity?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      governance_retention_policies: {
+        Row: {
+          archive_after_days: number | null
+          auto_cleanup: boolean
+          company_id: string
+          created_at: string
+          created_by: string | null
+          financial_protected: boolean
+          id: string
+          legal_hold: boolean
+          module: string
+          retention: number
+          scope: string
+          scope_id: string | null
+          unit: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          archive_after_days?: number | null
+          auto_cleanup?: boolean
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          financial_protected?: boolean
+          id?: string
+          legal_hold?: boolean
+          module: string
+          retention?: number
+          scope?: string
+          scope_id?: string | null
+          unit?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          archive_after_days?: number | null
+          auto_cleanup?: boolean
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          financial_protected?: boolean
+          id?: string
+          legal_hold?: boolean
+          module?: string
+          retention?: number
+          scope?: string
+          scope_id?: string | null
+          unit?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_retention_policies_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       income_categories: {
         Row: {
           account_id: string | null
@@ -11683,6 +11845,99 @@ export type Database = {
       generate_recurring_journal: {
         Args: { _as_of?: string; _recurring: string }
         Returns: string
+      }
+      governance_archive_record: {
+        Args: {
+          _company: string
+          _module: string
+          _protected?: boolean
+          _reason: string
+          _record_id: string
+          _record_label: string
+        }
+        Returns: {
+          archived_at: string
+          archived_by: string | null
+          company_id: string
+          created_at: string
+          id: string
+          module: string
+          protected: boolean
+          reason: string | null
+          record_id: string
+          record_label: string
+          restored_at: string | null
+          restored_by: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "governance_archive_entries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      governance_log_event: {
+        Args: {
+          _action: string
+          _company: string
+          _detail: string
+          _module: string
+          _ok?: boolean
+          _severity?: string
+        }
+        Returns: {
+          action: string
+          actor: string | null
+          company_id: string
+          created_at: string
+          detail: string | null
+          id: string
+          module: string
+          ok: boolean
+          severity: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "governance_events"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      governance_restore_archive: {
+        Args: { _archive: string }
+        Returns: {
+          archived_at: string
+          archived_by: string | null
+          company_id: string
+          created_at: string
+          id: string
+          module: string
+          protected: boolean
+          reason: string | null
+          record_id: string
+          record_label: string
+          restored_at: string | null
+          restored_by: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "governance_archive_entries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      governance_validate_policy: {
+        Args: {
+          _auto_cleanup: boolean
+          _financial_protected: boolean
+          _legal_hold: boolean
+          _module: string
+          _retention: number
+          _unit: string
+        }
+        Returns: undefined
       }
       has_company_role: {
         Args: {
