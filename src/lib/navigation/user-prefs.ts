@@ -90,6 +90,73 @@ export function useRecent() {
   return { recent: items, push, clear };
 }
 
+// ---------- Most-Used (usage frequency) ----------
+export interface UsageEntry {
+  path: string;
+  label: string;
+  count: number;
+  lastAt: number;
+}
+
+export function useMostUsed(limit = 10) {
+  const items = useSyncExternalStore(
+    (cb) => subscribe(USAGE_KEY, cb),
+    () => readJSON<UsageEntry[]>(USAGE_KEY, []),
+    () => [],
+  );
+  const bump = useCallback((item: { path: string; label: string }) => {
+    const cur = readJSON<UsageEntry[]>(USAGE_KEY, []);
+    const idx = cur.findIndex((e) => e.path === item.path);
+    if (idx >= 0) {
+      cur[idx] = { ...cur[idx], label: item.label, count: cur[idx].count + 1, lastAt: Date.now() };
+    } else {
+      cur.push({ path: item.path, label: item.label, count: 1, lastAt: Date.now() });
+    }
+    // Cap the table so it never grows unbounded
+    const capped = cur.sort((a, b) => b.count - a.count).slice(0, 100);
+    writeJSON(USAGE_KEY, capped);
+  }, []);
+  const clear = useCallback(() => writeJSON(USAGE_KEY, []), []);
+  const top = [...items].sort((a, b) => b.count - a.count || b.lastAt - a.lastAt).slice(0, limit);
+  return { mostUsed: top, bump, clear };
+}
+
+// ---------- Sidebar (resizable + mode) ----------
+export type SidebarMode = "pinned" | "floating";
+
+export function useSidebarWidth(defaultWidth = 256) {
+  const width = useSyncExternalStore(
+    (cb) => subscribe(SIDEBAR_WIDTH_KEY, cb),
+    () => {
+      if (typeof window === "undefined") return defaultWidth;
+      const raw = localStorage.getItem(SIDEBAR_WIDTH_KEY);
+      const n = raw ? Number(raw) : defaultWidth;
+      return Number.isFinite(n) && n >= 200 && n <= 480 ? n : defaultWidth;
+    },
+    () => defaultWidth,
+  );
+  const setWidth = useCallback((w: number) => {
+    const clamped = Math.min(480, Math.max(200, Math.round(w)));
+    localStorage.setItem(SIDEBAR_WIDTH_KEY, String(clamped));
+    emit(SIDEBAR_WIDTH_KEY);
+  }, []);
+  return { width, setWidth };
+}
+
+export function useSidebarMode(): { mode: SidebarMode; setMode: (m: SidebarMode) => void } {
+  const mode = useSyncExternalStore(
+    (cb) => subscribe(SIDEBAR_MODE_KEY, cb),
+    () => (typeof window === "undefined" ? "pinned" : ((localStorage.getItem(SIDEBAR_MODE_KEY) as SidebarMode) || "pinned")),
+    () => "pinned" as SidebarMode,
+  );
+  const setMode = useCallback((m: SidebarMode) => {
+    localStorage.setItem(SIDEBAR_MODE_KEY, m);
+    emit(SIDEBAR_MODE_KEY);
+  }, []);
+  return { mode, setMode };
+}
+
+
 export type Theme = "light" | "dark";
 export type Density = "comfortable" | "compact";
 
