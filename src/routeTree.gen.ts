@@ -16,6 +16,7 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedTreasuryIndexRouteImport } from './routes/_authenticated/treasury/index'
 import { Route as AuthenticatedTradeIndexRouteImport } from './routes/_authenticated/trade/index'
+import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports/index'
 import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index'
 import { Route as AuthenticatedPricingIndexRouteImport } from './routes/_authenticated/pricing/index'
 import { Route as AuthenticatedPartnersIndexRouteImport } from './routes/_authenticated/partners/index'
@@ -40,6 +41,12 @@ import { Route as AuthenticatedTradeGoodsReceiptsRouteImport } from './routes/_a
 import { Route as AuthenticatedTradeDeliveryNotesRouteImport } from './routes/_authenticated/trade/delivery-notes'
 import { Route as AuthenticatedTradeDebitNotesRouteImport } from './routes/_authenticated/trade/debit-notes'
 import { Route as AuthenticatedTradeCreditNotesRouteImport } from './routes/_authenticated/trade/credit-notes'
+import { Route as AuthenticatedReportsTrialBalanceRouteImport } from './routes/_authenticated/reports/trial-balance'
+import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authenticated/reports/pnl'
+import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
+import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
+import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
+import { Route as AuthenticatedReportsAlertsRouteImport } from './routes/_authenticated/reports/alerts'
 import { Route as AuthenticatedProductsNewRouteImport } from './routes/_authenticated/products/new'
 import { Route as AuthenticatedProductsDashboardRouteImport } from './routes/_authenticated/products/dashboard'
 import { Route as AuthenticatedProductsBarcodesRouteImport } from './routes/_authenticated/products/barcodes'
@@ -178,6 +185,12 @@ const AuthenticatedTradeIndexRoute = AuthenticatedTradeIndexRouteImport.update({
   path: '/trade/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReportsIndexRoute =
+  AuthenticatedReportsIndexRouteImport.update({
+    id: '/reports/',
+    path: '/reports/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedProductsIndexRoute =
   AuthenticatedProductsIndexRouteImport.update({
     id: '/products/',
@@ -319,6 +332,41 @@ const AuthenticatedTradeCreditNotesRoute =
   AuthenticatedTradeCreditNotesRouteImport.update({
     id: '/trade/credit-notes',
     path: '/trade/credit-notes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsTrialBalanceRoute =
+  AuthenticatedReportsTrialBalanceRouteImport.update({
+    id: '/reports/trial-balance',
+    path: '/reports/trial-balance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsPnlRoute = AuthenticatedReportsPnlRouteImport.update({
+  id: '/reports/pnl',
+  path: '/reports/pnl',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReportsCfoDashboardRoute =
+  AuthenticatedReportsCfoDashboardRouteImport.update({
+    id: '/reports/cfo-dashboard',
+    path: '/reports/cfo-dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsCashFlowRoute =
+  AuthenticatedReportsCashFlowRouteImport.update({
+    id: '/reports/cash-flow',
+    path: '/reports/cash-flow',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsBalanceSheetRoute =
+  AuthenticatedReportsBalanceSheetRouteImport.update({
+    id: '/reports/balance-sheet',
+    path: '/reports/balance-sheet',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsAlertsRoute =
+  AuthenticatedReportsAlertsRouteImport.update({
+    id: '/reports/alerts',
+    path: '/reports/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProductsNewRoute =
@@ -999,6 +1047,12 @@ export interface FileRoutesByFullPath {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
+  '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
   '/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
@@ -1023,6 +1077,7 @@ export interface FileRoutesByFullPath {
   '/partners/': typeof AuthenticatedPartnersIndexRoute
   '/pricing/': typeof AuthenticatedPricingIndexRoute
   '/products/': typeof AuthenticatedProductsIndexRoute
+  '/reports/': typeof AuthenticatedReportsIndexRoute
   '/trade/': typeof AuthenticatedTradeIndexRoute
   '/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
@@ -1133,6 +1188,12 @@ export interface FileRoutesByTo {
   '/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/products/new': typeof AuthenticatedProductsNewRoute
+  '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
+  '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
   '/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
@@ -1157,6 +1218,7 @@ export interface FileRoutesByTo {
   '/partners': typeof AuthenticatedPartnersIndexRoute
   '/pricing': typeof AuthenticatedPricingIndexRoute
   '/products': typeof AuthenticatedProductsIndexRoute
+  '/reports': typeof AuthenticatedReportsIndexRoute
   '/trade': typeof AuthenticatedTradeIndexRoute
   '/treasury': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
@@ -1269,6 +1331,12 @@ export interface FileRoutesById {
   '/_authenticated/products/barcodes': typeof AuthenticatedProductsBarcodesRoute
   '/_authenticated/products/dashboard': typeof AuthenticatedProductsDashboardRoute
   '/_authenticated/products/new': typeof AuthenticatedProductsNewRoute
+  '/_authenticated/reports/alerts': typeof AuthenticatedReportsAlertsRoute
+  '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
+  '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
+  '/_authenticated/reports/pnl': typeof AuthenticatedReportsPnlRoute
+  '/_authenticated/reports/trial-balance': typeof AuthenticatedReportsTrialBalanceRoute
   '/_authenticated/trade/credit-notes': typeof AuthenticatedTradeCreditNotesRouteWithChildren
   '/_authenticated/trade/debit-notes': typeof AuthenticatedTradeDebitNotesRouteWithChildren
   '/_authenticated/trade/delivery-notes': typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
@@ -1293,6 +1361,7 @@ export interface FileRoutesById {
   '/_authenticated/partners/': typeof AuthenticatedPartnersIndexRoute
   '/_authenticated/pricing/': typeof AuthenticatedPricingIndexRoute
   '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
+  '/_authenticated/reports/': typeof AuthenticatedReportsIndexRoute
   '/_authenticated/trade/': typeof AuthenticatedTradeIndexRoute
   '/_authenticated/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
@@ -1405,6 +1474,12 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/reports/alerts'
+    | '/reports/balance-sheet'
+    | '/reports/cash-flow'
+    | '/reports/cfo-dashboard'
+    | '/reports/pnl'
+    | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
     | '/trade/delivery-notes'
@@ -1429,6 +1504,7 @@ export interface FileRouteTypes {
     | '/partners/'
     | '/pricing/'
     | '/products/'
+    | '/reports/'
     | '/trade/'
     | '/treasury/'
     | '/accounting/journal-entries/$id'
@@ -1539,6 +1615,12 @@ export interface FileRouteTypes {
     | '/products/barcodes'
     | '/products/dashboard'
     | '/products/new'
+    | '/reports/alerts'
+    | '/reports/balance-sheet'
+    | '/reports/cash-flow'
+    | '/reports/cfo-dashboard'
+    | '/reports/pnl'
+    | '/reports/trial-balance'
     | '/trade/credit-notes'
     | '/trade/debit-notes'
     | '/trade/delivery-notes'
@@ -1563,6 +1645,7 @@ export interface FileRouteTypes {
     | '/partners'
     | '/pricing'
     | '/products'
+    | '/reports'
     | '/trade'
     | '/treasury'
     | '/accounting/journal-entries/$id'
@@ -1674,6 +1757,12 @@ export interface FileRouteTypes {
     | '/_authenticated/products/barcodes'
     | '/_authenticated/products/dashboard'
     | '/_authenticated/products/new'
+    | '/_authenticated/reports/alerts'
+    | '/_authenticated/reports/balance-sheet'
+    | '/_authenticated/reports/cash-flow'
+    | '/_authenticated/reports/cfo-dashboard'
+    | '/_authenticated/reports/pnl'
+    | '/_authenticated/reports/trial-balance'
     | '/_authenticated/trade/credit-notes'
     | '/_authenticated/trade/debit-notes'
     | '/_authenticated/trade/delivery-notes'
@@ -1698,6 +1787,7 @@ export interface FileRouteTypes {
     | '/_authenticated/partners/'
     | '/_authenticated/pricing/'
     | '/_authenticated/products/'
+    | '/_authenticated/reports/'
     | '/_authenticated/trade/'
     | '/_authenticated/treasury/'
     | '/_authenticated/accounting/journal-entries/$id'
@@ -1797,6 +1887,13 @@ declare module '@tanstack/react-router' {
       path: '/trade'
       fullPath: '/trade/'
       preLoaderRoute: typeof AuthenticatedTradeIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/': {
+      id: '/_authenticated/reports/'
+      path: '/reports'
+      fullPath: '/reports/'
+      preLoaderRoute: typeof AuthenticatedReportsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products/': {
@@ -1965,6 +2062,48 @@ declare module '@tanstack/react-router' {
       path: '/trade/credit-notes'
       fullPath: '/trade/credit-notes'
       preLoaderRoute: typeof AuthenticatedTradeCreditNotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/trial-balance': {
+      id: '/_authenticated/reports/trial-balance'
+      path: '/reports/trial-balance'
+      fullPath: '/reports/trial-balance'
+      preLoaderRoute: typeof AuthenticatedReportsTrialBalanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/pnl': {
+      id: '/_authenticated/reports/pnl'
+      path: '/reports/pnl'
+      fullPath: '/reports/pnl'
+      preLoaderRoute: typeof AuthenticatedReportsPnlRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/cfo-dashboard': {
+      id: '/_authenticated/reports/cfo-dashboard'
+      path: '/reports/cfo-dashboard'
+      fullPath: '/reports/cfo-dashboard'
+      preLoaderRoute: typeof AuthenticatedReportsCfoDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/cash-flow': {
+      id: '/_authenticated/reports/cash-flow'
+      path: '/reports/cash-flow'
+      fullPath: '/reports/cash-flow'
+      preLoaderRoute: typeof AuthenticatedReportsCashFlowRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/balance-sheet': {
+      id: '/_authenticated/reports/balance-sheet'
+      path: '/reports/balance-sheet'
+      fullPath: '/reports/balance-sheet'
+      preLoaderRoute: typeof AuthenticatedReportsBalanceSheetRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/alerts': {
+      id: '/_authenticated/reports/alerts'
+      path: '/reports/alerts'
+      fullPath: '/reports/alerts'
+      preLoaderRoute: typeof AuthenticatedReportsAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products/new': {
@@ -3063,6 +3202,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProductsBarcodesRoute: typeof AuthenticatedProductsBarcodesRoute
   AuthenticatedProductsDashboardRoute: typeof AuthenticatedProductsDashboardRoute
   AuthenticatedProductsNewRoute: typeof AuthenticatedProductsNewRoute
+  AuthenticatedReportsAlertsRoute: typeof AuthenticatedReportsAlertsRoute
+  AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
+  AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
+  AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
+  AuthenticatedReportsPnlRoute: typeof AuthenticatedReportsPnlRoute
+  AuthenticatedReportsTrialBalanceRoute: typeof AuthenticatedReportsTrialBalanceRoute
   AuthenticatedTradeCreditNotesRoute: typeof AuthenticatedTradeCreditNotesRouteWithChildren
   AuthenticatedTradeDebitNotesRoute: typeof AuthenticatedTradeDebitNotesRouteWithChildren
   AuthenticatedTradeDeliveryNotesRoute: typeof AuthenticatedTradeDeliveryNotesRouteWithChildren
@@ -3087,6 +3232,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPartnersIndexRoute: typeof AuthenticatedPartnersIndexRoute
   AuthenticatedPricingIndexRoute: typeof AuthenticatedPricingIndexRoute
   AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
+  AuthenticatedReportsIndexRoute: typeof AuthenticatedReportsIndexRoute
   AuthenticatedTradeIndexRoute: typeof AuthenticatedTradeIndexRoute
   AuthenticatedTreasuryIndexRoute: typeof AuthenticatedTreasuryIndexRoute
   AuthenticatedInventoryTransactionsIdRoute: typeof AuthenticatedInventoryTransactionsIdRoute
@@ -3193,6 +3339,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProductsBarcodesRoute: AuthenticatedProductsBarcodesRoute,
   AuthenticatedProductsDashboardRoute: AuthenticatedProductsDashboardRoute,
   AuthenticatedProductsNewRoute: AuthenticatedProductsNewRoute,
+  AuthenticatedReportsAlertsRoute: AuthenticatedReportsAlertsRoute,
+  AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
+  AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
+  AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
+  AuthenticatedReportsPnlRoute: AuthenticatedReportsPnlRoute,
+  AuthenticatedReportsTrialBalanceRoute: AuthenticatedReportsTrialBalanceRoute,
   AuthenticatedTradeCreditNotesRoute:
     AuthenticatedTradeCreditNotesRouteWithChildren,
   AuthenticatedTradeDebitNotesRoute:
@@ -3232,6 +3384,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPartnersIndexRoute: AuthenticatedPartnersIndexRoute,
   AuthenticatedPricingIndexRoute: AuthenticatedPricingIndexRoute,
   AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
+  AuthenticatedReportsIndexRoute: AuthenticatedReportsIndexRoute,
   AuthenticatedTradeIndexRoute: AuthenticatedTradeIndexRoute,
   AuthenticatedTreasuryIndexRoute: AuthenticatedTreasuryIndexRoute,
   AuthenticatedInventoryTransactionsIdRoute:
@@ -3254,13 +3407,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
