@@ -27,6 +27,36 @@ export interface AdminSection {
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   {
+    slug: "data-governance",
+    emoji: "🛡️",
+    title: "Data Governance & Compliance",
+    tagline:
+      "Enterprise data governance — retention, archives, exports, quality, privacy and financial protection.",
+    groups: [
+      {
+        title: "Governance",
+        items: [
+          { label: "Governance Overview", to: "/administration/governance" },
+          { label: "Data Catalog", to: "/administration/governance" },
+          { label: "Retention Policies", to: "/administration/governance" },
+          { label: "Archive Management", to: "/administration/governance" },
+          { label: "Data Access Control", to: "/administration/governance" },
+        ],
+      },
+      {
+        title: "Compliance",
+        items: [
+          { label: "Export Management", to: "/administration/governance" },
+          { label: "Import Validation", to: "/administration/governance" },
+          { label: "Data Quality", to: "/administration/governance" },
+          { label: "Privacy Controls", to: "/administration/governance" },
+          { label: "Financial Protection", to: "/administration/governance" },
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "settings-center",
     emoji: "⚙️",
     title: "Settings Center",
