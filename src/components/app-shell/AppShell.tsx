@@ -15,20 +15,26 @@ import { QuickActionsMenu } from "./QuickActionsMenu";
 import { NotificationCenter } from "./NotificationCenter";
 import { UserMenu } from "./UserMenu";
 import { getModules } from "@/lib/navigation/registry";
-import { useRecent } from "@/lib/navigation/user-prefs";
+import { useRecent, useMostUsed } from "@/lib/navigation/user-prefs";
+import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
 
 const COLLAPSE_KEY = "hy_sidebar_collapsed";
 
 function usePathnameRecent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { push } = useRecent();
+  const { bump } = useMostUsed();
   useEffect(() => {
     const mod = getModules()
       .filter((m) => pathname === m.to || pathname.startsWith(m.to + "/"))
       .sort((a, b) => b.to.length - a.to.length)[0];
-    if (mod) push({ path: mod.to, label: mod.label, visitedAt: Date.now() });
-  }, [pathname, push]);
+    if (mod) {
+      push({ path: mod.to, label: mod.label, visitedAt: Date.now() });
+      bump({ path: mod.to, label: mod.label });
+    }
+  }, [pathname, push, bump]);
 }
+
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { companies, branches, companyId, branchId, setCompanyId, setBranchId, hasNoCompanies } =
