@@ -5,9 +5,10 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import {
   getJournal, submitJournal, approveJournal, rejectJournal,
-  cancelJournal, postJournal, reverseJournal,
+  cancelJournal, postJournal, reverseJournal, deleteJournal,
 } from "@/lib/accounting/journal-entries.functions";
 import { useActiveCompany, canWriteAccounting } from "@/lib/active-company";
+import { exportToExcel, exportToPdf, printTable, type ExportColumn } from "@/lib/export";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,8 +18,14 @@ import {
 import {
   Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Printer, FileSpreadsheet, FileText, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/journal-entries/$id")({
