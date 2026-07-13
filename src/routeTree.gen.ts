@@ -22,6 +22,7 @@ import { Route as AuthenticatedPricingIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedPartnersIndexRouteImport } from './routes/_authenticated/partners/index'
 import { Route as AuthenticatedMasterDataIndexRouteImport } from './routes/_authenticated/master-data/index'
 import { Route as AuthenticatedInventoryIndexRouteImport } from './routes/_authenticated/inventory/index'
+import { Route as AuthenticatedAdministrationIndexRouteImport } from './routes/_authenticated/administration/index'
 import { Route as AuthenticatedTreasuryTransfersRouteImport } from './routes/_authenticated/treasury/transfers'
 import { Route as AuthenticatedTreasurySessionsRouteImport } from './routes/_authenticated/treasury/sessions'
 import { Route as AuthenticatedTreasuryReceiptsRouteImport } from './routes/_authenticated/treasury/receipts'
@@ -111,6 +112,7 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
 import { Route as AuthenticatedAccountingSettingsRouteImport } from './routes/_authenticated/accounting/settings'
 import { Route as AuthenticatedAccountingRecurringJournalsRouteImport } from './routes/_authenticated/accounting/recurring-journals'
@@ -232,6 +234,12 @@ const AuthenticatedInventoryIndexRoute =
   AuthenticatedInventoryIndexRouteImport.update({
     id: '/inventory/',
     path: '/inventory/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdministrationIndexRoute =
+  AuthenticatedAdministrationIndexRouteImport.update({
+    id: '/administration/',
+    path: '/administration/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedTreasuryTransfersRoute =
@@ -764,6 +772,12 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationSectionRoute =
+  AuthenticatedAdministrationSectionRouteImport.update({
+    id: '/administration/$section',
+    path: '/administration/$section',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountingVoucherSeriesRoute =
   AuthenticatedAccountingVoucherSeriesRouteImport.update({
     id: '/accounting/voucher-series',
@@ -1087,6 +1101,7 @@ export interface FileRoutesByFullPath {
   '/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1176,6 +1191,7 @@ export interface FileRoutesByFullPath {
   '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/administration/': typeof AuthenticatedAdministrationIndexRoute
   '/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/partners/': typeof AuthenticatedPartnersIndexRoute
@@ -1241,6 +1257,7 @@ export interface FileRoutesByTo {
   '/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1330,6 +1347,7 @@ export interface FileRoutesByTo {
   '/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/administration': typeof AuthenticatedAdministrationIndexRoute
   '/inventory': typeof AuthenticatedInventoryIndexRoute
   '/master-data': typeof AuthenticatedMasterDataIndexRoute
   '/partners': typeof AuthenticatedPartnersIndexRoute
@@ -1397,6 +1415,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/recurring-journals': typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   '/_authenticated/accounting/settings': typeof AuthenticatedAccountingSettingsRoute
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
+  '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1486,6 +1505,7 @@ export interface FileRoutesById {
   '/_authenticated/treasury/receipts': typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   '/_authenticated/treasury/sessions': typeof AuthenticatedTreasurySessionsRoute
   '/_authenticated/treasury/transfers': typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  '/_authenticated/administration/': typeof AuthenticatedAdministrationIndexRoute
   '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
   '/_authenticated/master-data/': typeof AuthenticatedMasterDataIndexRoute
   '/_authenticated/partners/': typeof AuthenticatedPartnersIndexRoute
@@ -1553,6 +1573,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/administration/$section'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1642,6 +1663,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts'
     | '/treasury/sessions'
     | '/treasury/transfers'
+    | '/administration/'
     | '/inventory/'
     | '/master-data/'
     | '/partners/'
@@ -1707,6 +1729,7 @@ export interface FileRouteTypes {
     | '/accounting/recurring-journals'
     | '/accounting/settings'
     | '/accounting/voucher-series'
+    | '/administration/$section'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1796,6 +1819,7 @@ export interface FileRouteTypes {
     | '/treasury/receipts'
     | '/treasury/sessions'
     | '/treasury/transfers'
+    | '/administration'
     | '/inventory'
     | '/master-data'
     | '/partners'
@@ -1862,6 +1886,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/recurring-journals'
     | '/_authenticated/accounting/settings'
     | '/_authenticated/accounting/voucher-series'
+    | '/_authenticated/administration/$section'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -1951,6 +1976,7 @@ export interface FileRouteTypes {
     | '/_authenticated/treasury/receipts'
     | '/_authenticated/treasury/sessions'
     | '/_authenticated/treasury/transfers'
+    | '/_authenticated/administration/'
     | '/_authenticated/inventory/'
     | '/_authenticated/master-data/'
     | '/_authenticated/partners/'
@@ -2098,6 +2124,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory/'
       preLoaderRoute: typeof AuthenticatedInventoryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/': {
+      id: '/_authenticated/administration/'
+      path: '/administration'
+      fullPath: '/administration/'
+      preLoaderRoute: typeof AuthenticatedAdministrationIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/treasury/transfers': {
@@ -2721,6 +2754,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory/alerts'
       fullPath: '/inventory/alerts'
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/administration/$section': {
+      id: '/_authenticated/administration/$section'
+      path: '/administration/$section'
+      fullPath: '/administration/$section'
+      preLoaderRoute: typeof AuthenticatedAdministrationSectionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/accounting/voucher-series': {
@@ -3411,6 +3451,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingRecurringJournalsRoute: typeof AuthenticatedAccountingRecurringJournalsRouteWithChildren
   AuthenticatedAccountingSettingsRoute: typeof AuthenticatedAccountingSettingsRoute
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
+  AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3500,6 +3541,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTreasuryReceiptsRoute: typeof AuthenticatedTreasuryReceiptsRouteWithChildren
   AuthenticatedTreasurySessionsRoute: typeof AuthenticatedTreasurySessionsRoute
   AuthenticatedTreasuryTransfersRoute: typeof AuthenticatedTreasuryTransfersRouteWithChildren
+  AuthenticatedAdministrationIndexRoute: typeof AuthenticatedAdministrationIndexRoute
   AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
   AuthenticatedMasterDataIndexRoute: typeof AuthenticatedMasterDataIndexRoute
   AuthenticatedPartnersIndexRoute: typeof AuthenticatedPartnersIndexRoute
@@ -3538,6 +3580,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountingSettingsRoute: AuthenticatedAccountingSettingsRoute,
   AuthenticatedAccountingVoucherSeriesRoute:
     AuthenticatedAccountingVoucherSeriesRoute,
+  AuthenticatedAdministrationSectionRoute:
+    AuthenticatedAdministrationSectionRoute,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,
@@ -3672,6 +3716,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedTreasurySessionsRoute: AuthenticatedTreasurySessionsRoute,
   AuthenticatedTreasuryTransfersRoute:
     AuthenticatedTreasuryTransfersRouteWithChildren,
+  AuthenticatedAdministrationIndexRoute: AuthenticatedAdministrationIndexRoute,
   AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
   AuthenticatedMasterDataIndexRoute: AuthenticatedMasterDataIndexRoute,
   AuthenticatedPartnersIndexRoute: AuthenticatedPartnersIndexRoute,
