@@ -34,17 +34,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { companies, branches, companyId, branchId, setCompanyId, setBranchId, hasNoCompanies } =
     useActiveCompany();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(COLLAPSE_KEY) === "1";
-  });
+  const [collapsed, setCollapsed] = useState<boolean>(false);
+  const [hydrated, setHydrated] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   usePathnameRecent();
 
   useEffect(() => {
-    localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
-  }, [collapsed]);
+    setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+  }, [collapsed, hydrated]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
