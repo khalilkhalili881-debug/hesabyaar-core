@@ -28,6 +28,9 @@ export function exportToCsv<T>(filename: string, columns: ExportColumn<T>[], row
   const a = document.createElement("a");
   a.href = url; a.download = `${filename}.csv`; a.click();
   URL.revokeObjectURL(url);
+}
+
+
 
 export function exportToPdf<T>(title: string, columns: ExportColumn<T>[], rows: T[]) {
   const doc = new jsPDF();
