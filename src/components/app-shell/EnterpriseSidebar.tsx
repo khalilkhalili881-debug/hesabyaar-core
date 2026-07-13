@@ -186,6 +186,7 @@ function NavLink({
   indent,
   badge,
   featureFlag,
+  dynamicBadge,
 }: {
   to: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -196,14 +197,16 @@ function NavLink({
   indent?: boolean;
   badge?: string;
   featureFlag?: string;
+  dynamicBadge?: { count: number; tone: StatusTone } | null;
 }) {
+  const dynCls = dynamicBadge ? toneClasses(dynamicBadge.tone) : null;
   return (
     <Link
       to={to}
       onClick={onNav}
-      title={label}
+      title={dynamicBadge ? `${label} — ${dynamicBadge.count}` : label}
       className={cn(
-        "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
+        "relative flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
         indent && !collapsed && "pl-7",
         collapsed && "justify-center px-2",
         active
@@ -212,9 +215,20 @@ function NavLink({
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
+      {collapsed && dynCls && (
+        <span className={cn("absolute right-1 top-1 h-2 w-2 rounded-full ring-2 ring-background", dynCls.dot)} aria-hidden />
+      )}
       {!collapsed && (
         <>
           <span className="flex-1 truncate">{label}</span>
+          {dynCls && (
+            <span
+              className={cn("inline-flex h-4 min-w-4 items-center justify-center rounded-full border px-1 text-[9px] font-semibold tabular-nums", dynCls.badge)}
+              aria-label={`${dynamicBadge!.count} pending`}
+            >
+              {dynamicBadge!.count > 9 ? "9+" : dynamicBadge!.count}
+            </span>
+          )}
           {badge && (
             <Badge variant="secondary" className="h-4 px-1 text-[10px]">
               {badge}
