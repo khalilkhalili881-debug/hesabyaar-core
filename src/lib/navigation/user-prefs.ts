@@ -2,10 +2,14 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 const FAV_KEY = "hy_favorites";
 const RECENT_KEY = "hy_recent";
+const USAGE_KEY = "hy_usage";
+const SIDEBAR_WIDTH_KEY = "hy_sidebar_width";
+const SIDEBAR_MODE_KEY = "hy_sidebar_mode";
 const THEME_KEY = "hy_theme";
 const DENSITY_KEY = "hy_density";
 const LOCALE_KEY = "hy_locale";
 const MAX_RECENT = 15;
+
 
 type Listener = () => void;
 const listeners = new Map<string, Set<Listener>>();
