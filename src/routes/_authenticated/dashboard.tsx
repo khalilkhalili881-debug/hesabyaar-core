@@ -16,6 +16,8 @@ import {
   ShoppingBag, Package, AlertTriangle, BookOpen, Users, FilePlus,
   ArrowRight, LayoutDashboard, BarChart3, Coins,
 } from "lucide-react";
+import { PersonalizationPanel } from "@/components/app-shell/PersonalizationPanel";
+
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
