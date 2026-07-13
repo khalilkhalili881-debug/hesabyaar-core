@@ -56,10 +56,11 @@ function ApprovalDetail() {
   }
 
   const canAct = perms.approve && (req.status === "pending" || req.status === "under-review");
+  const reqId = req.id;
 
   function act(action: ApprovalActionKind) {
     performAction({
-      requestId: req.id,
+      requestId: reqId,
       actor: role ?? "self",
       action,
       comment: comment.trim() || undefined,
