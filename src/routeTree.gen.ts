@@ -112,6 +112,7 @@ import { Route as AuthenticatedInventorySerialsRouteImport } from './routes/_aut
 import { Route as AuthenticatedInventoryCountsRouteImport } from './routes/_authenticated/inventory/counts'
 import { Route as AuthenticatedInventoryBatchesRouteImport } from './routes/_authenticated/inventory/batches'
 import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_authenticated/inventory/alerts'
+import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationSectionRouteImport } from './routes/_authenticated/administration/$section'
 import { Route as AuthenticatedAccountingVoucherSeriesRouteImport } from './routes/_authenticated/accounting/voucher-series'
@@ -161,6 +162,7 @@ import { Route as AuthenticatedTradeCreditNotesIdRouteImport } from './routes/_a
 import { Route as AuthenticatedPricingPriceListsIdRouteImport } from './routes/_authenticated/pricing/price-lists.$id'
 import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
 import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
+import { Route as AuthenticatedAdministrationOfflineQueueNewRouteImport } from './routes/_authenticated/administration/offline-queue.new'
 import { Route as AuthenticatedAccountingRecurringJournalsNewRouteImport } from './routes/_authenticated/accounting/recurring-journals.new'
 import { Route as AuthenticatedAccountingRecurringJournalsIdRouteImport } from './routes/_authenticated/accounting/recurring-journals.$id'
 import { Route as AuthenticatedAccountingJournalEntriesNewRouteImport } from './routes/_authenticated/accounting/journal-entries.new'
@@ -773,6 +775,12 @@ const AuthenticatedInventoryAlertsRoute =
     path: '/inventory/alerts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationOfflineQueueRoute =
+  AuthenticatedAdministrationOfflineQueueRouteImport.update({
+    id: '/administration/offline-queue',
+    path: '/administration/offline-queue',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationOfflineRoute =
   AuthenticatedAdministrationOfflineRouteImport.update({
     id: '/administration/offline',
@@ -1067,6 +1075,12 @@ const AuthenticatedInventoryTransactionsIdRoute =
     path: '/inventory/transactions/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationOfflineQueueNewRoute =
+  AuthenticatedAdministrationOfflineQueueNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedAdministrationOfflineQueueRoute,
+  } as any)
 const AuthenticatedAccountingRecurringJournalsNewRoute =
   AuthenticatedAccountingRecurringJournalsNewRouteImport.update({
     id: '/new',
@@ -1110,6 +1124,7 @@ export interface FileRoutesByFullPath {
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
+  '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1212,6 +1227,7 @@ export interface FileRoutesByFullPath {
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
+  '/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1267,6 +1283,7 @@ export interface FileRoutesByTo {
   '/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
+  '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1369,6 +1386,7 @@ export interface FileRoutesByTo {
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
+  '/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1426,6 +1444,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/voucher-series': typeof AuthenticatedAccountingVoucherSeriesRoute
   '/_authenticated/administration/$section': typeof AuthenticatedAdministrationSectionRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
+  '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   '/_authenticated/inventory/alerts': typeof AuthenticatedInventoryAlertsRoute
   '/_authenticated/inventory/batches': typeof AuthenticatedInventoryBatchesRoute
   '/_authenticated/inventory/counts': typeof AuthenticatedInventoryCountsRoute
@@ -1528,6 +1547,7 @@ export interface FileRoutesById {
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
   '/_authenticated/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/_authenticated/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
+  '/_authenticated/administration/offline-queue/new': typeof AuthenticatedAdministrationOfflineQueueNewRoute
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
   '/_authenticated/pricing/price-lists/$id': typeof AuthenticatedPricingPriceListsIdRoute
@@ -1585,6 +1605,7 @@ export interface FileRouteTypes {
     | '/accounting/voucher-series'
     | '/administration/$section'
     | '/administration/offline'
+    | '/administration/offline-queue'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1687,6 +1708,7 @@ export interface FileRouteTypes {
     | '/accounting/journal-entries/new'
     | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
+    | '/administration/offline-queue/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
@@ -1742,6 +1764,7 @@ export interface FileRouteTypes {
     | '/accounting/voucher-series'
     | '/administration/$section'
     | '/administration/offline'
+    | '/administration/offline-queue'
     | '/inventory/alerts'
     | '/inventory/batches'
     | '/inventory/counts'
@@ -1844,6 +1867,7 @@ export interface FileRouteTypes {
     | '/accounting/journal-entries/new'
     | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
+    | '/administration/offline-queue/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
     | '/pricing/price-lists/$id'
@@ -1900,6 +1924,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/voucher-series'
     | '/_authenticated/administration/$section'
     | '/_authenticated/administration/offline'
+    | '/_authenticated/administration/offline-queue'
     | '/_authenticated/inventory/alerts'
     | '/_authenticated/inventory/batches'
     | '/_authenticated/inventory/counts'
@@ -2002,6 +2027,7 @@ export interface FileRouteTypes {
     | '/_authenticated/accounting/journal-entries/new'
     | '/_authenticated/accounting/recurring-journals/$id'
     | '/_authenticated/accounting/recurring-journals/new'
+    | '/_authenticated/administration/offline-queue/new'
     | '/_authenticated/inventory/transactions/$id'
     | '/_authenticated/inventory/transactions/new'
     | '/_authenticated/pricing/price-lists/$id'
@@ -2769,6 +2795,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryAlertsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/offline-queue': {
+      id: '/_authenticated/administration/offline-queue'
+      path: '/administration/offline-queue'
+      fullPath: '/administration/offline-queue'
+      preLoaderRoute: typeof AuthenticatedAdministrationOfflineQueueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/offline': {
       id: '/_authenticated/administration/offline'
       path: '/administration/offline'
@@ -3112,6 +3145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInventoryTransactionsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/offline-queue/new': {
+      id: '/_authenticated/administration/offline-queue/new'
+      path: '/new'
+      fullPath: '/administration/offline-queue/new'
+      preLoaderRoute: typeof AuthenticatedAdministrationOfflineQueueNewRouteImport
+      parentRoute: typeof AuthenticatedAdministrationOfflineQueueRoute
+    }
     '/_authenticated/accounting/recurring-journals/new': {
       id: '/_authenticated/accounting/recurring-journals/new'
       path: '/new'
@@ -3177,6 +3217,21 @@ const AuthenticatedAccountingRecurringJournalsRouteChildren: AuthenticatedAccoun
 const AuthenticatedAccountingRecurringJournalsRouteWithChildren =
   AuthenticatedAccountingRecurringJournalsRoute._addFileChildren(
     AuthenticatedAccountingRecurringJournalsRouteChildren,
+  )
+
+interface AuthenticatedAdministrationOfflineQueueRouteChildren {
+  AuthenticatedAdministrationOfflineQueueNewRoute: typeof AuthenticatedAdministrationOfflineQueueNewRoute
+}
+
+const AuthenticatedAdministrationOfflineQueueRouteChildren: AuthenticatedAdministrationOfflineQueueRouteChildren =
+  {
+    AuthenticatedAdministrationOfflineQueueNewRoute:
+      AuthenticatedAdministrationOfflineQueueNewRoute,
+  }
+
+const AuthenticatedAdministrationOfflineQueueRouteWithChildren =
+  AuthenticatedAdministrationOfflineQueueRoute._addFileChildren(
+    AuthenticatedAdministrationOfflineQueueRouteChildren,
   )
 
 interface AuthenticatedTradeCreditNotesRouteChildren {
@@ -3473,6 +3528,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountingVoucherSeriesRoute: typeof AuthenticatedAccountingVoucherSeriesRoute
   AuthenticatedAdministrationSectionRoute: typeof AuthenticatedAdministrationSectionRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
+  AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
   AuthenticatedInventoryBatchesRoute: typeof AuthenticatedInventoryBatchesRoute
   AuthenticatedInventoryCountsRoute: typeof AuthenticatedInventoryCountsRoute
@@ -3605,6 +3661,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationSectionRoute,
   AuthenticatedAdministrationOfflineRoute:
     AuthenticatedAdministrationOfflineRoute,
+  AuthenticatedAdministrationOfflineQueueRoute:
+    AuthenticatedAdministrationOfflineQueueRouteWithChildren,
   AuthenticatedInventoryAlertsRoute: AuthenticatedInventoryAlertsRoute,
   AuthenticatedInventoryBatchesRoute: AuthenticatedInventoryBatchesRoute,
   AuthenticatedInventoryCountsRoute: AuthenticatedInventoryCountsRoute,
