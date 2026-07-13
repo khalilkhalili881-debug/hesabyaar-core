@@ -580,6 +580,32 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "offline-queue",
+    emoji: "📥",
+    title: "Offline Transaction Queue",
+    tagline: "Business transactions captured locally and queued for synchronization.",
+    groups: [
+      {
+        title: "Queue",
+        items: [
+          { label: "View queue", to: "/administration/offline-queue" },
+          { label: "New offline transaction", to: "/administration/offline-queue/new" },
+        ],
+      },
+      {
+        title: "Supported transactions",
+        items: [
+          { label: "Sales Invoice (offline)", to: "/administration/offline-queue/new" },
+          { label: "Purchase Invoice (offline)", to: "/administration/offline-queue/new" },
+          { label: "Customer / Supplier Payment", to: "/administration/offline-queue/new" },
+          { label: "Cash Receipt", to: "/administration/offline-queue/new" },
+          { label: "Stock Movement / Transfer / Adjustment", to: "/administration/offline-queue/new" },
+          { label: "Customer / Supplier upsert", to: "/administration/offline-queue/new" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -589,7 +615,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.8.1 — Offline-First Foundation", status: "read-only" },
+          { label: "Version 1.8.2 — Offline Transaction Engine", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
