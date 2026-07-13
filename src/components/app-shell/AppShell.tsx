@@ -14,6 +14,7 @@ import { AutoBreadcrumbs } from "./AutoBreadcrumbs";
 import { QuickActionsMenu } from "./QuickActionsMenu";
 import { NotificationCenter } from "./NotificationCenter";
 import { UserMenu } from "./UserMenu";
+import { StatusBadgeBar } from "./StatusBadgeBar";
 import { getModules } from "@/lib/navigation/registry";
 import { useRecent, useMostUsed } from "@/lib/navigation/user-prefs";
 import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
