@@ -139,6 +139,7 @@ import { Route as AuthenticatedPricingPriceListsIdRouteImport } from './routes/_
 import { Route as AuthenticatedInventoryTransactionsNewRouteImport } from './routes/_authenticated/inventory/transactions.new'
 import { Route as AuthenticatedInventoryTransactionsIdRouteImport } from './routes/_authenticated/inventory/transactions.$id'
 import { Route as AuthenticatedAccountingRecurringJournalsNewRouteImport } from './routes/_authenticated/accounting/recurring-journals.new'
+import { Route as AuthenticatedAccountingRecurringJournalsIdRouteImport } from './routes/_authenticated/accounting/recurring-journals.$id'
 import { Route as AuthenticatedAccountingJournalEntriesNewRouteImport } from './routes/_authenticated/accounting/journal-entries.new'
 import { Route as AuthenticatedAccountingJournalEntriesIdRouteImport } from './routes/_authenticated/accounting/journal-entries.$id'
 
@@ -912,6 +913,12 @@ const AuthenticatedAccountingRecurringJournalsNewRoute =
     path: '/new',
     getParentRoute: () => AuthenticatedAccountingRecurringJournalsRoute,
   } as any)
+const AuthenticatedAccountingRecurringJournalsIdRoute =
+  AuthenticatedAccountingRecurringJournalsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAccountingRecurringJournalsRoute,
+  } as any)
 const AuthenticatedAccountingJournalEntriesNewRoute =
   AuthenticatedAccountingJournalEntriesNewRouteImport.update({
     id: '/new',
@@ -1020,6 +1027,7 @@ export interface FileRoutesByFullPath {
   '/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
@@ -1153,6 +1161,7 @@ export interface FileRoutesByTo {
   '/treasury': typeof AuthenticatedTreasuryIndexRoute
   '/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
@@ -1288,6 +1297,7 @@ export interface FileRoutesById {
   '/_authenticated/treasury/': typeof AuthenticatedTreasuryIndexRoute
   '/_authenticated/accounting/journal-entries/$id': typeof AuthenticatedAccountingJournalEntriesIdRoute
   '/_authenticated/accounting/journal-entries/new': typeof AuthenticatedAccountingJournalEntriesNewRoute
+  '/_authenticated/accounting/recurring-journals/$id': typeof AuthenticatedAccountingRecurringJournalsIdRoute
   '/_authenticated/accounting/recurring-journals/new': typeof AuthenticatedAccountingRecurringJournalsNewRoute
   '/_authenticated/inventory/transactions/$id': typeof AuthenticatedInventoryTransactionsIdRoute
   '/_authenticated/inventory/transactions/new': typeof AuthenticatedInventoryTransactionsNewRoute
@@ -1423,6 +1433,7 @@ export interface FileRouteTypes {
     | '/treasury/'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
+    | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
@@ -1556,6 +1567,7 @@ export interface FileRouteTypes {
     | '/treasury'
     | '/accounting/journal-entries/$id'
     | '/accounting/journal-entries/new'
+    | '/accounting/recurring-journals/$id'
     | '/accounting/recurring-journals/new'
     | '/inventory/transactions/$id'
     | '/inventory/transactions/new'
@@ -1690,6 +1702,7 @@ export interface FileRouteTypes {
     | '/_authenticated/treasury/'
     | '/_authenticated/accounting/journal-entries/$id'
     | '/_authenticated/accounting/journal-entries/new'
+    | '/_authenticated/accounting/recurring-journals/$id'
     | '/_authenticated/accounting/recurring-journals/new'
     | '/_authenticated/inventory/transactions/$id'
     | '/_authenticated/inventory/transactions/new'
@@ -2647,6 +2660,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountingRecurringJournalsNewRouteImport
       parentRoute: typeof AuthenticatedAccountingRecurringJournalsRoute
     }
+    '/_authenticated/accounting/recurring-journals/$id': {
+      id: '/_authenticated/accounting/recurring-journals/$id'
+      path: '/$id'
+      fullPath: '/accounting/recurring-journals/$id'
+      preLoaderRoute: typeof AuthenticatedAccountingRecurringJournalsIdRouteImport
+      parentRoute: typeof AuthenticatedAccountingRecurringJournalsRoute
+    }
     '/_authenticated/accounting/journal-entries/new': {
       id: '/_authenticated/accounting/journal-entries/new'
       path: '/new'
@@ -2683,11 +2703,14 @@ const AuthenticatedAccountingJournalEntriesRouteWithChildren =
   )
 
 interface AuthenticatedAccountingRecurringJournalsRouteChildren {
+  AuthenticatedAccountingRecurringJournalsIdRoute: typeof AuthenticatedAccountingRecurringJournalsIdRoute
   AuthenticatedAccountingRecurringJournalsNewRoute: typeof AuthenticatedAccountingRecurringJournalsNewRoute
 }
 
 const AuthenticatedAccountingRecurringJournalsRouteChildren: AuthenticatedAccountingRecurringJournalsRouteChildren =
   {
+    AuthenticatedAccountingRecurringJournalsIdRoute:
+      AuthenticatedAccountingRecurringJournalsIdRoute,
     AuthenticatedAccountingRecurringJournalsNewRoute:
       AuthenticatedAccountingRecurringJournalsNewRoute,
   }
