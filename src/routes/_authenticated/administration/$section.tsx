@@ -59,7 +59,15 @@ const STATUS_META: Record<
 };
 
 function AdministrationSection() {
-  const { section } = Route.useLoaderData();
+  const { section: slug } = Route.useParams();
+  const section = findAdminSection(slug);
+  if (!section) {
+    return (
+      <PageContainer>
+        <PageHeader title="Section not found" />
+      </PageContainer>
+    );
+  }
 
   return (
     <PageContainer>
