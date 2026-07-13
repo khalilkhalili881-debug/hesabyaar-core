@@ -47,6 +47,7 @@ import { Route as AuthenticatedReportsPnlRouteImport } from './routes/_authentic
 import { Route as AuthenticatedReportsLedgerRouteImport } from './routes/_authenticated/reports/ledger'
 import { Route as AuthenticatedReportsCfoDashboardRouteImport } from './routes/_authenticated/reports/cfo-dashboard'
 import { Route as AuthenticatedReportsCashFlowRouteImport } from './routes/_authenticated/reports/cash-flow'
+import { Route as AuthenticatedReportsBudgetVsActualRouteImport } from './routes/_authenticated/reports/budget-vs-actual'
 import { Route as AuthenticatedReportsBalanceSheetRouteImport } from './routes/_authenticated/reports/balance-sheet'
 import { Route as AuthenticatedReportsAnalyticsRouteImport } from './routes/_authenticated/reports/analytics'
 import { Route as AuthenticatedReportsAlertsRouteImport } from './routes/_authenticated/reports/alerts'
@@ -371,6 +372,12 @@ const AuthenticatedReportsCashFlowRoute =
   AuthenticatedReportsCashFlowRouteImport.update({
     id: '/reports/cash-flow',
     path: '/reports/cash-flow',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsBudgetVsActualRoute =
+  AuthenticatedReportsBudgetVsActualRouteImport.update({
+    id: '/reports/budget-vs-actual',
+    path: '/reports/budget-vs-actual',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedReportsBalanceSheetRoute =
@@ -1079,6 +1086,7 @@ export interface FileRoutesByFullPath {
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
@@ -1224,6 +1232,7 @@ export interface FileRoutesByTo {
   '/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/reports/ledger': typeof AuthenticatedReportsLedgerRoute
@@ -1371,6 +1380,7 @@ export interface FileRoutesById {
   '/_authenticated/reports/alerts': typeof AuthenticatedReportsAlertsRoute
   '/_authenticated/reports/analytics': typeof AuthenticatedReportsAnalyticsRoute
   '/_authenticated/reports/balance-sheet': typeof AuthenticatedReportsBalanceSheetRoute
+  '/_authenticated/reports/budget-vs-actual': typeof AuthenticatedReportsBudgetVsActualRoute
   '/_authenticated/reports/cash-flow': typeof AuthenticatedReportsCashFlowRoute
   '/_authenticated/reports/cfo-dashboard': typeof AuthenticatedReportsCfoDashboardRoute
   '/_authenticated/reports/ledger': typeof AuthenticatedReportsLedgerRoute
@@ -1518,6 +1528,7 @@ export interface FileRouteTypes {
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
+    | '/reports/budget-vs-actual'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
     | '/reports/ledger'
@@ -1663,6 +1674,7 @@ export interface FileRouteTypes {
     | '/reports/alerts'
     | '/reports/analytics'
     | '/reports/balance-sheet'
+    | '/reports/budget-vs-actual'
     | '/reports/cash-flow'
     | '/reports/cfo-dashboard'
     | '/reports/ledger'
@@ -1809,6 +1821,7 @@ export interface FileRouteTypes {
     | '/_authenticated/reports/alerts'
     | '/_authenticated/reports/analytics'
     | '/_authenticated/reports/balance-sheet'
+    | '/_authenticated/reports/budget-vs-actual'
     | '/_authenticated/reports/cash-flow'
     | '/_authenticated/reports/cfo-dashboard'
     | '/_authenticated/reports/ledger'
@@ -2156,6 +2169,13 @@ declare module '@tanstack/react-router' {
       path: '/reports/cash-flow'
       fullPath: '/reports/cash-flow'
       preLoaderRoute: typeof AuthenticatedReportsCashFlowRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/budget-vs-actual': {
+      id: '/_authenticated/reports/budget-vs-actual'
+      path: '/reports/budget-vs-actual'
+      fullPath: '/reports/budget-vs-actual'
+      preLoaderRoute: typeof AuthenticatedReportsBudgetVsActualRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports/balance-sheet': {
@@ -3286,6 +3306,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReportsAlertsRoute: typeof AuthenticatedReportsAlertsRoute
   AuthenticatedReportsAnalyticsRoute: typeof AuthenticatedReportsAnalyticsRoute
   AuthenticatedReportsBalanceSheetRoute: typeof AuthenticatedReportsBalanceSheetRoute
+  AuthenticatedReportsBudgetVsActualRoute: typeof AuthenticatedReportsBudgetVsActualRoute
   AuthenticatedReportsCashFlowRoute: typeof AuthenticatedReportsCashFlowRoute
   AuthenticatedReportsCfoDashboardRoute: typeof AuthenticatedReportsCfoDashboardRoute
   AuthenticatedReportsLedgerRoute: typeof AuthenticatedReportsLedgerRoute
@@ -3427,6 +3448,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReportsAlertsRoute: AuthenticatedReportsAlertsRoute,
   AuthenticatedReportsAnalyticsRoute: AuthenticatedReportsAnalyticsRoute,
   AuthenticatedReportsBalanceSheetRoute: AuthenticatedReportsBalanceSheetRoute,
+  AuthenticatedReportsBudgetVsActualRoute:
+    AuthenticatedReportsBudgetVsActualRoute,
   AuthenticatedReportsCashFlowRoute: AuthenticatedReportsCashFlowRoute,
   AuthenticatedReportsCfoDashboardRoute: AuthenticatedReportsCfoDashboardRoute,
   AuthenticatedReportsLedgerRoute: AuthenticatedReportsLedgerRoute,
