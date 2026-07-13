@@ -67,10 +67,12 @@ function scheduleDueDays(prefs: ReturnType<typeof loadBackupPreferences>, lastAt
   const freq = prefs.schedule.frequency;
   if (freq === "off") return null;
   if (!lastAt) return -1;
-  const days = { daily: 1, weekly: 7, monthly: 30, custom: prefs.schedule.everyDays ?? 7 }[freq] ?? 7;
+  const days: Record<string, number> = { daily: 1, weekly: 7, monthly: 30, custom: 7 };
+  const window = days[freq] ?? 7;
   const elapsed = (Date.now() - new Date(lastAt).getTime()) / (24 * 60 * 60 * 1000);
-  return Math.round(days - elapsed);
+  return Math.round(window - elapsed);
 }
+
 
 export function useEnterpriseStatus(): EnterpriseStatus {
   const { companyId } = useActiveCompany();
