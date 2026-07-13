@@ -554,6 +554,32 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     ],
   },
   {
+    slug: "offline",
+    emoji: "📴",
+    title: "Offline Settings",
+    tagline: "Local storage, cache management, connectivity status and offline-first preferences.",
+    groups: [
+      {
+        title: "Offline Mode",
+        items: [
+          { label: "Enable Offline Mode", to: "/administration/offline" },
+          { label: "Automatic Synchronization", to: "/administration/offline" },
+          { label: "Offline Data Retention", to: "/administration/offline" },
+          { label: "Local Encryption (preview)", to: "/administration/offline" },
+        ],
+      },
+      {
+        title: "Local Storage",
+        items: [
+          { label: "Local Storage Status", to: "/administration/offline" },
+          { label: "Cache Management", to: "/administration/offline" },
+          { label: "Storage Usage", to: "/administration/offline" },
+          { label: "Last Sync Information", to: "/administration/offline" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "about",
     emoji: "ℹ️",
     title: "About HesabYaar",
@@ -563,7 +589,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         title: "Product",
         items: [
           { label: "HesabYaar ERP", status: "read-only" },
-          { label: "Version 1.7.2 — Enterprise Administration Center", status: "read-only" },
+          { label: "Version 1.8.1 — Offline-First Foundation", status: "read-only" },
           { label: "Core Platform v1.0.0 (Certified)", status: "read-only" },
         ],
       },
