@@ -209,6 +209,8 @@ const modules: NavModule[] = [
   // ==================================================================
   // 8. ADMINISTRATION  (Master Data + Pricing/Tax + System)
   // ==================================================================
+  // -- Administration Center (v1.7.2)
+  { id: "adm-center", label: "Administration Center",     to: "/administration", icon: Settings, categoryId: "administration", subcategory: "Company", order: 0, roles: ["owner", "admin"], keywords: ["admin", "settings", "system", "governance"] },
   // -- Company & system
   { id: "adm-onb",    label: "Onboarding / Company Setup", to: "/onboarding",   icon: Building, categoryId: "administration", subcategory: "Company", order: 1, roles: ["owner", "admin"] },
   { id: "adm-md-hub", label: "Master Data Hub",            to: "/master-data",  icon: Database, categoryId: "administration", subcategory: "Company", order: 2 },
