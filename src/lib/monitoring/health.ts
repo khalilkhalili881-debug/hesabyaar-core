@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getModules, getCategories } from "@/lib/navigation/registry";
 import { backupEngine } from "@/lib/offline/backup";
 import { offlineTxnQueue } from "@/lib/offline/txn-queue";
-import { fileStore } from "@/lib/offline/file-storage";
+import { listFiles } from "@/lib/offline/file-storage";
 import { currentLicense, validate } from "@/lib/license/engine";
 
 export type CheckStatus = "pass" | "warn" | "fail" | "skipped";
