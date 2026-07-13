@@ -123,6 +123,13 @@ const modules: NavModule[] = [
     quickActions: [{ id: "qa-new-partner", label: "Add Customer / Supplier", to: "/partners/new", icon: UserPlus }],
   },
   { id: "sales-part-dash", label: "Partner Dashboard", to: "/partners/dashboard", icon: LayoutDashboard, categoryId: "sales", subcategory: "Customers", order: 2 },
+  {
+    id: "sales-cust", label: "Customers", to: "/sales/customers", icon: Users,
+    categoryId: "sales", subcategory: "Customers", order: 3,
+    keywords: ["customer", "receivable", "AR", "statement", "aging"],
+    quickActions: [{ id: "qa-new-cust", label: "New Customer", to: "/partners/new", icon: UserPlus }],
+  },
+
 
   { id: "sales-hub", label: "Sales Hub", to: "/trade", icon: FileText, categoryId: "sales", subcategory: "Sales Documents", order: 10 },
   { id: "sales-quo", label: "Quotations",     to: "/trade/quotations",     icon: FileText, categoryId: "sales", subcategory: "Sales Documents", order: 11, quickActions: [{ id: "qa-quo", label: "New Quotation", to: "/trade/quotations/new", icon: FilePlus }] },
