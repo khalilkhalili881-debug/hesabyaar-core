@@ -67,6 +67,6 @@ function getServerSnapshot() {
 }
 
 export function useAnnouncements(now = Date.now()) {
-  const items = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return items.filter((a) => a.startAt <= now && (a.endAt == null || a.endAt >= now));
 }
