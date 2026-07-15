@@ -1,6 +1,16 @@
 import { useMemo } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { getVisibleModulesByCategory } from "@/lib/navigation/registry";
+import { getVisibleModulesByCategory, type NavModule } from "@/lib/navigation/registry";
+
+function groupBySubcategory(modules: NavModule[]): { subcategory: string | undefined; items: NavModule[] }[] {
+  const map = new Map<string | undefined, NavModule[]>();
+  for (const m of modules) {
+    const key = m.subcategory;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(m);
+  }
+  return Array.from(map.entries()).map(([subcategory, items]) => ({ subcategory, items }));
+}
 import { useActiveCompany } from "@/lib/active-company";
 import { useFavorites, useRecent } from "@/lib/navigation/user-prefs";
 import { useEnterpriseStatus, toneClasses, type StatusTone } from "@/lib/status/enterprise-status";
@@ -123,37 +133,46 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
                   )}
                 </CollapsibleTrigger>
                 <CollapsibleContent className="mt-0.5 space-y-0.5">
-                  {modules.map((m) => (
-                    <div key={m.id} className="group relative flex items-center">
-                      <NavLink
-                        to={m.to}
-                        icon={m.icon}
-                        label={m.label}
-                        badge={m.badge}
-                        featureFlag={m.featureFlag}
-                        dynamicBadge={dynamicBadgeFor(m.to)}
-                        active={isActive(m.to)}
-                        onNav={onNav}
-                        collapsed={collapsed}
-                        indent
-                      />
-                      {!collapsed && (
-                        <button
-                          type="button"
-                          aria-label={isFavorite(m.to) ? "Remove favorite" : "Add favorite"}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            toggle(m.to);
-                          }}
-                          className={cn(
-                            "absolute right-1 top-1/2 -translate-y-1/2 rounded p-1 opacity-0 transition-opacity hover:bg-background group-hover:opacity-100",
-                            isFavorite(m.to) && "opacity-100",
-                          )}
-                        >
-                          <Star className={cn("h-3 w-3", isFavorite(m.to) ? "fill-primary text-primary" : "text-muted-foreground")} />
-                        </button>
+                  {groupBySubcategory(modules).map(({ subcategory, items }) => (
+                    <div key={subcategory ?? "_"} className="space-y-0.5">
+                      {!collapsed && subcategory && (
+                        <div className="mt-1 px-2 pt-1 pb-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                          {subcategory}
+                        </div>
                       )}
+                      {items.map((m) => (
+                        <div key={m.id} className="group relative flex items-center">
+                          <NavLink
+                            to={m.to}
+                            icon={m.icon}
+                            label={m.label}
+                            badge={m.badge}
+                            featureFlag={m.featureFlag}
+                            dynamicBadge={dynamicBadgeFor(m.to)}
+                            active={isActive(m.to)}
+                            onNav={onNav}
+                            collapsed={collapsed}
+                            indent
+                          />
+                          {!collapsed && (
+                            <button
+                              type="button"
+                              aria-label={isFavorite(m.to) ? "Remove favorite" : "Add favorite"}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggle(m.to);
+                              }}
+                              className={cn(
+                                "absolute right-1 top-1/2 -translate-y-1/2 rounded p-1 opacity-0 transition-opacity hover:bg-background group-hover:opacity-100",
+                                isFavorite(m.to) && "opacity-100",
+                              )}
+                            >
+                              <Star className={cn("h-3 w-3", isFavorite(m.to) ? "fill-primary text-primary" : "text-muted-foreground")} />
+                            </button>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </CollapsibleContent>
@@ -162,6 +181,7 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
           })}
         </nav>
       </ScrollArea>
+
 
       {!collapsed && (
         <div className="border-t p-2 text-[10px] text-muted-foreground">
