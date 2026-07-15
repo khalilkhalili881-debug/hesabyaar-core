@@ -172,11 +172,6 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
         </nav>
       </ScrollArea>
 
-              </Collapsible>
-            );
-          })}
-        </nav>
-      </ScrollArea>
 
       {!collapsed && (
         <div className="border-t p-2 text-[10px] text-muted-foreground">
