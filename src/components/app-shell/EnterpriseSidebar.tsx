@@ -123,40 +123,55 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
                   )}
                 </CollapsibleTrigger>
                 <CollapsibleContent className="mt-0.5 space-y-0.5">
-                  {modules.map((m) => (
-                    <div key={m.id} className="group relative flex items-center">
-                      <NavLink
-                        to={m.to}
-                        icon={m.icon}
-                        label={m.label}
-                        badge={m.badge}
-                        featureFlag={m.featureFlag}
-                        dynamicBadge={dynamicBadgeFor(m.to)}
-                        active={isActive(m.to)}
-                        onNav={onNav}
-                        collapsed={collapsed}
-                        indent
-                      />
-                      {!collapsed && (
-                        <button
-                          type="button"
-                          aria-label={isFavorite(m.to) ? "Remove favorite" : "Add favorite"}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            toggle(m.to);
-                          }}
-                          className={cn(
-                            "absolute right-1 top-1/2 -translate-y-1/2 rounded p-1 opacity-0 transition-opacity hover:bg-background group-hover:opacity-100",
-                            isFavorite(m.to) && "opacity-100",
-                          )}
-                        >
-                          <Star className={cn("h-3 w-3", isFavorite(m.to) ? "fill-primary text-primary" : "text-muted-foreground")} />
-                        </button>
+                  {groupBySubcategory(modules).map(({ subcategory, items }) => (
+                    <div key={subcategory ?? "_"} className="space-y-0.5">
+                      {!collapsed && subcategory && (
+                        <div className="mt-1 px-2 pt-1 pb-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+                          {subcategory}
+                        </div>
                       )}
+                      {items.map((m) => (
+                        <div key={m.id} className="group relative flex items-center">
+                          <NavLink
+                            to={m.to}
+                            icon={m.icon}
+                            label={m.label}
+                            badge={m.badge}
+                            featureFlag={m.featureFlag}
+                            dynamicBadge={dynamicBadgeFor(m.to)}
+                            active={isActive(m.to)}
+                            onNav={onNav}
+                            collapsed={collapsed}
+                            indent
+                          />
+                          {!collapsed && (
+                            <button
+                              type="button"
+                              aria-label={isFavorite(m.to) ? "Remove favorite" : "Add favorite"}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggle(m.to);
+                              }}
+                              className={cn(
+                                "absolute right-1 top-1/2 -translate-y-1/2 rounded p-1 opacity-0 transition-opacity hover:bg-background group-hover:opacity-100",
+                                isFavorite(m.to) && "opacity-100",
+                              )}
+                            >
+                              <Star className={cn("h-3 w-3", isFavorite(m.to) ? "fill-primary text-primary" : "text-muted-foreground")} />
+                            </button>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </CollapsibleContent>
+              </Collapsible>
+            );
+          })}
+        </nav>
+      </ScrollArea>
+
               </Collapsible>
             );
           })}
