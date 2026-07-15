@@ -297,6 +297,15 @@ const modules: NavModule[] = [
   { id: "adm-sys-conf",  label: "Conflict Resolution",  to: "/administration/conflicts",      icon: GitMerge,    categoryId: "administration", subcategory: "System", order: 78, roles: ["owner", "admin"] },
   { id: "adm-sys-files", label: "File Storage",         to: "/administration/files",          icon: FolderCog,   categoryId: "administration", subcategory: "System", order: 79, roles: ["owner", "admin"] },
   { id: "adm-sys-notif", label: "Notification Center",  to: "/administration/notifications",  icon: Bell,        categoryId: "administration", subcategory: "System", order: 80, roles: ["owner", "admin"], keywords: ["announcements", "preferences", "audit"] },
+
+  // -- Governance, Audit, Monitoring, Workflow (v2.0.5 visibility recovery)
+  { id: "adm-audit",     label: "Audit Center",         to: "/administration/audit",         icon: ShieldAlert,      categoryId: "administration", subcategory: "Governance", order: 90, roles: ["owner", "admin", "auditor"], keywords: ["audit", "trail", "logs", "compliance"] },
+  { id: "adm-gov",       label: "Data Governance",      to: "/administration/governance",    icon: ShieldCheck,      categoryId: "administration", subcategory: "Governance", order: 91, roles: ["owner", "admin"], keywords: ["retention", "archive", "policy"] },
+  { id: "adm-gov-srv",   label: "Governance (Server)",  to: "/administration/governance-server", icon: Server,       categoryId: "administration", subcategory: "Governance", order: 92, roles: ["owner", "admin"], keywords: ["retention", "server-side", "enforcement"] },
+  { id: "adm-mon",       label: "Monitoring",           to: "/administration/monitoring",    icon: GaugeCircle,      categoryId: "administration", subcategory: "Governance", order: 93, roles: ["owner", "admin"], keywords: ["health", "performance", "alerts"] },
+  { id: "adm-wf",        label: "Workflow Engine",      to: "/administration/workflow",      icon: Workflow,         categoryId: "administration", subcategory: "Governance", order: 94, roles: ["owner", "admin"], keywords: ["approvals", "rules"] },
+  { id: "adm-settings",  label: "System Settings",      to: "/administration/settings",      icon: SlidersHorizontal, categoryId: "administration", subcategory: "System", order: 81, roles: ["owner", "admin"] },
+  { id: "adm-about",     label: "About HesabYaar",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
 ];
 
 
