@@ -1,6 +1,16 @@
 import { useMemo } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { getVisibleModulesByCategory } from "@/lib/navigation/registry";
+import { getVisibleModulesByCategory, type NavModule } from "@/lib/navigation/registry";
+
+function groupBySubcategory(modules: NavModule[]): { subcategory: string | undefined; items: NavModule[] }[] {
+  const map = new Map<string | undefined, NavModule[]>();
+  for (const m of modules) {
+    const key = m.subcategory;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(m);
+  }
+  return Array.from(map.entries()).map(([subcategory, items]) => ({ subcategory, items }));
+}
 import { useActiveCompany } from "@/lib/active-company";
 import { useFavorites, useRecent } from "@/lib/navigation/user-prefs";
 import { useEnterpriseStatus, toneClasses, type StatusTone } from "@/lib/status/enterprise-status";
