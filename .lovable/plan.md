@@ -1,79 +1,83 @@
+# HesabYaar ERP v2.0.5 — Enterprise UI Visibility Recovery
 
-# HesabYaar ERP — Full Audit & Stabilization Sprint (v2.0.1)
+Scope is large. To ship safely without touching certified accounting/business logic, I'll deliver it in **four sequenced phases**. Each phase ends in a working, verifiable state so you can stop or redirect between phases.
 
-Additive-only. Certified accounting, financial, posting, and business workflows are frozen unless a verified critical bug is found (and only after explicit approval).
+## Guardrails (all phases)
+- No edits to: accounting engine, journal logic, posting rules, financial calculations, DB schema, certified business functions.
+- Only additive UI / navigation / dashboard / reporting / branding code.
+- All new routes registered via file-based routing; all modules via the central `navigation/registry.ts`.
+- Every change verified in the live preview (Playwright) before marking done.
 
-## Phase 1 — Discovery (read-only, no code changes)
+---
 
-1. **Static sweep**
-   - Run `tsgo` typecheck across the repo.
-   - Run ESLint on `src/**`.
-   - Run `bunx vitest run` (unit) and `playwright` suites listed in `tests/e2e/`.
-   - `code--dependency_scan` for vuln audit.
-   - `supabase--linter` for DB/RLS findings.
-2. **Runtime sweep**
-   - Inspect current console/network snapshots + dev-server SQLite logs for the known `__root__` error already visible in console.
-   - Boot preview via Playwright, walk critical routes (`/`, `/auth`, `/dashboard`, `/inventory`, `/sales/*`, `/purchase/*`, `/accounting/*`, `/reports/*`, `/administration/*`, `/approvals`, `/inbox`), capture screenshots + console.
-3. **Structural sweep**
-   - Diff `src/routes/**` vs `src/routeTree.gen.ts` for orphan/dead routes.
-   - Cross-check `src/lib/navigation/modules.tsx`, `EnterpriseSidebar`, `CommandPalette`, `QuickActionsMenu`, `AutoBreadcrumbs` for broken `to=` targets.
-   - Cross-check `src/lib/administration/sections.ts` against actual admin routes.
-   - Verify `src/lib/release/registry.ts` vs `docs/release-history.md` / `docs/version-registry.md`.
-   - Verify docs (`docs/*`) references match real modules/routes.
+## Phase 1 — UI Visibility Audit + Sidebar Rebuild (Steps 1–3, 14, 15)
 
-## Phase 2 — Audit Report (deliverable, before any fix)
+**Deliverables**
+- `docs/ui-visibility-report.md` — actual audit: routes registered vs. modules in `navigation/modules.tsx` vs. what `EnterpriseSidebar` renders. Lists every implemented-but-hidden module.
+- `docs/sidebar-visibility-audit.md` — before/after inventory per category.
+- Extend `src/lib/navigation/modules.tsx` so every implemented route is registered under the correct category (Dashboard, Finance, Sales, Purchase, Inventory, CRM, Analytics, Reports, Administration, System, Users & Security, Settings, Monitoring, Notifications, Workflow, Audit, Release, Data Governance).
+- Rebuild `EnterpriseSidebar.tsx` to render **fully from the registry**, with: search, collapse/expand, nested groups, role visibility (via existing `isModuleVisible`), badges, icons, favorites, recent — keeping current styling.
+- Rebuild `QuickActionsMenu.tsx` into a Smart Quick Access panel: pinned + most-used + recent + role-based, drag-to-reorder, persisted in `user-prefs`.
+- Responsive: mobile drawer, tablet collapsed rail, desktop expanded.
 
-Produce `docs/final-system-audit.md` with every finding classified Critical / High / Medium / Low / Informational, grouped by the 12 audit domains from the brief (Code Quality, Navigation, Auth & Security, Users & Permissions, Accounting Safety, Business Flow, Offline, Backup, Performance, UI/UX, Data Governance, Documentation). Each finding: Issue ID, Title, Category, Severity, Root Cause, Proposed Fix, Risk, Approval-required flag.
+**Verify:** Playwright — login, open sidebar, confirm every category populated; open Quick Access; resize to 375/768/1440.
 
-Companion docs seeded in the same pass:
-- `docs/bug-fix-register.md` — living register mirroring the report entries + status.
-- `docs/security-final-audit.md` — auth, RLS, session, permissions, secrets exposure.
-- `docs/performance-final-audit.md` — startup, list virtualization, report speed, memory.
-- `docs/ux-final-audit.md` — desktop/tablet/mobile, forms, tables, empty/error/loading, a11y (leveraging `skill/accessibility`).
-- `docs/production-certification.md` — final health score + go/no-go.
+---
 
-## Phase 3 — Safe Fixes (additive only)
+## Phase 2 — Executive Dashboard + Analytics (Steps 4–7)
 
-Apply fixes flagged **SAFE** in the report. Bucket:
+**Deliverables**
+- New `src/routes/_authenticated/dashboard.tsx` (replace current) split into widgets:
+  - **KPI grid**: Today's Sales, Purchases, Profit, Cash, Bank, Inventory Value, Receivables, Payables, Pending Approvals, Pending Sync, Backup Status, License Status, Unread Notifications, Critical Alerts.
+  - Values sourced **read-only** from existing `reports/*.functions.ts`, `treasury/*`, `inventory/hooks`, `notifications`, `license`, `offline/status`, `backup`. No new business math.
+- **Charts** (recharts, already responsive): Revenue/Expense/Profit trend, Cash Flow, Sales/Purchases by month, Inventory value, Stock movement, Top products (fast/slow), Top customers/suppliers, AR/AP aging, Growth, Monthly/Branch/Company comparison, Tax summary, Bank balances.
+- Chart primitives: line, bar, hbar, pie, donut, area, stacked bar, mini trend card — with zoom, fullscreen, print, export PNG/PDF (via html2canvas + jsPDF, already viable).
+- **Personalization**: dashboard layout persisted per-user in `user-prefs` (show/hide, order, size S/M/L). Simple grid, not full DnD framework — reorder buttons + hide toggles (drag optional if time).
+- `docs/executive-dashboard.md`, `docs/enterprise-analytics.md`, `docs/dashboard-completion.md`.
 
-- **Navigation**: broken links, missing `<Outlet />`, dead `to=` targets, sidebar/command-palette mismatches, mobile nav gaps.
-- **Code quality**: TS/ESLint errors, unused exports (only when import graph confirms), duplicate imports, missing route error/notFound boundaries per `tanstack-errors-notfound`.
-- **UI/UX & a11y**: icon-only buttons missing `aria-label`, `text-gray-*` → semantic tokens, single `<main>`, tap targets, `h-dvh`, empty/loading/error states on list pages.
-- **Docs**: reconcile version registry, release history, module names, screenshots-of-truth.
-- **Performance**: lazy imports for heavy admin routes, memoized selectors, list windowing where trivially safe.
-- **Governance/Notifications/Audit/Workflow**: minor bugs in the newly-added subsystems only.
+**Verify:** dashboard renders on mobile+desktop, all KPIs numeric (no NaN), all charts have data or empty state.
 
-Every touched file re-verified via typecheck + targeted vitest + Playwright screenshot.
+---
 
-## Phase 4 — Regulated Areas (report only, NO code change)
+## Phase 3 — Professional Reporting System (Steps 8–10, 13)
 
-Findings in Accounting engine, financial formulas, posting logic, DB schema, RLS, or certified business workflows are documented with a proposed fix and **"Awaiting user approval"** status. No edits without a follow-up explicit approval message.
+**Deliverables**
+- New `src/lib/reporting/` module:
+  - `branding.ts` — pulls company logo, name, address, phone, email, website, tax#, license#, branch from existing company/settings store.
+  - `report-header.tsx`, `report-footer.tsx` — shared React components with company branding, report name/period, generated by/date, currency, fiscal year; footer with page #, "Powered by HesabYaar ERP", version, confidential label, QR (via `qrcode` lib), report ID.
+  - `export/pdf.ts`, `export/xlsx.ts`, `export/csv.ts`, `export/docx.ts`, `print.ts`, `email.ts` (email = mailto with attachment link for now unless SMTP requested).
+- Wrap existing report/document views (invoices, POs, SOs, quotations, receipts, payment vouchers, ledger, TB, BS, IS, CF, inventory reports, customer/supplier statements, tax, audit) in the branded header/footer at the **render/export layer only** — no changes to the underlying data or calculations.
+- `docs/report-branding.md`, `docs/report-export-system.md`.
 
-## Phase 5 — Release
+**Verify:** export each report type to PDF/XLSX/CSV; open output; confirm branding present.
 
-- Append **v2.0.1 — Full Audit & Stabilization** to `src/lib/release/registry.ts` and `docs/release-history.md` / `docs/changelog.md`.
-- Capture summary in `docs/production-certification.md` with:
-  - Fixed issue count by severity
-  - Remaining risks (with approval-required items)
-  - Test matrix results
-  - Final health score (0–100) derived from severity-weighted open findings
-  - Production readiness verdict
+---
 
-## Guardrails
+## Phase 4 — Report Designer + Digital Signatures (Steps 11, 12)
 
-- No changes to: `src/integrations/supabase/*` auto-gen, `.env`, `supabase/config.toml`, accounting/*.functions.ts, trade posting, treasury posting, RLS/SQL.
-- No new migrations.
-- All new logic client-side + additive.
-- Each fix batch validated before moving to the next; if a fix regresses a certified flow, revert and reclassify the finding as approval-required.
+**Deliverables**
+- `src/routes/_authenticated/administration/report-designer.tsx` — Owner/SysAdmin only. Customize: logo upload, header/footer text, fonts, colors, table style, margins, watermark, digital stamp, signature positions, QR toggle, paper size, portrait/landscape. Persisted in a new `report_templates`-adjacent client store (or existing `report_templates` table if RLS allows read/write for admins — will confirm before writing SQL; no schema changes).
+- Signature blocks: Manager / Accountant / Approved By slots, verification code + QR for verification (verification endpoint = existing report ID lookup, read-only).
+- Live print preview.
+- `docs/report-designer.md`.
 
-## Deliverables checklist
+**Verify:** designer round-trip, preview matches export.
 
-- [ ] `docs/final-system-audit.md`
-- [ ] `docs/bug-fix-register.md`
-- [ ] `docs/security-final-audit.md`
-- [ ] `docs/performance-final-audit.md`
-- [ ] `docs/ux-final-audit.md`
-- [ ] `docs/production-certification.md`
-- [ ] Safe fixes committed
-- [ ] Approval-required list surfaced back to user
-- [ ] v2.0.1 registered
+---
+
+## Technical Details
+- **Charting**: `recharts` (already suitable, tree-shakable).
+- **PDF**: `jspdf` + `html2canvas` for WYSIWYG; native browser print for print-preview.
+- **XLSX**: `xlsx` (SheetJS) — pure JS, worker-safe.
+- **DOCX**: `docx` npm package.
+- **QR**: `qrcode` npm package.
+- **Drag-and-drop** (dashboard/quick access): `@dnd-kit/core` if we do full DnD in Phase 2; otherwise reorder buttons.
+- All persistence uses existing `localStorage`-backed prefs and existing Supabase tables — **no schema migrations**.
+
+## Sequencing / Approval
+Please confirm:
+1. Proceed phase-by-phase (I'll pause after each and show you the result), **or** run all four back-to-back.
+2. Are the following package additions OK: `recharts` (already?), `jspdf`, `html2canvas`, `xlsx`, `docx`, `qrcode`, `@dnd-kit/core`?
+3. Any modules you want **hidden** from certain roles beyond the current registry defaults?
+
+Once you confirm, I start with **Phase 1: UI Visibility Audit + Sidebar Rebuild**.
