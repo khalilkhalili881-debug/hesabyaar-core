@@ -54,7 +54,9 @@ import {
   Server,
   Info,
   SlidersHorizontal,
+  Palette,
 } from "lucide-react";
+
 
 import { registerCategory, registerModules, type NavModule } from "./registry";
 
