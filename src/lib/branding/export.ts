@@ -109,7 +109,7 @@ async function exportPdf(p: ExportPayload, brand: BrandingConfig, filename: stri
   let cursorY = margin + 44;
   if (p.meta && p.meta.length) {
     doc.setDrawColor(brand.primaryColor);
-    doc.setFillColor(245);
+    doc.setFillColor(245, 245, 245);
     doc.roundedRect(margin, cursorY, pageW - margin * 2, 30, 4, 4, "FD");
     doc.setFontSize(8);
     doc.setTextColor(60);
