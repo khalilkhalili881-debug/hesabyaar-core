@@ -50,12 +50,19 @@ const APP_VERSION = VERSION.displayVersion;
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
-  beforeLoad: async () => {
+  validateSearch: (s: Record<string, unknown>) => ({
+    next: typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//") ? s.next : undefined,
+  }),
+  beforeLoad: async ({ search }) => {
     const { data } = await supabase.auth.getUser();
-    if (data.user) throw redirect({ to: "/" });
+    if (data.user) {
+      if (search.next) throw redirect({ href: search.next });
+      throw redirect({ to: "/" });
+    }
   },
   component: AuthPage,
 });
+
 
 // ---------- Local persistence for UX prefs ----------
 const LS_REMEMBER = "hy.auth.rememberEmail";
@@ -118,12 +125,21 @@ function AuthPageInner() {
     };
   }, []);
 
+  const search = Route.useSearch();
+  const nextUrl = search.next;
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) navigate({ to: "/", replace: true });
+      if (event === "SIGNED_IN" && session) {
+        if (nextUrl) {
+          window.location.href = nextUrl;
+        } else {
+          navigate({ to: "/", replace: true });
+        }
+      }
     });
     return () => sub.subscription.unsubscribe();
-  }, [navigate]);
+  }, [navigate, nextUrl]);
+
 
   return (
     <div className="min-h-dvh bg-gradient-to-br from-background via-background to-muted/40">
