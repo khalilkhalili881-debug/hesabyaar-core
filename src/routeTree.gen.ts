@@ -121,6 +121,7 @@ import { Route as AuthenticatedInventoryAlertsRouteImport } from './routes/_auth
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 import { Route as AuthenticatedAdministrationWorkflowRouteImport } from './routes/_authenticated/administration/workflow'
 import { Route as AuthenticatedAdministrationSyncRouteImport } from './routes/_authenticated/administration/sync'
+import { Route as AuthenticatedAdministrationReportDesignerRouteImport } from './routes/_authenticated/administration/report-designer'
 import { Route as AuthenticatedAdministrationOfflineQueueRouteImport } from './routes/_authenticated/administration/offline-queue'
 import { Route as AuthenticatedAdministrationOfflineRouteImport } from './routes/_authenticated/administration/offline'
 import { Route as AuthenticatedAdministrationNotificationsRouteImport } from './routes/_authenticated/administration/notifications'
@@ -855,6 +856,12 @@ const AuthenticatedAdministrationSyncRoute =
     path: '/administration/sync',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministrationReportDesignerRoute =
+  AuthenticatedAdministrationReportDesignerRouteImport.update({
+    id: '/administration/report-designer',
+    path: '/administration/report-designer',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdministrationOfflineQueueRoute =
   AuthenticatedAdministrationOfflineQueueRouteImport.update({
     id: '/administration/offline-queue',
@@ -1351,6 +1358,7 @@ export interface FileRoutesByFullPath {
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/administration/report-designer': typeof AuthenticatedAdministrationReportDesignerRoute
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1540,6 +1548,7 @@ export interface FileRoutesByTo {
   '/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/administration/report-designer': typeof AuthenticatedAdministrationReportDesignerRoute
   '/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1731,6 +1740,7 @@ export interface FileRoutesById {
   '/_authenticated/administration/notifications': typeof AuthenticatedAdministrationNotificationsRoute
   '/_authenticated/administration/offline': typeof AuthenticatedAdministrationOfflineRoute
   '/_authenticated/administration/offline-queue': typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  '/_authenticated/administration/report-designer': typeof AuthenticatedAdministrationReportDesignerRoute
   '/_authenticated/administration/sync': typeof AuthenticatedAdministrationSyncRoute
   '/_authenticated/administration/workflow': typeof AuthenticatedAdministrationWorkflowRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
@@ -1922,6 +1932,7 @@ export interface FileRouteTypes {
     | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
+    | '/administration/report-designer'
     | '/administration/sync'
     | '/administration/workflow'
     | '/approvals/$id'
@@ -2111,6 +2122,7 @@ export interface FileRouteTypes {
     | '/administration/notifications'
     | '/administration/offline'
     | '/administration/offline-queue'
+    | '/administration/report-designer'
     | '/administration/sync'
     | '/administration/workflow'
     | '/approvals/$id'
@@ -2301,6 +2313,7 @@ export interface FileRouteTypes {
     | '/_authenticated/administration/notifications'
     | '/_authenticated/administration/offline'
     | '/_authenticated/administration/offline-queue'
+    | '/_authenticated/administration/report-designer'
     | '/_authenticated/administration/sync'
     | '/_authenticated/administration/workflow'
     | '/_authenticated/approvals/$id'
@@ -3249,6 +3262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministrationSyncRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administration/report-designer': {
+      id: '/_authenticated/administration/report-designer'
+      path: '/administration/report-designer'
+      fullPath: '/administration/report-designer'
+      preLoaderRoute: typeof AuthenticatedAdministrationReportDesignerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/administration/offline-queue': {
       id: '/_authenticated/administration/offline-queue'
       path: '/administration/offline-queue'
@@ -4159,6 +4179,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationNotificationsRoute: typeof AuthenticatedAdministrationNotificationsRoute
   AuthenticatedAdministrationOfflineRoute: typeof AuthenticatedAdministrationOfflineRoute
   AuthenticatedAdministrationOfflineQueueRoute: typeof AuthenticatedAdministrationOfflineQueueRouteWithChildren
+  AuthenticatedAdministrationReportDesignerRoute: typeof AuthenticatedAdministrationReportDesignerRoute
   AuthenticatedAdministrationSyncRoute: typeof AuthenticatedAdministrationSyncRoute
   AuthenticatedAdministrationWorkflowRoute: typeof AuthenticatedAdministrationWorkflowRoute
   AuthenticatedInventoryAlertsRoute: typeof AuthenticatedInventoryAlertsRoute
@@ -4326,6 +4347,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedAdministrationOfflineRoute,
   AuthenticatedAdministrationOfflineQueueRoute:
     AuthenticatedAdministrationOfflineQueueRouteWithChildren,
+  AuthenticatedAdministrationReportDesignerRoute:
+    AuthenticatedAdministrationReportDesignerRoute,
   AuthenticatedAdministrationSyncRoute: AuthenticatedAdministrationSyncRoute,
   AuthenticatedAdministrationWorkflowRoute:
     AuthenticatedAdministrationWorkflowRoute,
