@@ -21,7 +21,8 @@ export function TrendLineChart({
           <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
           <XAxis dataKey={xKey} tick={{ fontSize: 11 }} />
           <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => Intl.NumberFormat(undefined, { notation: "compact" }).format(Number(v))} />
-          <Tooltip formatter={(v: number | string) => fmt(Number(v))} />
+          <Tooltip formatter={((v: unknown) => fmt(Number(v))) as never} />
+
           <Legend wrapperStyle={{ fontSize: 12 }} />
           {series.map((s) => (
             <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2} dot={false} />
@@ -51,7 +52,7 @@ export function TrendBarChart({
           <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
           <XAxis dataKey={xKey} tick={{ fontSize: 11 }} />
           <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => Intl.NumberFormat(undefined, { notation: "compact" }).format(Number(v))} />
-          <Tooltip formatter={(v: number | string) => fmt(Number(v))} />
+          <Tooltip formatter={((v: unknown) => fmt(Number(v))) as never} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           {series.map((s) => (
             <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} stackId={stacked ? "s" : undefined} />

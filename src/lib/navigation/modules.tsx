@@ -54,7 +54,9 @@ import {
   Server,
   Info,
   SlidersHorizontal,
+  Palette,
 } from "lucide-react";
+
 
 import { registerCategory, registerModules, type NavModule } from "./registry";
 
@@ -304,8 +306,10 @@ const modules: NavModule[] = [
   { id: "adm-gov-srv",   label: "Governance (Server)",  to: "/administration/governance-server", icon: Server,       categoryId: "administration", subcategory: "Governance", order: 92, roles: ["owner", "admin"], keywords: ["retention", "server-side", "enforcement"] },
   { id: "adm-mon",       label: "Monitoring",           to: "/administration/monitoring",    icon: GaugeCircle,      categoryId: "administration", subcategory: "Governance", order: 93, roles: ["owner", "admin"], keywords: ["health", "performance", "alerts"] },
   { id: "adm-wf",        label: "Workflow Engine",      to: "/administration/workflow",      icon: Workflow,         categoryId: "administration", subcategory: "Governance", order: 94, roles: ["owner", "admin"], keywords: ["approvals", "rules"] },
-  { id: "adm-settings",  label: "System Settings",      to: "/administration/settings",      icon: SlidersHorizontal, categoryId: "administration", subcategory: "System", order: 81, roles: ["owner", "admin"] },
-  { id: "adm-about",     label: "About HesabYaar",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
+ { id: "adm-settings",  label: "System Settings",      to: "/administration/settings",      icon: SlidersHorizontal, categoryId: "administration", subcategory: "System", order: 81, roles: ["owner", "admin"] },
+ { id: "adm-designer",  label: "Report Designer",      to: "/administration/report-designer", icon: Palette,         categoryId: "administration", subcategory: "Branding", order: 90, roles: ["owner", "admin"] },
+ { id: "adm-about",     label: "About HesabYaar",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
+
 ];
 
 
