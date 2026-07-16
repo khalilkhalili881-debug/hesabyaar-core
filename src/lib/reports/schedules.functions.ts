@@ -61,7 +61,7 @@ const CreateInput = z.object({
   templateId: z.string().uuid().optional().nullable(),
   frequency: z.enum(["daily","weekly","monthly","quarterly","yearly"]),
   recipients: z.array(z.string().email()).default([]),
-  params: z.record(z.unknown()).default({}),
+  params: z.record(z.string(), z.unknown()).default({}),
   notes: z.string().optional().nullable(),
 });
 
