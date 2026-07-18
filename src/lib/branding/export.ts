@@ -8,6 +8,11 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
+import {
+  Document, Packer, Paragraph, Table as DocxTable, TableRow as DocxRow,
+  TableCell as DocxCell, TextRun, HeadingLevel, AlignmentType, WidthType,
+  ShadingType, BorderStyle,
+} from "docx";
 import { loadBranding, type BrandingConfig, type ExportKind } from "./index";
 
 export interface ExportColumn {
@@ -51,9 +56,11 @@ export async function exportReport(payload: ExportPayload): Promise<void> {
   const filename = `${slugify(payload.filename ?? payload.title)}-${new Date().toISOString().slice(0, 10)}`;
 
   switch (payload.kind) {
-    case "pdf":  return exportPdf(payload, brand, filename);
-    case "xlsx": return exportXlsx(payload, brand, filename);
-    case "csv":  return exportCsv(payload, filename);
+    case "pdf":   return exportPdf(payload, brand, filename);
+    case "xlsx":  return exportXlsx(payload, brand, filename);
+    case "csv":   return exportCsv(payload, filename);
+    case "docx":  return exportDocx(payload, brand, filename);
+    case "print": return exportPrint(payload, brand);
   }
 }
 
@@ -215,4 +222,182 @@ function exportCsv(p: ExportPayload, filename: string): void {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+// -------- DOCX --------
+function hexToRgb(hex: string): string {
+  return hex.replace("#", "").padEnd(6, "0").slice(0, 6).toUpperCase();
+}
+async function exportDocx(p: ExportPayload, brand: BrandingConfig, filename: string): Promise<void> {
+  const primary = hexToRgb(brand.primaryColor);
+  const accent = hexToRgb(brand.accentColor);
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "CCCCCC" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+
+  const headerRow = new DocxRow({
+    tableHeader: true,
+    children: p.columns.map((c) => new DocxCell({
+      borders: cellBorders,
+      shading: { fill: primary, type: ShadingType.CLEAR, color: "auto" },
+      margins: { top: 80, bottom: 80, left: 120, right: 120 },
+      children: [new Paragraph({
+        alignment: c.align === "right" ? AlignmentType.RIGHT : c.align === "center" ? AlignmentType.CENTER : AlignmentType.LEFT,
+        children: [new TextRun({ text: c.header, bold: true, color: "FFFFFF", font: "Arial", size: 20 })],
+      })],
+    })),
+  });
+
+  const bodyRows = p.rows.map((r) => new DocxRow({
+    children: p.columns.map((c) => {
+      const v = toRowValues(r, [c])[0];
+      return new DocxCell({
+        borders: cellBorders,
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({
+          alignment: c.align === "right" ? AlignmentType.RIGHT : c.align === "center" ? AlignmentType.CENTER : AlignmentType.LEFT,
+          children: [new TextRun({ text: v, font: "Arial", size: 18 })],
+        })],
+      });
+    }),
+  }));
+
+  const totalRow = p.totals ? [new DocxRow({
+    children: p.columns.map((c) => new DocxCell({
+      borders: cellBorders,
+      shading: { fill: accent, type: ShadingType.CLEAR, color: "auto" },
+      margins: { top: 80, bottom: 80, left: 120, right: 120 },
+      children: [new Paragraph({
+        alignment: c.align === "right" ? AlignmentType.RIGHT : c.align === "center" ? AlignmentType.CENTER : AlignmentType.LEFT,
+        children: [new TextRun({
+          text: p.totals && p.totals[c.key] != null ? String(p.totals[c.key]) : "",
+          bold: true, color: "FFFFFF", font: "Arial", size: 20,
+        })],
+      })],
+    })),
+  })] : [];
+
+  const table = new DocxTable({
+    width: { size: 9360, type: WidthType.DXA },
+    rows: [headerRow, ...bodyRows, ...totalRow],
+  });
+
+  const contactLine = [brand.address, brand.phone, brand.email].filter(Boolean).join(" · ");
+  const metaParas = (p.meta ?? []).map((m) => new Paragraph({
+    children: [
+      new TextRun({ text: `${m.label}: `, bold: true, font: "Arial", size: 18 }),
+      new TextRun({ text: m.value, font: "Arial", size: 18 }),
+    ],
+  }));
+
+  const doc = new Document({
+    styles: {
+      default: { document: { run: { font: "Arial", size: 20 } } },
+    },
+    sections: [{
+      properties: {
+        page: {
+          size: { width: 12240, height: 15840 },
+          margin: { top: 1080, right: 1080, bottom: 1080, left: 1080 },
+        },
+      },
+      children: [
+        new Paragraph({
+          children: [new TextRun({ text: brand.companyName, bold: true, size: 32, color: primary, font: "Arial" })],
+        }),
+        ...(contactLine ? [new Paragraph({
+          children: [new TextRun({ text: contactLine, size: 18, color: "666666", font: "Arial" })],
+        })] : []),
+        new Paragraph({ children: [new TextRun({ text: "" })] }),
+        new Paragraph({
+          heading: HeadingLevel.HEADING_1,
+          children: [new TextRun({ text: p.title, bold: true, size: 28, color: primary, font: "Arial" })],
+        }),
+        ...(p.subtitle ? [new Paragraph({
+          children: [new TextRun({ text: p.subtitle, size: 20, color: "666666", italics: true, font: "Arial" })],
+        })] : []),
+        new Paragraph({ children: [new TextRun({ text: "" })] }),
+        ...metaParas,
+        ...(metaParas.length ? [new Paragraph({ children: [new TextRun({ text: "" })] })] : []),
+        table,
+        new Paragraph({ children: [new TextRun({ text: "" })] }),
+        new Paragraph({
+          children: [new TextRun({ text: brand.footerText, size: 16, color: "888888", font: "Arial" })],
+        }),
+        new Paragraph({
+          children: [new TextRun({ text: `Generated: ${new Date().toLocaleString()}`, size: 14, color: "888888", font: "Arial" })],
+        }),
+      ],
+    }],
+  });
+
+  const blob = await Packer.toBlob(doc);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${filename}.docx`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// -------- PRINT --------
+function exportPrint(p: ExportPayload, brand: BrandingConfig): void {
+  const w = window.open("", "_blank", "width=1000,height=800");
+  if (!w) return;
+  const contactLine = [brand.address, brand.phone, brand.email].filter(Boolean).join(" · ");
+  const rowsHtml = p.rows.map((r) =>
+    `<tr>${p.columns.map((c) => {
+      const v = c.format ? c.format(r[c.key], r) : (r[c.key] == null ? "" : String(r[c.key]));
+      const align = c.align === "right" ? "right" : c.align === "center" ? "center" : "left";
+      return `<td style="text-align:${align};padding:6px 8px;border-bottom:1px solid #eee">${escapeHtml(v)}</td>`;
+    }).join("")}</tr>`
+  ).join("");
+  const totalsHtml = p.totals ? `<tr>${p.columns.map((c) => {
+    const v = p.totals && p.totals[c.key] != null ? String(p.totals[c.key]) : "";
+    const align = c.align === "right" ? "right" : c.align === "center" ? "center" : "left";
+    return `<td style="text-align:${align};padding:8px;background:${brand.accentColor};color:#fff;font-weight:700">${escapeHtml(v)}</td>`;
+  }).join("")}</tr>` : "";
+  const metaHtml = (p.meta ?? []).map((m) =>
+    `<div style="min-width:150px"><div style="color:#888;font-size:11px">${escapeHtml(m.label)}</div><div style="font-weight:600">${escapeHtml(m.value)}</div></div>`
+  ).join("");
+
+  w.document.open();
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(p.title)}</title>
+<style>
+  body{font-family:${brand.bodyFont},Arial,sans-serif;color:#111;margin:24px;background:#fff}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid ${brand.primaryColor};padding-bottom:12px;margin-bottom:16px}
+  h1{margin:0;color:${brand.primaryColor};font-family:${brand.headerFont},Arial,sans-serif}
+  h2{margin:0;color:${brand.primaryColor};font-size:20px;font-family:${brand.headerFont},Arial,sans-serif}
+  .contact{color:#666;font-size:12px;margin-top:4px}
+  .subtitle{color:#666;font-size:12px}
+  .meta{display:flex;flex-wrap:wrap;gap:16px;background:#f5f5f5;padding:10px;border-radius:6px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  thead th{background:${brand.primaryColor};color:#fff;padding:8px;text-align:left}
+  tr:nth-child(even){background:#fafafa}
+  footer{margin-top:20px;border-top:1px solid #ddd;padding-top:8px;color:#888;font-size:11px;display:flex;justify-content:space-between}
+  @media print { body{margin:0} .no-print{display:none} }
+</style></head><body>
+<header>
+  <div><h2>${escapeHtml(brand.companyName)}</h2><div class="contact">${escapeHtml(contactLine)}</div></div>
+  <div style="text-align:right"><h1>${escapeHtml(p.title)}</h1>${p.subtitle ? `<div class="subtitle">${escapeHtml(p.subtitle)}</div>` : ""}</div>
+</header>
+${metaHtml ? `<div class="meta">${metaHtml}</div>` : ""}
+<table>
+  <thead><tr>${p.columns.map((c) => {
+    const align = c.align === "right" ? "right" : c.align === "center" ? "center" : "left";
+    return `<th style="text-align:${align}">${escapeHtml(c.header)}</th>`;
+  }).join("")}</tr></thead>
+  <tbody>${rowsHtml}${totalsHtml}</tbody>
+</table>
+<footer><span>${escapeHtml(brand.footerText)}</span><span>${escapeHtml(new Date().toLocaleString())}</span></footer>
+<script>window.addEventListener('load',()=>{setTimeout(()=>window.print(),200)})</script>
+</body></html>`);
+  w.document.close();
+}
+
+function escapeHtml(s: string): string {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string
+  ));
 }
