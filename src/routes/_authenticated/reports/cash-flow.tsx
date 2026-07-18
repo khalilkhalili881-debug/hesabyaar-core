@@ -7,6 +7,7 @@ import { useActiveCompany } from "@/lib/active-company";
 import { PeriodPicker, defaultPeriod, type PeriodPickerValue } from "@/components/reports/PeriodPicker";
 import { compare } from "@/lib/reports/periods";
 import { cn } from "@/lib/utils";
+import { ReportPage } from "@/components/branding/ReportPage";
 
 export const Route = createFileRoute("/_authenticated/reports/cash-flow")({ component: CashFlowPage });
 
@@ -40,17 +41,38 @@ function CashFlowPage() {
     ];
   }, [cur.data, prev.data]);
 
+  const buildPayload = () => ({
+    title: "Cash Flow Summary",
+    subtitle: `${period.current.from} → ${period.current.to}`,
+    filename: "cash-flow-summary",
+    meta: [
+      { label: "Company", value: company?.name ?? "—" },
+      { label: "Currency", value: currency },
+      { label: "Period", value: `${period.current.from} → ${period.current.to}` },
+      { label: "Comparative", value: `${period.previous.from} → ${period.previous.to}` },
+    ],
+    columns: [
+      { header: "Line", key: "label" },
+      { header: "Current", key: "current", align: "right" as const, format: (v: unknown) => fmt(Number(v ?? 0)) },
+      { header: "Previous", key: "previous", align: "right" as const, format: (v: unknown) => fmt(Number(v ?? 0)) },
+      { header: "Variance", key: "variance", align: "right" as const,
+        format: (_: unknown, r: Record<string, unknown>) => fmt(Number(r.current ?? 0) - Number(r.previous ?? 0)) },
+    ],
+    rows: rows as unknown as Array<Record<string, unknown>>,
+  });
+
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">Cash Flow Summary</h1>
-        <p className="text-sm text-muted-foreground">Treasury inflow, outflow, and net movement</p>
-      </div>
-
-      <div className="rounded-lg border bg-background p-3">
-        <PeriodPicker value={period} onChange={setPeriod} />
-      </div>
-
+    <ReportPage
+      title="Cash Flow Summary"
+      subtitle="Treasury inflow, outflow, and net movement"
+      docType="cash-flow"
+      exportPayload={buildPayload}
+      toolbar={<PeriodPicker value={period} onChange={setPeriod} />}
+      meta={[
+        { label: "Currency", value: currency },
+        { label: "Period", value: `${period.current.from} → ${period.current.to}` },
+      ]}
+    >
       <div className="grid gap-3 md:grid-cols-3">
         {rows.map((r) => {
           const v = compare(r.current, r.previous);
@@ -68,6 +90,6 @@ function CashFlowPage() {
           );
         })}
       </div>
-    </div>
+    </ReportPage>
   );
 }
