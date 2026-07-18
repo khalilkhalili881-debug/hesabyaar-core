@@ -52,6 +52,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
           { label: "Privacy Controls", to: "/administration/governance" },
           { label: "Financial Protection", to: "/administration/governance" },
           { label: "Server-Side Enforcement", to: "/administration/governance-server" },
+          { label: "Release Operations & Rollback", to: "/administration/release-ops" },
         ],
       },
     ],

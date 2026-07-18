@@ -308,6 +308,7 @@ const modules: NavModule[] = [
   { id: "adm-wf",        label: "Workflow Engine",      to: "/administration/workflow",      icon: Workflow,         categoryId: "administration", subcategory: "Governance", order: 94, roles: ["owner", "admin"], keywords: ["approvals", "rules"] },
  { id: "adm-settings",  label: "System Settings",      to: "/administration/settings",      icon: SlidersHorizontal, categoryId: "administration", subcategory: "System", order: 81, roles: ["owner", "admin"] },
  { id: "adm-designer",  label: "Report Designer",      to: "/administration/report-designer", icon: Palette,         categoryId: "administration", subcategory: "Branding", order: 90, roles: ["owner", "admin"] },
+ { id: "adm-relops",    label: "Release Operations",   to: "/administration/release-ops",   icon: ShieldAlert,      categoryId: "administration", subcategory: "Governance", order: 95, roles: ["owner", "admin"], keywords: ["release", "rollback", "checklist", "feature flags"] },
  { id: "adm-about",     label: "About HesabYaar",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
 
 ];
