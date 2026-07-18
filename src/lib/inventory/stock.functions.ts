@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, SETTINGS_ROLES, type Supa } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import type { Database } from "@/integrations/supabase/types";
 
 const WRITE_ROLES = ["owner", "admin", "accountant", "warehouse_manager", "inventory_clerk"] as const;
