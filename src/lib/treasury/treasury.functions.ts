@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, TREASURY_WRITE, TREASURY_POST, TREASURY_ADMIN } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { POSTING_RULE_FOR, TREASURY_DOC_TYPES, VOUCHER_FOR, type TreasuryDocType } from "./config";
 
 const DocType = z.enum(TREASURY_DOC_TYPES as unknown as [TreasuryDocType, ...TreasuryDocType[]]);
