@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, WRITE_ROLES } from "./_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { writeAudit } from "./audit";
 import { VOUCHER_TYPES } from "./voucher-series.functions";
 
@@ -67,7 +68,7 @@ export const listRecurringJournals = createServerFn({ method: "GET" })
     let q = context.supabase.from("recurring_journals").select("*", { count: "exact" })
       .eq("company_id", data.companyId).is("deleted_at", null);
     if (data.status && data.status !== "all") q = q.eq("status", data.status as never);
-    if (data.search) q = q.or(`name.ilike.%${data.search}%,description.ilike.%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.or(`name.ilike.%${s}%,description.ilike.%${s}%`); }
     const { data: rows, count, error } = await q
       .order("next_run_date", { ascending: true })
       .range(data.offset, data.offset + data.limit - 1);

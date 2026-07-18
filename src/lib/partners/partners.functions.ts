@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, type AppRole } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 
 const READ: AppRole[] = ["owner", "admin", "accountant", "manager", "viewer", "warehouse_manager", "inventory_clerk", "auditor"];
 const WRITE: AppRole[] = ["owner", "admin", "accountant", "manager"];
@@ -52,8 +53,8 @@ export const listPartners = createServerFn({ method: "POST" })
     if (data.countryId) q = q.eq("country_id", data.countryId);
     if (data.tag) q = q.contains("tags", [data.tag]);
     if (data.search) {
-      const s = data.search.replace(/[%_]/g, "");
-      q = q.or(`display_name.ilike.%${s}%,company_name.ilike.%${s}%,partner_code.ilike.%${s}%,phone.ilike.%${s}%,email.ilike.%${s}%,tax_number.ilike.%${s}%,national_id.ilike.%${s}%`);
+      const s = sanitizeSearchTerm(data.search);
+      if (s) q = q.or(`display_name.ilike.%${s}%,company_name.ilike.%${s}%,partner_code.ilike.%${s}%,phone.ilike.%${s}%,email.ilike.%${s}%,tax_number.ilike.%${s}%,national_id.ilike.%${s}%`);
     }
     q = q.order("created_at", { ascending: false }).range(data.offset, data.offset + data.limit - 1);
     const { data: rows, error, count } = await q;

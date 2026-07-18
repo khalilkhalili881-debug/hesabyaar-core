@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, SETTINGS_ROLES, type Supa } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import type { Database } from "@/integrations/supabase/types";
 
 const WRITE_ROLES = ["owner", "admin", "accountant", "warehouse_manager", "inventory_clerk"] as const;
@@ -62,7 +63,7 @@ export const listBalances = createServerFn({ method: "POST" })
       .select("id, warehouse_id, product_id, variant_id, batch_id, qty_on_hand, qty_reserved, qty_damaged, qty_expired, avg_cost, last_movement_at, warehouses(name), products!inner(id, name, sku, min_stock, unit_id, category_id)", { count: "exact" })
       .eq("company_id", data.companyId);
     if (data.warehouseId) q = q.eq("warehouse_id", data.warehouseId);
-    if (data.search) q = q.ilike("products.name", `%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.ilike("products.name", `%${s}%`); }
     const from = (data.page - 1) * data.pageSize;
     q = q.order("last_movement_at", { ascending: false, nullsFirst: false }).range(from, from + data.pageSize - 1);
     const { data: rows, error, count } = await q;
@@ -216,7 +217,7 @@ export const listStockTxns = createServerFn({ method: "POST" })
     if (data.warehouseId) q = q.or(`warehouse_id.eq.${data.warehouseId},dest_warehouse_id.eq.${data.warehouseId}`);
     if (data.txnType) q = q.eq("txn_type", data.txnType as StockTxnType);
     if (data.status) q = q.eq("status", data.status as "draft" | "posted" | "cancelled");
-    if (data.search) q = q.ilike("doc_no", `%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.ilike("doc_no", `%${s}%`); }
     if (data.dateFrom) q = q.gte("txn_date", data.dateFrom);
     if (data.dateTo) q = q.lte("txn_date", data.dateTo);
     const from = (data.page - 1) * data.pageSize;

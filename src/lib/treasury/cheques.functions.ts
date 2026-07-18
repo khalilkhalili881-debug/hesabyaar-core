@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, TREASURY_WRITE, TREASURY_POST } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 
 // ================ CHEQUE BOOKS ================
 const BookInput = z.object({
@@ -87,7 +88,7 @@ export const listCheques = createServerFn({ method: "POST" })
     if (data.direction) q = q.eq("direction", data.direction);
     if (data.status) q = q.eq("status", data.status);
     if (data.partnerId) q = q.eq("partner_id", data.partnerId);
-    if (data.search) q = q.or(`cheque_no.ilike.%${data.search}%,bank_name.ilike.%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.or(`cheque_no.ilike.%${s}%,bank_name.ilike.%${s}%`); }
     const from = (data.page - 1) * data.pageSize;
     q = q.order("due_date", { ascending: true, nullsFirst: false }).range(from, from + data.pageSize - 1);
     const { data: rows, error, count } = await q;

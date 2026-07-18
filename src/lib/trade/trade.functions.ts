@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, type AppRole, type Supa } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { TRADE_DOCS, type TradeDocType } from "./config";
 
 const TRADE_WRITE: AppRole[] = ["owner", "admin", "accountant", "manager"];
@@ -45,7 +46,7 @@ export const listTradeDocs = createServerFn({ method: "POST" })
     if (data.partnerId) q = q.eq("partner_id", data.partnerId);
     if (data.fromDate) q = q.gte("doc_date", data.fromDate);
     if (data.toDate) q = q.lte("doc_date", data.toDate);
-    if (data.search) q = q.or(`doc_no.ilike.%${data.search}%,reference.ilike.%${data.search}%,partner_name.ilike.%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.or(`doc_no.ilike.%${s}%,reference.ilike.%${s}%,partner_name.ilike.%${s}%`); }
     const from = (data.page - 1) * data.pageSize;
     q = q.order("doc_date", { ascending: false }).order("created_at", { ascending: false })
       .range(from, from + data.pageSize - 1);

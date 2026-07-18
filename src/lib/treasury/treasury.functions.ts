@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, TREASURY_WRITE, TREASURY_POST, TREASURY_ADMIN } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { POSTING_RULE_FOR, TREASURY_DOC_TYPES, VOUCHER_FOR, type TreasuryDocType } from "./config";
 
 const DocType = z.enum(TREASURY_DOC_TYPES as unknown as [TreasuryDocType, ...TreasuryDocType[]]);
@@ -159,7 +160,7 @@ export const listTreasuryTxns = createServerFn({ method: "POST" })
     if (data.accountId) q = q.or(`from_account_id.eq.${data.accountId},to_account_id.eq.${data.accountId}`);
     if (data.fromDate) q = q.gte("doc_date", data.fromDate);
     if (data.toDate) q = q.lte("doc_date", data.toDate);
-    if (data.search) q = q.or(`doc_no.ilike.%${data.search}%,reference.ilike.%${data.search}%,description.ilike.%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.or(`doc_no.ilike.%${s}%,reference.ilike.%${s}%,description.ilike.%${s}%`); }
     const from = (data.page - 1) * data.pageSize;
     q = q.order("doc_date", { ascending: false }).order("created_at", { ascending: false })
       .range(from, from + data.pageSize - 1);
