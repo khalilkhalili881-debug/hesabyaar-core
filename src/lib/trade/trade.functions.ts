@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, type AppRole, type Supa } from "@/lib/accounting/_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { TRADE_DOCS, type TradeDocType } from "./config";
 
 const TRADE_WRITE: AppRole[] = ["owner", "admin", "accountant", "manager"];
