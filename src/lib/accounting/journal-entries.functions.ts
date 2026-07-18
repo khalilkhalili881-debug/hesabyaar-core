@@ -120,7 +120,7 @@ export const listJournals = createServerFn({ method: "GET" })
     if (data.voucher_type) q = q.eq("voucher_type", data.voucher_type);
     if (data.from) q = q.gte("posting_date", data.from);
     if (data.to) q = q.lte("posting_date", data.to);
-    if (data.search) q = q.or(`voucher_number.ilike.%${data.search}%,narration.ilike.%${data.search}%,reference_number.ilike.%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.or(`voucher_number.ilike.%${s}%,narration.ilike.%${s}%,reference_number.ilike.%${s}%`); }
     const { data: rows, count, error } = await q
       .order("posting_date", { ascending: false })
       .range(data.offset, data.offset + data.limit - 1);
