@@ -161,7 +161,7 @@ function ReleaseOpsPage() {
           <SectionCard
             title="Feature flag kill-switches"
             description="All flags default ON. Disable an enhancement to instantly fall back to certified baseline behavior."
-            icon={Flag}
+
           >
             <div className="space-y-3">
               {FEATURE_FLAGS.map((f) => {
@@ -201,7 +201,7 @@ function ReleaseOpsPage() {
           <SectionCard
             title="Rollback target"
             description="Suggested last-known-good release for redeployment."
-            icon={History}
+
           >
             {target ? (
               <div className="flex flex-wrap items-center gap-3">
