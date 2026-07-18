@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, WRITE_ROLES } from "./_helpers";
+import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { writeAudit } from "./audit";
 import { VOUCHER_TYPES } from "./voucher-series.functions";
 
