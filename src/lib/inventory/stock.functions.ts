@@ -63,7 +63,7 @@ export const listBalances = createServerFn({ method: "POST" })
       .select("id, warehouse_id, product_id, variant_id, batch_id, qty_on_hand, qty_reserved, qty_damaged, qty_expired, avg_cost, last_movement_at, warehouses(name), products!inner(id, name, sku, min_stock, unit_id, category_id)", { count: "exact" })
       .eq("company_id", data.companyId);
     if (data.warehouseId) q = q.eq("warehouse_id", data.warehouseId);
-    if (data.search) q = q.ilike("products.name", `%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.ilike("products.name", `%${s}%`); }
     const from = (data.page - 1) * data.pageSize;
     q = q.order("last_movement_at", { ascending: false, nullsFirst: false }).range(from, from + data.pageSize - 1);
     const { data: rows, error, count } = await q;
