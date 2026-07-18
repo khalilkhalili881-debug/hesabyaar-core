@@ -17,7 +17,7 @@ import { DataToolbar } from "@/components/data-toolbar";
 import { Plus } from "lucide-react";
 import { VOUCHER_TYPES } from "@/lib/accounting/voucher-series.functions";
 
-export const Route = createFileRoute("/_authenticated/accounting/journal-entries")({
+export const Route = createFileRoute("/_authenticated/accounting/journal-entries/")({
   component: JournalsPage,
 });
 
