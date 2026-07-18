@@ -55,8 +55,8 @@ export const listProducts = createServerFn({ method: "POST" })
     if (data.isFeatured !== undefined) q = q.eq("is_featured", data.isFeatured);
     if (data.tag) q = q.contains("tags", [data.tag]);
     if (data.search) {
-      const s = data.search.replace(/[%_]/g, "");
-      q = q.or(`name.ilike.%${s}%,sku.ilike.%${s}%,barcode.ilike.%${s}%,short_name.ilike.%${s}%`);
+      const s = sanitizeSearchTerm(data.search);
+      if (s) q = q.or(`name.ilike.%${s}%,sku.ilike.%${s}%,barcode.ilike.%${s}%,short_name.ilike.%${s}%`);
     }
     q = q.order("created_at", { ascending: false }).range(data.offset, data.offset + data.limit - 1);
     const { data: rows, error, count } = await q;
