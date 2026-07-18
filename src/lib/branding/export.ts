@@ -8,6 +8,11 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
+import {
+  Document, Packer, Paragraph, Table as DocxTable, TableRow as DocxRow,
+  TableCell as DocxCell, TextRun, HeadingLevel, AlignmentType, WidthType,
+  ShadingType, BorderStyle,
+} from "docx";
 import { loadBranding, type BrandingConfig, type ExportKind } from "./index";
 
 export interface ExportColumn {
@@ -51,9 +56,11 @@ export async function exportReport(payload: ExportPayload): Promise<void> {
   const filename = `${slugify(payload.filename ?? payload.title)}-${new Date().toISOString().slice(0, 10)}`;
 
   switch (payload.kind) {
-    case "pdf":  return exportPdf(payload, brand, filename);
-    case "xlsx": return exportXlsx(payload, brand, filename);
-    case "csv":  return exportCsv(payload, filename);
+    case "pdf":   return exportPdf(payload, brand, filename);
+    case "xlsx":  return exportXlsx(payload, brand, filename);
+    case "csv":   return exportCsv(payload, filename);
+    case "docx":  return exportDocx(payload, brand, filename);
+    case "print": return exportPrint(payload, brand);
   }
 }
 
