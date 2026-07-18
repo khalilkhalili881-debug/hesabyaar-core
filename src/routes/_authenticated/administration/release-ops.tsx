@@ -9,8 +9,6 @@ import {
   Circle,
   XCircle,
   MinusCircle,
-  Flag,
-  History,
   Power,
 } from "lucide-react";
 import { PageContainer, PageHeader, SectionCard } from "@/components/ui/page-header";
