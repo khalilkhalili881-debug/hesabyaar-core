@@ -6,11 +6,9 @@ import { pnl } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
 import { PeriodPicker, defaultPeriod, type PeriodPickerValue } from "@/components/reports/PeriodPicker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
 import { compare } from "@/lib/reports/periods";
 import { cn } from "@/lib/utils";
-import { exportToExcel, exportToPdf } from "@/lib/export";
-import { Download, FileDown } from "lucide-react";
+import { ReportPage } from "@/components/branding/ReportPage";
 
 export const Route = createFileRoute("/_authenticated/reports/pnl")({ component: PnlReport });
 
@@ -74,101 +72,115 @@ function PnlReport() {
     previous: op.previous + otherInc.previous - otherExp.previous - tax.previous,
   };
 
-  const columns = [
-    { header: "Section", accessor: (r: (typeof merged)[number]) => r.section },
-    { header: "Code", accessor: (r: (typeof merged)[number]) => r.code },
-    { header: "Account", accessor: (r: (typeof merged)[number]) => r.name },
-    { header: "Current", accessor: (r: (typeof merged)[number]) => r.current },
-    { header: "Previous", accessor: (r: (typeof merged)[number]) => r.previous },
-    { header: "Variance", accessor: (r: (typeof merged)[number]) => r.current - r.previous },
-  ];
+  const buildPayload = () => ({
+    title: "Profit & Loss",
+    subtitle: `${period.current.from} → ${period.current.to}`,
+    filename: "profit-and-loss",
+    meta: [
+      { label: "Company", value: company?.name ?? "—" },
+      { label: "Currency", value: currency },
+      { label: "Period", value: `${period.current.from} → ${period.current.to}` },
+      { label: "Comparative", value: `${period.previous.from} → ${period.previous.to}` },
+    ],
+    columns: [
+      { header: "Section", key: "section" },
+      { header: "Code", key: "code" },
+      { header: "Account", key: "name" },
+      { header: "Current", key: "current", align: "right" as const, format: (v: unknown) => fmt(Number(v ?? 0)) },
+      { header: "Previous", key: "previous", align: "right" as const, format: (v: unknown) => fmt(Number(v ?? 0)) },
+      { header: "Variance", key: "variance", align: "right" as const, format: (_: unknown, r: Record<string, unknown>) => fmt(Number(r.current ?? 0) - Number(r.previous ?? 0)) },
+    ],
+    rows: merged as unknown as Array<Record<string, unknown>>,
+    totals: {
+      section: "Net Profit",
+      code: "",
+      name: "",
+      current: fmt(net.current),
+      previous: fmt(net.previous),
+      variance: fmt(net.current - net.previous),
+    },
+  });
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Profit &amp; Loss</h1>
-          <p className="text-sm text-muted-foreground">Comparative income statement</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => exportToExcel("pnl", columns, merged)}><Download className="h-4 w-4" /> Excel</Button>
-          <Button variant="outline" size="sm" onClick={() => exportToPdf("Profit and Loss", columns, merged)}><FileDown className="h-4 w-4" /> PDF</Button>
-        </div>
-      </div>
-
-      <div className="rounded-lg border bg-background p-3">
-        <PeriodPicker value={period} onChange={setPeriod} />
-      </div>
-
-      <div className="rounded-lg border bg-background">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Account</TableHead>
-              <TableHead className="text-right">Current</TableHead>
-              <TableHead className="text-right">Previous</TableHead>
-              <TableHead className="text-right">Variance</TableHead>
-              <TableHead className="text-right">Var %</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {SECTIONS.map((s) => {
-              const rows = merged.filter((r) => r.section === s.key);
-              if (rows.length === 0) return null;
-              const total = sumBySection(merged, s.key);
-              const v = compare(total.current, total.previous);
-              return (
-                <Fragment key={s.key}>
-                  <TableRow key={s.key} className="bg-muted/30">
-                    <TableCell className="font-semibold">{s.label}</TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">{fmt(total.current)}</TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">{fmt(total.previous)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{fmt(v.absolute)}</TableCell>
-                    <TableCell className={cn("text-right tabular-nums text-xs", v.percent !== null && (v.percent > 0 ? "text-emerald-600" : v.percent < 0 ? "text-red-600" : ""))}>
-                      {v.percent === null ? "—" : `${v.percent > 0 ? "+" : ""}${v.percent.toFixed(1)}%`}
-                    </TableCell>
-                  </TableRow>
-                  {rows.map((r) => {
-                    const vr = compare(r.current, r.previous);
-                    return (
-                      <TableRow key={r.code + s.key}>
-                        <TableCell className="pl-8 text-sm"><span className="font-mono text-xs text-muted-foreground mr-2">{r.code}</span>{r.name}</TableCell>
-                        <TableCell className="text-right tabular-nums">{fmt(r.current)}</TableCell>
-                        <TableCell className="text-right tabular-nums">{fmt(r.previous)}</TableCell>
-                        <TableCell className="text-right tabular-nums text-xs">{fmt(vr.absolute)}</TableCell>
-                        <TableCell className={cn("text-right tabular-nums text-xs", vr.percent !== null && (vr.percent > 0 ? "text-emerald-600" : vr.percent < 0 ? "text-red-600" : ""))}>
-                          {vr.percent === null ? "—" : `${vr.percent > 0 ? "+" : ""}${vr.percent.toFixed(1)}%`}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </Fragment>
-              );
-            })}
-            <TableRow className="border-t-2 bg-muted/60">
-              <TableCell className="font-semibold">Gross Profit</TableCell>
-              <TableCell className="text-right font-semibold tabular-nums">{fmt(gp.current)}</TableCell>
-              <TableCell className="text-right font-semibold tabular-nums">{fmt(gp.previous)}</TableCell>
-              <TableCell className="text-right tabular-nums">{fmt(gp.current - gp.previous)}</TableCell>
-              <TableCell />
-            </TableRow>
-            <TableRow className="bg-muted/60">
-              <TableCell className="font-semibold">Operating Profit</TableCell>
-              <TableCell className="text-right font-semibold tabular-nums">{fmt(op.current)}</TableCell>
-              <TableCell className="text-right font-semibold tabular-nums">{fmt(op.previous)}</TableCell>
-              <TableCell className="text-right tabular-nums">{fmt(op.current - op.previous)}</TableCell>
-              <TableCell />
-            </TableRow>
-            <TableRow className="bg-primary/10">
-              <TableCell className="font-bold">Net Profit</TableCell>
-              <TableCell className="text-right font-bold tabular-nums">{fmt(net.current)}</TableCell>
-              <TableCell className="text-right font-bold tabular-nums">{fmt(net.previous)}</TableCell>
-              <TableCell className="text-right tabular-nums">{fmt(net.current - net.previous)}</TableCell>
-              <TableCell />
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+    <ReportPage
+      title="Profit & Loss"
+      subtitle="Comparative income statement"
+      docType="pnl"
+      exportPayload={buildPayload}
+      toolbar={<PeriodPicker value={period} onChange={setPeriod} />}
+      meta={[
+        { label: "Currency", value: currency },
+        { label: "Period", value: `${period.current.from} → ${period.current.to}` },
+        { label: "Compare", value: `${period.previous.from} → ${period.previous.to}` },
+      ]}
+    >
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Account</TableHead>
+            <TableHead className="text-right">Current</TableHead>
+            <TableHead className="text-right">Previous</TableHead>
+            <TableHead className="text-right">Variance</TableHead>
+            <TableHead className="text-right">Var %</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {SECTIONS.map((s) => {
+            const rows = merged.filter((r) => r.section === s.key);
+            if (rows.length === 0) return null;
+            const total = sumBySection(merged, s.key);
+            const v = compare(total.current, total.previous);
+            return (
+              <Fragment key={s.key}>
+                <TableRow key={s.key} className="bg-muted/30">
+                  <TableCell className="font-semibold">{s.label}</TableCell>
+                  <TableCell className="text-right font-semibold tabular-nums">{fmt(total.current)}</TableCell>
+                  <TableCell className="text-right font-semibold tabular-nums">{fmt(total.previous)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{fmt(v.absolute)}</TableCell>
+                  <TableCell className={cn("text-right tabular-nums text-xs", v.percent !== null && (v.percent > 0 ? "text-emerald-600" : v.percent < 0 ? "text-red-600" : ""))}>
+                    {v.percent === null ? "—" : `${v.percent > 0 ? "+" : ""}${v.percent.toFixed(1)}%`}
+                  </TableCell>
+                </TableRow>
+                {rows.map((r) => {
+                  const vr = compare(r.current, r.previous);
+                  return (
+                    <TableRow key={r.code + s.key}>
+                      <TableCell className="pl-8 text-sm"><span className="font-mono text-xs text-muted-foreground mr-2">{r.code}</span>{r.name}</TableCell>
+                      <TableCell className="text-right tabular-nums">{fmt(r.current)}</TableCell>
+                      <TableCell className="text-right tabular-nums">{fmt(r.previous)}</TableCell>
+                      <TableCell className="text-right tabular-nums text-xs">{fmt(vr.absolute)}</TableCell>
+                      <TableCell className={cn("text-right tabular-nums text-xs", vr.percent !== null && (vr.percent > 0 ? "text-emerald-600" : vr.percent < 0 ? "text-red-600" : ""))}>
+                        {vr.percent === null ? "—" : `${vr.percent > 0 ? "+" : ""}${vr.percent.toFixed(1)}%`}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </Fragment>
+            );
+          })}
+          <TableRow className="border-t-2 bg-muted/60">
+            <TableCell className="font-semibold">Gross Profit</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(gp.current)}</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(gp.previous)}</TableCell>
+            <TableCell className="text-right tabular-nums">{fmt(gp.current - gp.previous)}</TableCell>
+            <TableCell />
+          </TableRow>
+          <TableRow className="bg-muted/60">
+            <TableCell className="font-semibold">Operating Profit</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(op.current)}</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(op.previous)}</TableCell>
+            <TableCell className="text-right tabular-nums">{fmt(op.current - op.previous)}</TableCell>
+            <TableCell />
+          </TableRow>
+          <TableRow className="bg-primary/10">
+            <TableCell className="font-bold">Net Profit</TableCell>
+            <TableCell className="text-right font-bold tabular-nums">{fmt(net.current)}</TableCell>
+            <TableCell className="text-right font-bold tabular-nums">{fmt(net.previous)}</TableCell>
+            <TableCell className="text-right tabular-nums">{fmt(net.current - net.previous)}</TableCell>
+            <TableCell />
+          </TableRow>
+        </TableBody>
+      </Table>
+    </ReportPage>
   );
 }
