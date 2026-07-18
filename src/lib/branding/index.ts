@@ -13,7 +13,7 @@
 
 export type PaperSize = "A4" | "Letter" | "A5";
 export type PaperOrientation = "portrait" | "landscape";
-export type ExportKind = "pdf" | "xlsx" | "csv";
+export type ExportKind = "pdf" | "xlsx" | "csv" | "docx" | "print";
 
 export interface SignatureBlock {
   id: string;
