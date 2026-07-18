@@ -77,7 +77,7 @@ function ReleaseOpsPage() {
       <PageHeader
         title="Release Operations"
         description={`Deploy checklist, validation and rollback workflow for ${CURRENT_RELEASE.name} (v${CURRENT_RELEASE.version}).`}
-        icon={ShieldCheck}
+        icon={<ShieldCheck className="h-5 w-5" />}
         actions={
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => resetRun()}>
