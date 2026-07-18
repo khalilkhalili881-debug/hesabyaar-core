@@ -217,7 +217,7 @@ export const listStockTxns = createServerFn({ method: "POST" })
     if (data.warehouseId) q = q.or(`warehouse_id.eq.${data.warehouseId},dest_warehouse_id.eq.${data.warehouseId}`);
     if (data.txnType) q = q.eq("txn_type", data.txnType as StockTxnType);
     if (data.status) q = q.eq("status", data.status as "draft" | "posted" | "cancelled");
-    if (data.search) q = q.ilike("doc_no", `%${data.search}%`);
+    if (data.search) { const s = sanitizeSearchTerm(data.search); if (s) q = q.ilike("doc_no", `%${s}%`); }
     if (data.dateFrom) q = q.gte("txn_date", data.dateFrom);
     if (data.dateTo) q = q.lte("txn_date", data.dateTo);
     const from = (data.page - 1) * data.pageSize;
