@@ -156,11 +156,11 @@ function FinancialOverview({
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-7xl space-y-8 py-2 sm:py-4">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-primary">{company?.name ?? "Your business"}</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Financial overview</h1>
+          <p className="text-sm font-medium text-muted-foreground">{company?.name ?? "Your business"}</p>
+          <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Financial overview</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Your business at a glance · {period.current.label} · {currency}
           </p>
@@ -190,7 +190,7 @@ function FinancialOverview({
         </div>
       )}
 
-      <main className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <main className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         <PillarCard
           number="01"
           title="Revenue & income"
@@ -199,7 +199,7 @@ function FinancialOverview({
           tone="success"
           action={{ label: "View sales invoices", to: "/trade/sales-invoices" }}
         >
-          <PrimaryMetric value={money(totalIncome)} loading={kpi.isLoading} />
+          <PrimaryMetric value={money(totalIncome)} loading={kpi.isLoading} valueClassName="text-success" />
           <div className="space-y-2">
             <MetricRow label="Sales revenue" value={money(snapshot?.revenue)} loading={kpi.isLoading} />
             <MetricRow label="Other income" value={money(snapshot?.other_income)} loading={kpi.isLoading} />
@@ -229,16 +229,16 @@ function FinancialOverview({
           title="Costs & expenses"
           description="What it cost to run your business"
           icon={CircleDollarSign}
-          tone="warning"
+          tone="destructive"
           action={{ label: "Review expenses", to: "/reports/expense-summary" }}
         >
-          <PrimaryMetric value={money(totalCosts)} loading={kpi.isLoading} />
+          <PrimaryMetric value={money(totalCosts)} loading={kpi.isLoading} valueClassName="text-destructive" />
           <div className="space-y-2">
             <MetricRow label="Cost of goods sold" value={money(snapshot?.cogs)} loading={kpi.isLoading} />
             <MetricRow label="Operating expenses" value={money(snapshot?.operating_expenses)} loading={kpi.isLoading} />
             <MetricRow label="Other expenses" value={money(snapshot?.other_expenses)} loading={kpi.isLoading} />
           </div>
-          <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
+          <p className="border-t pt-4 text-sm text-muted-foreground">
             Review operating expenses regularly to protect your margin.
           </p>
         </PillarCard>
@@ -248,7 +248,7 @@ function FinancialOverview({
           title="Cash & bank balances"
           description="Money available right now"
           icon={Landmark}
-          tone="info"
+          tone="primary"
           action={{ label: "View cash accounts", to: "/treasury/accounts" }}
         >
           <PrimaryMetric
@@ -259,7 +259,7 @@ function FinancialOverview({
             <MetricRow label="Cash on hand" value={money(balances.data ? cash : undefined)} loading={balances.isLoading} icon={Wallet} />
             <MetricRow label="Bank accounts" value={money(balances.data ? bank : undefined)} loading={balances.isLoading} icon={Banknote} />
           </div>
-          <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
+          <p className="border-t pt-4 text-sm text-muted-foreground">
             {balances.data ? `${accounts.length} active cash and bank ${accounts.length === 1 ? "account" : "accounts"}.` : "Current account balances will appear here."}
           </p>
         </PillarCard>
@@ -275,9 +275,9 @@ function FinancialOverview({
           <PrimaryMetric value={money(snapshot?.working_capital)} loading={kpi.isLoading} />
           <div className="space-y-2">
             <MetricRow label="Receivables to collect" value={money(snapshot?.accounts_receivable)} loading={kpi.isLoading} />
-            <MetricRow label="Payables due" value={money(snapshot?.accounts_payable)} loading={kpi.isLoading} />
+            <MetricRow label="Payables due" value={money(snapshot?.accounts_payable)} loading={kpi.isLoading} valueClassName="text-destructive" />
           </div>
-          <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
+          <p className="border-t pt-4 text-sm text-muted-foreground">
             Collect outstanding invoices and plan upcoming supplier payments.
           </p>
         </PillarCard>
@@ -332,20 +332,19 @@ function PillarCard({
   title: string;
   description: string;
   icon: LucideIcon;
-  tone: "primary" | "success" | "warning" | "info";
+  tone: "primary" | "success" | "destructive";
   action?: { label: string; to: string };
   className?: string;
   children: React.ReactNode;
 }) {
   const tones = {
-    primary: "bg-primary/10 text-primary",
+    primary: "bg-muted text-foreground",
     success: "bg-success/10 text-success",
-    warning: "bg-warning/10 text-warning",
-    info: "bg-info/10 text-info",
+    destructive: "bg-destructive/10 text-destructive",
   };
 
   return (
-    <Card className={cn("flex flex-col shadow-elevation-1", className)}>
+    <Card className={cn("flex min-w-0 flex-col", className)}>
       <CardHeader className="pb-4">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -382,7 +381,7 @@ function PrimaryMetric({
   valueClassName?: string;
 }) {
   if (loading) return <Skeleton className="h-10 w-44" />;
-  return <p className={cn("text-3xl font-semibold tracking-tight tabular-nums", valueClassName)}>{value}</p>;
+  return <p className={cn("break-words text-3xl font-semibold leading-tight tabular-nums", valueClassName)}>{value}</p>;
 }
 
 function MetricRow({
@@ -390,11 +389,13 @@ function MetricRow({
   value,
   loading = false,
   icon: Icon,
+  valueClassName,
 }: {
   label: string;
   value: string | undefined;
   loading?: boolean;
   icon?: LucideIcon;
+  valueClassName?: string;
 }) {
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
@@ -405,7 +406,7 @@ function MetricRow({
       {loading ? (
         <Skeleton className="h-4 w-20 shrink-0" />
       ) : (
-        <span className="shrink-0 font-medium tabular-nums">{value ?? "—"}</span>
+        <span className={cn("shrink-0 font-semibold tabular-nums", valueClassName)}>{value ?? "—"}</span>
       )}
     </div>
   );

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Presentation architecture
+- Keep shared theme roles in `src/styles.css` and consume semantic tokens through shared UI components; this keeps light/dark styling consistent without changing certified business logic.

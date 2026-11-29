@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (hasNoCompanies) return <OnboardingGate>{children}</OnboardingGate>;
 
   return (
-    <div className="flex min-h-dvh w-full bg-muted/30">
+    <div className="flex min-h-dvh w-full bg-background">
       <aside
         className={cn(
           "sticky top-0 hidden h-dvh shrink-0 border-r transition-[width] duration-200 lg:block",
@@ -94,7 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur lg:px-4">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card px-3 lg:px-4">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu">
