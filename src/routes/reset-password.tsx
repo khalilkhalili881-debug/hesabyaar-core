@@ -71,7 +71,7 @@ function ResetPasswordPage() {
     }
     setDone(true);
     toast.success("Password updated");
-    setTimeout(() => navigate({ to: "/auth", replace: true }), 1200);
+    setTimeout(() => navigate({ to: "/auth", search: { next: undefined }, replace: true }), 1200);
   }
 
   return (

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/administration/$section")(
   ),
   errorComponent: ({ error }) => (
     <PageContainer>
-      <PageHeader title="Unable to load section" description={error?.message ?? "Unknown error"} />
+      <PageHeader title="Unable to load section" description={error instanceof Error ? error.message : "Unknown error"} />
     </PageContainer>
   ),
 });
