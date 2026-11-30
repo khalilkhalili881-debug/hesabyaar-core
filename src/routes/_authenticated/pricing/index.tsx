@@ -1,10 +1,13 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Tag, Percent, Ticket, Layers, Landmark, ShieldCheck, History, CheckSquare, Calculator, Megaphone,
 } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/pricing/")({ component: PricingHome });
+export const Route = createFileRoute("/_authenticated/pricing/")({
+  head: () => pageHead("Pricing | eKhata", "Pricing in eKhata: manage your business finances and daily operations."),
+ component: PricingHome });
 
 const TILES = [
   { to: "/master-data/price-lists", icon: Tag, label: "Price Lists", desc: "Retail, wholesale, dealer, VIP..." },

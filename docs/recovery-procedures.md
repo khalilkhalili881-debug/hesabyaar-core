@@ -1,4 +1,4 @@
-# Recovery Procedures — HesabYaar ERP v1.8.5
+# Recovery Procedures — eKhata ERP v1.8.5
 
 Step-by-step procedures for administrators recovering from specific failure
 scenarios. Pair with `disaster-recovery.md` (concepts) and

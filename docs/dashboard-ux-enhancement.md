@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.5.2 — Dashboard & Role-Based UX Enhancement
+# eKhata ERP v1.5.2 — Dashboard & Role-Based UX Enhancement
 
 Release: **v1.5.2**
 Scope: **UX / presentation only** — no accounting, database, posting-rule, or

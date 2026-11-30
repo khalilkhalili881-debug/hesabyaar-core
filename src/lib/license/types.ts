@@ -1,5 +1,5 @@
 /**
- * HesabYaar ERP v1.8.8 — Offline License & Enterprise Resilience System
+ * eKhata ERP v1.8.8 — Offline License & Enterprise Resilience System
  * License domain types. Additive presentation/storage layer only.
  * No certified business logic depends on these types.
  */

@@ -1,4 +1,4 @@
-# HesabYaar ERP — Enterprise Architecture Freeze
+# eKhata ERP — Enterprise Architecture Freeze
 
 **Version:** 1.0.0 — Core Platform
 **Date:** 2026-07-13
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-The HesabYaar ERP core platform is stabilized, verified, and frozen at version **1.0.0**. All future development MUST follow the extension rules in §10 and MUST NOT modify the modules, contracts, or database objects listed in §3–§6 without a formal versioned deprecation cycle.
+The eKhata ERP core platform is stabilized, verified, and frozen at version **1.0.0**. All future development MUST follow the extension rules in §10 and MUST NOT modify the modules, contracts, or database objects listed in §3–§6 without a formal versioned deprecation cycle.
 
 - Public tables: **133** — all RLS-enabled, 0 exposed
 - Foreign keys: **470**
@@ -176,4 +176,4 @@ New modules integrate WITHOUT touching core:
 - No blockers.
 - All future modules must follow §8 Plugin Architecture and §9 Extensibility Principles.
 
-**Signed off:** HesabYaar ERP Core Platform is stable, frozen, and ready to serve as the permanent foundation for all future modules.
+**Signed off:** eKhata ERP Core Platform is stable, frozen, and ready to serve as the permanent foundation for all future modules.

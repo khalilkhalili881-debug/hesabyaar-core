@@ -78,7 +78,7 @@ export interface GeneralSettings {
 }
 
 export const DEFAULT_GENERAL: GeneralSettings = {
-  applicationName: "HesabYaar ERP",
+  applicationName: "eKhata ERP",
   companyName: "",
   defaultLanguage: "en",
   timeZone: "Asia/Kabul",
@@ -297,7 +297,10 @@ function save<T>(slug: string, next: T, label: string) {
   } catch { /* audit optional */ }
 }
 
-export const loadGeneral   = () => load("general",     DEFAULT_GENERAL);
+export const loadGeneral = () => {
+  const settings = load("general", DEFAULT_GENERAL);
+  return settings.applicationName === "HesabYaar ERP" ? { ...settings, applicationName: DEFAULT_GENERAL.applicationName } : settings;
+};
 export const saveGeneral   = (v: GeneralSettings)   => save("general",     v, "General");
 
 export const loadAppearance = () => load("appearance", DEFAULT_APPEARANCE);

@@ -1,4 +1,4 @@
-# HesabYaar ERP — Final UI Certification
+# eKhata ERP — Final UI Certification
 
 **Release:** v1.7.0 — Premium Enterprise Polish & Brand Excellence
 **Date:** 2026-07-13
@@ -6,7 +6,7 @@
 
 ## Certification statement
 
-HesabYaar ERP v1.7.0 is certified as **enterprise-ready** across visual quality, brand consistency, accessibility, and interaction design. The product presents as a single, unified enterprise application comparable to Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, and Stripe/Notion/Linear/Atlassian/Slack-class SaaS.
+eKhata ERP v1.7.0 is certified as **enterprise-ready** across visual quality, brand consistency, accessibility, and interaction design. The product presents as a single, unified enterprise application comparable to Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, and Stripe/Notion/Linear/Atlassian/Slack-class SaaS.
 
 ## Certification matrix
 
@@ -61,4 +61,4 @@ The following are now considered **visually frozen** at v1.7.0. Future changes r
 
 ## Sign-off
 
-HesabYaar ERP v1.7.0 is approved for release. The product is a globally competitive ERP with enterprise-grade visual quality, premium user experience, unified branding, and a single consistent design language.
+eKhata ERP v1.7.0 is approved for release. The product is a globally competitive ERP with enterprise-grade visual quality, premium user experience, unified branding, and a single consistent design language.

@@ -1,4 +1,4 @@
-# Backup User Guide — HesabYaar ERP v1.8.5
+# Backup User Guide — eKhata ERP v1.8.5
 
 This is the operator-facing guide for the **Administration → Backup &
 Recovery Center**. It is written for owners, system administrators, and

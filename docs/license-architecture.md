@@ -1,4 +1,4 @@
-# License Architecture — HesabYaar ERP v1.8.8
+# License Architecture — eKhata ERP v1.8.8
 
 Additive, offline-first license framework. No certified business logic
 (accounting, reporting, journals, posting) depends on this module — it is a

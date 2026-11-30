@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -12,7 +13,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/pricing/evaluator")({ component: Page });
+export const Route = createFileRoute("/_authenticated/pricing/evaluator")({
+  head: () => pageHead("Pricing \u00b7 Evaluator | eKhata", "Pricing \u00b7 Evaluator in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId, branchId } = useActiveCompany();

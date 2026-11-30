@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +11,9 @@ import { Button } from "@/components/ui/button";
 import { exportToExcel, exportToPdf, exportToCsv } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/inventory-valuation")({ component: InventoryValuationPage });
+export const Route = createFileRoute("/_authenticated/reports/inventory-valuation")({
+  head: () => pageHead("Reports \u00b7 Inventory Valuation | eKhata", "Reports \u00b7 Inventory Valuation in eKhata: manage your business finances and daily operations."),
+ component: InventoryValuationPage });
 
 function InventoryValuationPage() {
   const { companyId, company } = useActiveCompany();

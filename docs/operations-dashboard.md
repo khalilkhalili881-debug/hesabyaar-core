@@ -1,4 +1,4 @@
-# Operations Dashboard Guide — HesabYaar ERP v1.8.9
+# Operations Dashboard Guide — eKhata ERP v1.8.9
 
 The Enterprise Control Center is the single operational surface for
 administrators.

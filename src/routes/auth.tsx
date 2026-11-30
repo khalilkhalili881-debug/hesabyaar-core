@@ -46,10 +46,19 @@ import { loadAuthSettings } from "@/lib/auth/settings";
 import { ClientMountGuard, FullscreenLoadingFallback } from "@/components/system/ClientMountGuard";
 
 import { VERSION } from "@/lib/release";
+import { BrandLogo } from "@/components/ui/brand-logo";
 const APP_VERSION = VERSION.displayVersion;
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Sign in | eKhata" },
+    { name: "description", content: "Sign in to your eKhata business workspace." },
+    { property: "og:title", content: "Sign in | eKhata" },
+    { property: "og:description", content: "Secure access to your eKhata finances and business reports." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   validateSearch: (s: Record<string, unknown>) => ({
     next: typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//") ? s.next : undefined,
   }),
@@ -142,7 +151,7 @@ function AuthPageInner() {
 
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-background via-background to-muted/40">
+    <div className="min-h-dvh bg-background">
       <TopBar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -155,12 +164,12 @@ function AuthPageInner() {
         <BrandPanel />
 
         <section className="mx-auto w-full max-w-md">
-          <div className="rounded-2xl border bg-card/80 p-6 shadow-lg backdrop-blur sm:p-8">
+          <div className="rounded-lg border bg-card p-6 shadow-elevation-1 sm:p-8">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h1 className="text-lg font-semibold tracking-tight">
                   {view.kind === "signin"
-                    ? "Sign in to HesabYaar"
+                    ? "Sign in to eKhata"
                     : view.kind === "forgot"
                       ? "Recover your account"
                       : view.kind === "otp"
@@ -260,17 +269,14 @@ function TopBar({
   return (
     <header className="flex h-16 items-center justify-between border-b bg-background/60 px-4 backdrop-blur md:px-8">
       <div className="flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold">
-          HY
-        </div>
-        <span className="text-sm font-semibold">HesabYaar ERP</span>
+        <BrandLogo className="h-6 sm:h-7" />
         <span className="ml-2 hidden rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-block">
           {APP_VERSION}
         </span>
       </div>
       <div className="flex items-center gap-1">
         <span
-          className={`hidden items-center gap-1 rounded-full border px-2 py-1 text-xs sm:inline-flex ${online ? "border-emerald-500/30 text-emerald-600 dark:text-emerald-400" : "border-amber-500/30 text-amber-600 dark:text-amber-400"}`}
+          className={`hidden items-center gap-1 rounded-full border px-2 py-1 text-xs sm:inline-flex ${online ? "border-success/30 text-success" : "border-warning/30 text-warning"}`}
           aria-live="polite"
         >
           {online ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
@@ -312,15 +318,9 @@ function BrandPanel() {
     { icon: Lock, title: "Certified accounting", body: "Frozen journal, ledger, and reporting engines." },
   ];
   return (
-    <aside className="relative hidden overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/10 via-primary/5 to-background p-10 md:block">
+    <aside className="hidden py-10 md:block">
       <div className="mb-8 flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground shadow-lg">
-          HY
-        </div>
-        <div>
-          <div className="text-lg font-semibold">HesabYaar ERP</div>
-          <div className="text-xs text-muted-foreground">Enterprise Suite</div>
-        </div>
+        <BrandLogo className="h-11" />
       </div>
       <h2 className="mb-2 text-2xl font-semibold leading-tight">
         Welcome back.
@@ -344,8 +344,6 @@ function BrandPanel() {
           </li>
         ))}
       </ul>
-      <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
     </aside>
   );
 }
@@ -1063,7 +1061,7 @@ function FooterLinks() {
         Terms of Service
       </a>
       <span aria-hidden>·</span>
-      <span>© {new Date().getFullYear()} HesabYaar</span>
+      <span>© {new Date().getFullYear()} eKhata</span>
     </footer>
   );
 }

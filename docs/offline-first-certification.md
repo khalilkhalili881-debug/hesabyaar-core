@@ -1,4 +1,4 @@
-# Offline-First Certification — HesabYaar ERP v1.9.0
+# Offline-First Certification — eKhata ERP v1.9.0
 
 **Release:** Offline-First Enterprise Certified Edition
 **Scope:** Certification-only. No changes to certified business functionality.

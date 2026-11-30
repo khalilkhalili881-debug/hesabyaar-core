@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -7,7 +8,9 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 
-export const Route = createFileRoute("/_authenticated/pricing/history")({ component: Page });
+export const Route = createFileRoute("/_authenticated/pricing/history")({
+  head: () => pageHead("Pricing \u00b7 History | eKhata", "Pricing \u00b7 History in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

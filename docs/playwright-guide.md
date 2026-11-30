@@ -1,6 +1,6 @@
 # Playwright Guide (v1.9.3)
 
-Practical reference for extending the HesabYaar E2E suite.
+Practical reference for extending the eKhata E2E suite.
 
 ## Install
 

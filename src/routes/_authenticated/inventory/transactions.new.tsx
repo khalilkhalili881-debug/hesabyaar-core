@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
@@ -15,7 +16,9 @@ import { useActiveCompany } from "@/lib/active-company";
 import { createStockTxn } from "@/lib/inventory/stock.functions";
 import { STOCK_TXN_TYPES, useProductLookup, useWarehouses } from "@/lib/inventory/hooks";
 
-export const Route = createFileRoute("/_authenticated/inventory/transactions/new")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/transactions/new")({
+  head: () => pageHead("Inventory \u00b7 Transactions \u00b7 New | eKhata", "Inventory \u00b7 Transactions \u00b7 New in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 type Line = { product_id: string; quantity: string; unit_cost: string; notes: string };
 

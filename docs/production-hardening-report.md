@@ -1,6 +1,6 @@
 # Production Hardening Report — v2.0.2
 
-Release: **HesabYaar ERP v2.0.2 — Enterprise Production Hardening & Final Optimization**
+Release: **eKhata ERP v2.0.2 — Enterprise Production Hardening & Final Optimization**
 Date: 2026-07-13
 Channel: production · QA: certified · Certification: enterprise-certified
 Health Score: **98 / 100** (up from 92/100)

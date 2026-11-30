@@ -73,7 +73,7 @@ export function FullscreenLoadingFallback({ label }: { label?: string } = {}) {
     >
       <div className="flex flex-col items-center gap-3 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        <span className="text-sm">{label ?? "Preparing HesabYaar…"}</span>
+        <span className="text-sm">{label ?? "Preparing eKhata…"}</span>
       </div>
     </div>
   );

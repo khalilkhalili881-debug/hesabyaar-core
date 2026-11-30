@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useActiveCompany } from "@/lib/active-company";
@@ -13,16 +14,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/control-center")({
   component: ControlCenterPage,
-  head: () => ({
-    meta: [
-      { title: "Enterprise Control Center — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Unified administration dashboard: system health, sync, backup, offline, security, license and device visibility.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Control Center | eKhata", "Administration \u00b7 Control Center in eKhata: manage your business finances and daily operations."),
 });
 
 function ControlCenterPage() {

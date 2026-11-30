@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +11,9 @@ import { Button } from "@/components/ui/button";
 import { exportToExcel, exportToPdf, exportToCsv } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/equity-changes")({ component: EquityChangesPage });
+export const Route = createFileRoute("/_authenticated/reports/equity-changes")({
+  head: () => pageHead("Reports \u00b7 Equity Changes | eKhata", "Reports \u00b7 Equity Changes in eKhata: manage your business finances and daily operations."),
+ component: EquityChangesPage });
 
 function EquityChangesPage() {
   const { companyId, branchId, company } = useActiveCompany();

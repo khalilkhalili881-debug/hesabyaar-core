@@ -3,7 +3,7 @@
 ## Summary
 
 Introduces a global **`ClientMountGuard`** primitive and a standardized
-route-level Suspense strategy across every `ssr: false` route in HesabYaar
+route-level Suspense strategy across every `ssr: false` route in eKhata
 ERP. Eliminates the class of hydration mismatches caused by browser-only
 reads in `useState` initializers or render-phase code paths, and guarantees
 a consistent Skeleton/Loader fallback in place of blank screens.

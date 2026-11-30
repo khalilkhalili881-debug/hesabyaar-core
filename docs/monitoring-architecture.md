@@ -1,4 +1,4 @@
-# HesabYaar ERP — Monitoring Architecture (v1.9.4)
+# eKhata ERP — Monitoring Architecture (v1.9.4)
 
 The Enterprise Monitoring & Observability layer is **strictly additive**. It
 never mutates certified business data (Core Platform, Accounting, Reporting,

@@ -1,5 +1,5 @@
 /**
- * HesabYaar ERP v1.8.8 — License Engine
+ * eKhata ERP v1.8.8 — License Engine
  * Local-first, additive license framework. Uses window.localStorage when
  * available and an in-memory fallback for SSR / restricted environments.
  * No certified business logic is affected by this module.
@@ -204,7 +204,7 @@ export function activateLicense(input: ActivateLicenseInput, actor = "owner"): L
     status: "active",
     gracePeriodDays: input.gracePeriodDays ?? defaultGraceForPlan(input.plan),
     installationId: listInstallations()[0]?.installationId ?? registerInstallation("Primary Device").installationId,
-    issuedBy: input.issuedBy ?? "HesabYaar License Authority",
+    issuedBy: input.issuedBy ?? "eKhata License Authority",
     notes: input.notes,
   };
   const record: LicenseRecord = { ...base, signature: signatureOf(base) };

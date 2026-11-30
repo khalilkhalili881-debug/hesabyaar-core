@@ -10,7 +10,7 @@ Reviewed against `skill/accessibility` and the Lovable accessibility guidance.
   - `src/components/trade/TradeDocEditor.tsx` (remove row)
   - `src/components/accounting/RecurringJournalEditor.tsx` (remove line)
 - `src/routes/__root.tsx` `NotFoundComponent` and `ErrorComponent` now use `min-h-dvh` so iOS Safari renders full-viewport shells correctly.
-- Head metadata now reflects the real product (`HesabYaar ERP — Enterprise`) for SEO and social sharing.
+- Head metadata now reflects the real product (`eKhata ERP — Enterprise`) for SEO and social sharing.
 
 ## Verified good
 - shadcn primitives already carry Radix ARIA (Dialog, DropdownMenu, Popover, Sheet, Command).

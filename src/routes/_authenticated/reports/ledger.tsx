@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -12,7 +13,9 @@ import { Button } from "@/components/ui/button";
 import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
 import { Download, FileDown, FileText, ExternalLink } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/ledger")({ component: LedgerReport });
+export const Route = createFileRoute("/_authenticated/reports/ledger")({
+  head: () => pageHead("Reports \u00b7 Ledger | eKhata", "Reports \u00b7 Ledger in eKhata: manage your business finances and daily operations."),
+ component: LedgerReport });
 
 const REF_LINKS: Record<string, (id: string) => string | null> = {
   sales_invoice: (id) => `/trade/sales-invoices/${id}`,

@@ -1,4 +1,4 @@
-# HesabYaar ERP v2.0.5 — Enterprise UI Visibility Recovery, Executive Dashboard & Professional Reporting System
+# eKhata ERP v2.0.5 — Enterprise UI Visibility Recovery, Executive Dashboard & Professional Reporting System
 
 ## Delivered
 - **Phase 1** — Sidebar visibility recovery: 7 Administration modules restored, subcategory headers in registry-driven sidebar.

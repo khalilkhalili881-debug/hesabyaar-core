@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell/AppShell";
@@ -43,6 +44,8 @@ import {
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/administration/audit")({
+  head: () => pageHead("Administration \u00b7 Audit | eKhata", "Administration \u00b7 Audit in eKhata: manage your business finances and daily operations."),
+
   component: AuditCenter,
 });
 

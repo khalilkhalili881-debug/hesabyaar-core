@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -9,7 +10,9 @@ import { compare } from "@/lib/reports/periods";
 import { cn } from "@/lib/utils";
 import { ReportPage } from "@/components/branding/ReportPage";
 
-export const Route = createFileRoute("/_authenticated/reports/cash-flow")({ component: CashFlowPage });
+export const Route = createFileRoute("/_authenticated/reports/cash-flow")({
+  head: () => pageHead("Reports \u00b7 Cash Flow | eKhata", "Reports \u00b7 Cash Flow in eKhata: manage your business finances and daily operations."),
+ component: CashFlowPage });
 
 function CashFlowPage() {
   const { companyId, branchId, company } = useActiveCompany();

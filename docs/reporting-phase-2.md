@@ -1,4 +1,4 @@
-# HesabYaar ERP — Financial Reporting Engine v1.0.1 Phase 2
+# eKhata ERP — Financial Reporting Engine v1.0.1 Phase 2
 
 **Status:** ✅ Shipped
 **Scope:** Additive only. Zero changes to the certified Accounting Engine, business logic, API contracts, or existing schema.

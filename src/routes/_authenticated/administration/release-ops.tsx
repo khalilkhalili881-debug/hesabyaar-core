@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
@@ -45,16 +46,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/release-ops")({
   component: ReleaseOpsPage,
-  head: () => ({
-    meta: [
-      { title: "Release Operations — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Pre-deploy checklist, post-deploy validation, rollback workflow and runtime feature flag kill-switches.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Release Ops | eKhata", "Administration \u00b7 Release Ops in eKhata: manage your business finances and daily operations."),
 });
 
 function ReleaseOpsPage() {

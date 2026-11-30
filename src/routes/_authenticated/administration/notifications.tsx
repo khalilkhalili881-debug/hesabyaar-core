@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell/AppShell";
@@ -38,6 +39,8 @@ import {
 } from "@/lib/notifications";
 
 export const Route = createFileRoute("/_authenticated/administration/notifications")({
+  head: () => pageHead("Administration \u00b7 Notifications | eKhata", "Administration \u00b7 Notifications in eKhata: manage your business finances and daily operations."),
+
   component: NotificationAdminPage,
 });
 

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -8,7 +9,9 @@ import { PeriodPicker, defaultPeriod, type PeriodPickerValue } from "@/component
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ReportPage } from "@/components/branding/ReportPage";
 
-export const Route = createFileRoute("/_authenticated/reports/trial-balance")({ component: TrialBalancePage });
+export const Route = createFileRoute("/_authenticated/reports/trial-balance")({
+  head: () => pageHead("Reports \u00b7 Trial Balance | eKhata", "Reports \u00b7 Trial Balance in eKhata: manage your business finances and daily operations."),
+ component: TrialBalancePage });
 
 function TrialBalancePage() {
   const { companyId, branchId, company } = useActiveCompany();

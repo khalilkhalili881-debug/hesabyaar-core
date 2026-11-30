@@ -1,4 +1,4 @@
-# Administrator Permissions — HesabYaar ERP v1.8.9
+# Administrator Permissions — eKhata ERP v1.8.9
 
 The Enterprise Control Center recognises five presentation roles. Certified
 security policies remain the source of truth at the API layer; the roles

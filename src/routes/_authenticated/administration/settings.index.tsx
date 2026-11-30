@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Settings, Search, ArrowRight, Sparkles, Shield, Lock } from "lucide-react";
@@ -16,16 +17,7 @@ import { VERSION } from "@/lib/release";
 
 export const Route = createFileRoute("/_authenticated/administration/settings/")({
   component: SettingsHome,
-  head: () => ({
-    meta: [
-      { title: "Settings Center — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Unified enterprise settings center: general, security, roles, notifications, backup, appearance and localization.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Settings | eKhata", "Administration \u00b7 Settings in eKhata: manage your business finances and daily operations."),
 });
 
 function SettingsHome() {

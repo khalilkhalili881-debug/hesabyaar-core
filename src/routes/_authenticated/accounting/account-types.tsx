@@ -1,8 +1,11 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/_authenticated/accounting/account-types")({
+  head: () => pageHead("Accounting \u00b7 Account Types | eKhata", "Accounting \u00b7 Account Types in eKhata: manage your business finances and daily operations."),
+
   component: AccountTypesPage,
 });
 

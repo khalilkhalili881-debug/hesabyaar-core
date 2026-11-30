@@ -1,4 +1,4 @@
-# UI Visibility Audit — HesabYaar ERP v2.0.5
+# UI Visibility Audit — eKhata ERP v2.0.5
 
 Date: 2026-07-15
 Scope: Compare implemented route files under `src/routes/_authenticated/`

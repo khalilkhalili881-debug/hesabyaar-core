@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -12,7 +13,9 @@ import { exportToExcel, exportToPdf, exportToCsv } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_authenticated/reports/expense-summary")({ component: ExpenseSummaryPage });
+export const Route = createFileRoute("/_authenticated/reports/expense-summary")({
+  head: () => pageHead("Reports \u00b7 Expense Summary | eKhata", "Reports \u00b7 Expense Summary in eKhata: manage your business finances and daily operations."),
+ component: ExpenseSummaryPage });
 
 function ExpenseSummaryPage() {
   const { companyId, branchId, company } = useActiveCompany();

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import type { ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Circle, Clock, Eye, Sparkles } from "lucide-react";
@@ -11,6 +12,11 @@ import {
 } from "@/lib/administration/sections";
 
 export const Route = createFileRoute("/_authenticated/administration/$section")({
+  head: ({ params }) => {
+    const section = findAdminSection(params.section);
+    return pageHead(`${section?.title ?? "Administration"} | eKhata`, section?.tagline ?? "Manage your eKhata business workspace.");
+  },
+
   loader: ({ params }) => {
     const section = findAdminSection(params.section);
     if (!section) throw notFound();

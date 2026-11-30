@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -14,7 +15,9 @@ import { useActiveCompany } from "@/lib/active-company";
 import { listBatches, upsertBatch } from "@/lib/inventory/stock.functions";
 import { useProductLookup } from "@/lib/inventory/hooks";
 
-export const Route = createFileRoute("/_authenticated/inventory/batches")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/batches")({
+  head: () => pageHead("Inventory \u00b7 Batches | eKhata", "Inventory \u00b7 Batches in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

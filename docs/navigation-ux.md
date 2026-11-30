@@ -1,4 +1,4 @@
-# Navigation UX — HesabYaar ERP v1.9.2
+# Navigation UX — eKhata ERP v1.9.2
 
 Enterprise navigation experience modeled on SAP Fiori, Microsoft Dynamics 365
 and Oracle NetSuite. All additions are additive — no certified business

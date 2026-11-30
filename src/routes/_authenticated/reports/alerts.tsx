@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -11,7 +12,9 @@ import { AlertTriangle, RefreshCw, ShieldCheck, X, CheckCircle2 } from "lucide-r
 import { useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export const Route = createFileRoute("/_authenticated/reports/alerts")({ component: AlertsPage });
+export const Route = createFileRoute("/_authenticated/reports/alerts")({
+  head: () => pageHead("Reports \u00b7 Alerts | eKhata", "Reports \u00b7 Alerts in eKhata: manage your business finances and daily operations."),
+ component: AlertsPage });
 
 const SEVERITY_VARIANT: Record<string, "default" | "secondary" | "outline" | "destructive"> = {
   info: "outline", warning: "secondary", critical: "destructive",

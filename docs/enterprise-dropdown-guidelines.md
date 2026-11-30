@@ -1,6 +1,6 @@
 # Enterprise Dropdown Guidelines (v2.1.0)
 
-Mandatory checklist for every dropdown / lookup in HesabYaar ERP. New screens
+Mandatory checklist for every dropdown / lookup in eKhata ERP. New screens
 **must** use `SmartLookup`; existing screens migrate opportunistically without
 touching business logic.
 

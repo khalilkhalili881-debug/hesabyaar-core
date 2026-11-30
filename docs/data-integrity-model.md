@@ -1,6 +1,6 @@
-# Data Integrity Model — HesabYaar ERP v1.8.4
+# Data Integrity Model — eKhata ERP v1.8.4
 
-The data integrity model formalises the invariants HesabYaar must uphold
+The data integrity model formalises the invariants eKhata must uphold
 across the offline-first stack. It complements the Conflict Resolution engine
 and does not alter any certified accounting, posting or reporting logic.
 

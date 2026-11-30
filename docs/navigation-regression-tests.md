@@ -1,4 +1,4 @@
-# Navigation Regression Tests — HesabYaar ERP v1.9.2
+# Navigation Regression Tests — eKhata ERP v1.9.2
 
 Automated regression coverage for the Enterprise Navigation Registry.
 Runs under Vitest and is executed via `bun run test:nav`.

@@ -1,6 +1,6 @@
 # Notification Center (v1.9.4)
 
-Enterprise notification layer for HesabYaar ERP. Additive — no changes to
+Enterprise notification layer for eKhata ERP. Additive — no changes to
 certified server auth, database schema, business logic, or API contracts.
 
 ## Surfaces

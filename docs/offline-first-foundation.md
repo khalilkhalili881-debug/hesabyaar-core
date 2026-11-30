@@ -1,6 +1,6 @@
 # Offline-First Foundation — v1.8.1
 
-Additive infrastructure preparing HesabYaar ERP to operate as an offline-first
+Additive infrastructure preparing eKhata ERP to operate as an offline-first
 enterprise application. No accounting, reporting, database schema, API or
 business-logic surface is modified.
 

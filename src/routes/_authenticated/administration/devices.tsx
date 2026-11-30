@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -13,15 +14,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/devices")({
   component: DevicesPage,
-  head: () => ({
-    meta: [
-      { title: "Trusted Devices — HesabYaar ERP" },
-      {
-        name: "description",
-        content: "Manage trusted devices, review login history and revoke access.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Devices | eKhata", "Administration \u00b7 Devices in eKhata: manage your business finances and daily operations."),
 });
 
 function DevicesPage() {

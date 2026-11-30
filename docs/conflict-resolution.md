@@ -1,4 +1,4 @@
-# Conflict Resolution — HesabYaar ERP v1.8.4
+# Conflict Resolution — eKhata ERP v1.8.4
 
 The Conflict Resolution & Data Integrity Engine handles situations where the
 same record is edited from multiple sessions, devices, or branches while

@@ -1,4 +1,4 @@
-# HesabYaar ERP — Brand Consistency Audit (v1.7.0)
+# eKhata ERP — Brand Consistency Audit (v1.7.0)
 
 **Audit date:** 2026-07-13
 **Scope:** All shipped modules under `src/routes/_authenticated/**` and shared UI primitives under `src/components/**`.
@@ -6,7 +6,7 @@
 
 ## Summary
 
-HesabYaar's presentation layer is consistent with the v1.6.0 Design System and the v1.6.1 UI primitives. v1.7.0 closes the remaining polish gaps (elevation, focus, motion) via additive utilities in `src/styles.css`. No component-level regressions were introduced.
+eKhata's presentation layer is consistent with the v1.6.0 Design System and the v1.6.1 UI primitives. v1.7.0 closes the remaining polish gaps (elevation, focus, motion) via additive utilities in `src/styles.css`. No component-level regressions were introduced.
 
 ## Findings
 
@@ -23,7 +23,7 @@ HesabYaar's presentation layer is consistent with the v1.6.0 Design System and t
 | Dark theme | ✅ Consistent | Every token has a `.dark` counterpart in `src/styles.css`. |
 | Empty states | ✅ Consistent | `EmptyState` primitive adopted; icon + title + guidance + action. |
 | Loading states | ✅ Consistent | Skeleton pattern + new `shimmer` utility available. |
-| Product naming | ✅ Consistent | "HesabYaar ERP" used across auth, shell, and docs. |
+| Product naming | ✅ Consistent | "eKhata ERP" used across auth, shell, and docs. |
 
 ## No regressions
 

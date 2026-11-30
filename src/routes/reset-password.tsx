@@ -1,7 +1,9 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -14,6 +16,8 @@ import {
 } from "@/components/system/ClientMountGuard";
 
 export const Route = createFileRoute("/reset-password")({
+  head: () => pageHead("Reset Password | eKhata", "Securely recover access to your eKhata workspace."),
+
   ssr: false,
   component: ResetPasswordRoute,
 });
@@ -76,7 +80,8 @@ function ResetPasswordPage() {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-muted/30 p-4">
-      <div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-lg sm:p-8">
+      <div className="w-full max-w-md rounded-lg border bg-card p-6 shadow-elevation-1 sm:p-8">
+        <BrandLogo className="mb-6 h-8" />
         <div className="mb-6">
           <h1 className="text-lg font-semibold">Set a new password</h1>
           <p className="mt-1 text-xs text-muted-foreground">

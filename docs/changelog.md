@@ -1,6 +1,6 @@
 # CHANGELOG
 
-All notable changes to HesabYaar ERP. Format: Keep-a-Changelog + SemVer.
+All notable changes to eKhata ERP. Format: Keep-a-Changelog + SemVer.
 
 ## v2.0.2 — Enterprise Production Hardening & Final Optimization (2026-07-13)
 Mobile viewport hardening (AppShell / OnboardingGate → `dvh`),

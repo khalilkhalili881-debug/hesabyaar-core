@@ -1,4 +1,4 @@
-# Final Production Readiness — HesabYaar ERP v2.0.8
+# Final Production Readiness — eKhata ERP v2.0.8
 
 **Verdict:** ✅ **GO FOR PRODUCTION**
 **Certification ID:** HY-2026-022
@@ -41,4 +41,4 @@ design. No FAIL results were recorded.
 - Any additive change requires a new patch/minor release entry and a
   re-run of the runtime sweep.
 
-HesabYaar ERP v2.0.8 is **Production Certified**.
+eKhata ERP v2.0.8 is **Production Certified**.

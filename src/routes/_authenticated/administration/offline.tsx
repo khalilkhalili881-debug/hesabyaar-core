@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Offline-First Foundation (v1.8.1) — Offline Settings Admin Page
  *
@@ -39,6 +40,8 @@ import {
 } from "@/lib/offline";
 
 export const Route = createFileRoute("/_authenticated/administration/offline")({
+  head: () => pageHead("Administration \u00b7 Offline | eKhata", "Administration \u00b7 Offline in eKhata: manage your business finances and daily operations."),
+
   component: OfflineSettingsPage,
 });
 
@@ -117,7 +120,7 @@ function OfflineSettingsPage() {
       <PageHeader
         icon={<CloudOff className="h-5 w-5" />}
         title="Offline Settings"
-        description="Local data, cache management, connectivity status and offline preferences for HesabYaar."
+        description="Local data, cache management, connectivity status and offline preferences for eKhata."
         actions={
           <Badge variant="secondary" className="gap-1">
             {online ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}

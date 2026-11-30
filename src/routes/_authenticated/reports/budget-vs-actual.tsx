@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +12,9 @@ import { cn } from "@/lib/utils";
 import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/budget-vs-actual")({ component: BudgetVsActualPage });
+export const Route = createFileRoute("/_authenticated/reports/budget-vs-actual")({
+  head: () => pageHead("Reports \u00b7 Budget Vs Actual | eKhata", "Reports \u00b7 Budget Vs Actual in eKhata: manage your business finances and daily operations."),
+ component: BudgetVsActualPage });
 
 const REVENUE_LIKE = new Set(["revenue", "other_income"]);
 

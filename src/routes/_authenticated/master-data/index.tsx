@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -7,6 +8,8 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/master-data/")({
+  head: () => pageHead("Master Data | eKhata", "Master Data in eKhata: manage your business finances and daily operations."),
+
   component: MasterDataDashboard,
 });
 

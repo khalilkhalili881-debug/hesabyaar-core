@@ -1,4 +1,4 @@
-# Enterprise Control Center — HesabYaar ERP v1.8.9
+# Enterprise Control Center — eKhata ERP v1.8.9
 
 Unified operational dashboard at **Administration → Enterprise Control
 Center** (`/administration/control-center`). Additive layer: no certified

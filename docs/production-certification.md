@@ -1,4 +1,4 @@
-# Production Certification — HesabYaar ERP v2.0.1
+# Production Certification — eKhata ERP v2.0.1
 
 **Release:** v2.0.1 — Full Audit & Stabilization Sprint
 **Build:** 2010 · HY-2026-017
@@ -7,7 +7,7 @@
 **Certification:** ✅ Enterprise Certified — Production Ready
 
 ## Scope of certification
-This certification covers the entire HesabYaar ERP platform as of build 2010, including all previously certified modules:
+This certification covers the entire eKhata ERP platform as of build 2010, including all previously certified modules:
 
 - Accounting Engine · Reporting Engine · Sales · Purchase · Inventory
 - Offline-First Platform · Sync Engine · Conflict Resolution · Backup & DR
@@ -56,7 +56,7 @@ Open at certification: 0 critical, 0 high, 3 medium, 5 low → **92 / 100**.
 
 **Verdict: ✅ GO for production.**
 
-HesabYaar ERP v2.0.1 is stable, secure, performant, and enterprise-ready. Deferred items are tracked in `docs/bug-fix-register.md` and scheduled without blocking release.
+eKhata ERP v2.0.1 is stable, secure, performant, and enterprise-ready. Deferred items are tracked in `docs/bug-fix-register.md` and scheduled without blocking release.
 
 ## Sign-off
 - Audit engine — pass

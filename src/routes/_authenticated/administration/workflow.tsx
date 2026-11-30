@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell/AppShell";
@@ -18,6 +19,8 @@ import {
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/_authenticated/administration/workflow")({
+  head: () => pageHead("Administration \u00b7 Workflow | eKhata", "Administration \u00b7 Workflow in eKhata: manage your business finances and daily operations."),
+
   component: WorkflowAdminPage,
 });
 

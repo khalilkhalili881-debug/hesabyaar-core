@@ -45,5 +45,5 @@ management screen. This preserves a single source of truth for each domain.
 
 ## Version
 
-Released as **HesabYaar ERP v1.9.9** — Enterprise Settings & Configuration
+Released as **eKhata ERP v1.9.9** — Enterprise Settings & Configuration
 Center. Entry appended to `RELEASE_HISTORY` and surfaced in the About page.

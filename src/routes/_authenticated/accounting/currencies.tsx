@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -19,6 +20,8 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/currencies")({
+  head: () => pageHead("Accounting \u00b7 Currencies | eKhata", "Accounting \u00b7 Currencies in eKhata: manage your business finances and daily operations."),
+
   component: CurrenciesPage,
 });
 

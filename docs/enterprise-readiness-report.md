@@ -1,8 +1,8 @@
-# Enterprise Readiness Report — HesabYaar ERP v1.9.0
+# Enterprise Readiness Report — eKhata ERP v1.9.0
 
 ## Executive Summary
 
-HesabYaar ERP v1.9.0 completes the Offline-First Enterprise program. All ten platform pillars have passed their certification checklists. The platform is recommended for production deployment in single-company, multi-branch, and multi-device scenarios.
+eKhata ERP v1.9.0 completes the Offline-First Enterprise program. All ten platform pillars have passed their certification checklists. The platform is recommended for production deployment in single-company, multi-branch, and multi-device scenarios.
 
 ## Readiness Matrix
 

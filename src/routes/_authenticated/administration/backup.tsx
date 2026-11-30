@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Enterprise Backup & Disaster Recovery System (v1.8.5)
  * Administration → Backup & Recovery Center
@@ -64,6 +65,8 @@ import {
 } from "@/lib/offline/backup";
 
 export const Route = createFileRoute("/_authenticated/administration/backup")({
+  head: () => pageHead("Administration \u00b7 Backup | eKhata", "Administration \u00b7 Backup in eKhata: manage your business finances and daily operations."),
+
   component: BackupCenterPage,
 });
 
@@ -204,7 +207,7 @@ function BackupCenterPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `hesabyaar-backup-${meta.id.slice(0, 8)}-${meta.createdAt.slice(0, 10)}.json`;
+    a.download = `ekhata-backup-${meta.id.slice(0, 8)}-${meta.createdAt.slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -275,7 +278,7 @@ function BackupCenterPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `hesabyaar-emergency-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `ekhata-emergency-export-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success("Emergency export ready");

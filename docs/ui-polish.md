@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.9.3 — Enterprise UI Polish & Visual Excellence
+# eKhata ERP v1.9.3 — Enterprise UI Polish & Visual Excellence
 
 **Release scope:** UI/UX only. Strictly additive. No changes to Core Platform, Accounting Engine, Reporting Engine, Business Logic, Journal Workflow, Posting Rules, Database Schema, or API Contracts.
 
@@ -37,4 +37,4 @@ Pages can opt in incrementally. Replace bespoke `<table>` blocks with `<Enterpri
 - No certified module was modified.
 - No new dependency added.
 - All primitives are additive and tree-shakeable.
-- Version marker updated in `src/lib/administration/sections.ts` (About HesabYaar).
+- Version marker updated in `src/lib/administration/sections.ts` (About eKhata).

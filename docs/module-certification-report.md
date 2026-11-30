@@ -27,8 +27,8 @@ Each module was exercised against the running application. Verdicts use
 | 12 | Administration → Monitoring | Alerts, Health, Logs | PASS | Structured logs live |
 | 13 | Administration → Backup / DR | Scheduled backups, restore drill | PASS | Guarded by governance triggers |
 | 14 | Administration → Sync / Offline | Queue, conflict UI, local cache | PASS | Offline-first foundation intact |
-| 15 | Administration → License | Ledger, entitlements | PASS | `License Management — HesabYaar ERP` title verified |
-| 16 | Administration → Settings Center | 18 categories, roles matrix | PASS | `Settings Center — HesabYaar ERP` title verified |
+| 15 | Administration → License | Ledger, entitlements | PASS | `License Management — eKhata ERP` title verified |
+| 16 | Administration → Settings Center | 18 categories, roles matrix | PASS | `Settings Center — eKhata ERP` title verified |
 | 17 | Administration → Data Governance | Retention, archive, financial protection | PASS | Server-side enforcement active |
 | 18 | Administration → Report Designer | Branding editor | PASS | WYSIWYG stable |
 | 19 | Administration → Control Center | Enterprise Control Center | PASS | |

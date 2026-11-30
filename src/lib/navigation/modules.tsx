@@ -61,7 +61,7 @@ import {
 import { registerCategory, registerModules, type NavModule } from "./registry";
 
 // =====================================================================
-// HesabYaar Enterprise Navigation Structure (v1.6.0)
+// eKhata Enterprise Navigation Structure (v1.6.0)
 // 8 top-level categories, all existing routes retained (no new pages).
 // =====================================================================
 registerCategory({ id: "dashboard",      label: "Dashboard",      icon: LayoutDashboard, order: 10 });
@@ -309,7 +309,7 @@ const modules: NavModule[] = [
  { id: "adm-settings",  label: "System Settings",      to: "/administration/settings",      icon: SlidersHorizontal, categoryId: "administration", subcategory: "System", order: 81, roles: ["owner", "admin"] },
  { id: "adm-designer",  label: "Report Designer",      to: "/administration/report-designer", icon: Palette,         categoryId: "administration", subcategory: "Branding", order: 90, roles: ["owner", "admin"] },
  { id: "adm-relops",    label: "Release Operations",   to: "/administration/release-ops",   icon: ShieldAlert,      categoryId: "administration", subcategory: "Governance", order: 95, roles: ["owner", "admin"], keywords: ["release", "rollback", "checklist", "feature flags"] },
- { id: "adm-about",     label: "About HesabYaar",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
+ { id: "adm-about",     label: "About eKhata",      to: "/administration/about",         icon: Info,             categoryId: "administration", subcategory: "System", order: 99 },
 
 ];
 

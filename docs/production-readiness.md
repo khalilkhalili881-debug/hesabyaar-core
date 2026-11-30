@@ -1,6 +1,6 @@
-# HesabYaar ERP v1.2.0 — Internal Production Readiness Assessment
+# eKhata ERP v1.2.0 — Internal Production Readiness Assessment
 
-**Release:** HesabYaar ERP v1.2.0  
+**Release:** eKhata ERP v1.2.0
 **Name:** Internal Production Readiness Assessment  
 **Date:** 2026-07-13  
 **Scope:** Documentation, audit, and certification only. No business logic, schema, or API changes.
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-HesabYaar ERP has completed four certified milestones:
+eKhata ERP has completed four certified milestones:
 
 | Layer | Version | Status |
 |---|---|---|
@@ -216,8 +216,8 @@ Recommended additions before pilot: end-user onboarding guide, admin runbook, in
 5. Perform quarterly restore drill against a staging project.
 6. Monitor slow queries during pilot; add indexes reactively rather than speculatively.
 
-**Verdict:** HesabYaar ERP v1.2.0 is **APPROVED for controlled internal pilot deployment**. Address the four pre-external items before onboarding paying customers.
+**Verdict:** eKhata ERP v1.2.0 is **APPROVED for controlled internal pilot deployment**. Address the four pre-external items before onboarding paying customers.
 
 ---
 
-*Release tag: HesabYaar ERP v1.2.0 — Internal Production Readiness Assessment. Additive documentation only; no code or schema changes in this release.*
+*Release tag: eKhata ERP v1.2.0 — Internal Production Readiness Assessment. Additive documentation only; no code or schema changes in this release.*

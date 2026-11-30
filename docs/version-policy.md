@@ -1,6 +1,6 @@
 # Version Policy
 
-HesabYaar ERP follows **Semantic Versioning** — `MAJOR.MINOR.PATCH`.
+eKhata ERP follows **Semantic Versioning** — `MAJOR.MINOR.PATCH`.
 
 | Release Type | Increment | When |
 | ------------ | --------- | ---- |

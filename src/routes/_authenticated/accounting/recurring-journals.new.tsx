@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useActiveCompany, canWriteAccounting } from "@/lib/active-company";
 import {
@@ -5,6 +6,8 @@ import {
 } from "@/components/accounting/RecurringJournalEditor";
 
 export const Route = createFileRoute("/_authenticated/accounting/recurring-journals/new")({
+  head: () => pageHead("Accounting \u00b7 Recurring Journals \u00b7 New | eKhata", "Accounting \u00b7 Recurring Journals \u00b7 New in eKhata: manage your business finances and daily operations."),
+
   component: NewRecurringJournalPage,
 });
 

@@ -1,4 +1,4 @@
-# HesabYaar ERP — Design System v1.6.0
+# eKhata ERP — Design System v1.6.0
 
 **Status:** Active
 **Scope:** Visual + UX only. No business logic, database, accounting, or API contracts were changed.
@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-Establish a single, enterprise-grade design language across HesabYaar ERP that is comparable in polish to Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, Odoo Enterprise, Stripe Dashboard, Linear, and Notion.
+Establish a single, enterprise-grade design language across eKhata ERP that is comparable in polish to Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, Odoo Enterprise, Stripe Dashboard, Linear, and Notion.
 
 The design system is implemented as **semantic CSS tokens** in `src/styles.css` and consumed through Tailwind v4 utilities and shadcn/ui primitives. Components never hard-code colors — they always read from tokens so light/dark themes and future re-skins stay consistent.
 

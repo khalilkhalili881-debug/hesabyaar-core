@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -52,16 +53,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/administration/governance")({
   component: DataGovernanceCenter,
-  head: () => ({
-    meta: [
-      { title: "Data Governance & Compliance — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Enterprise Data Governance & Compliance Center: retention, archives, exports, quality, privacy and financial protection.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Governance | eKhata", "Administration \u00b7 Governance in eKhata: manage your business finances and daily operations."),
 });
 
 const MODULES: GovernanceModule[] = [

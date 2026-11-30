@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -15,7 +16,9 @@ import { useActiveCompany } from "@/lib/active-company";
 import { listSerials, upsertSerial } from "@/lib/inventory/stock.functions";
 import { useProductLookup, useWarehouses } from "@/lib/inventory/hooks";
 
-export const Route = createFileRoute("/_authenticated/inventory/serials")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/serials")({
+  head: () => pageHead("Inventory \u00b7 Serials | eKhata", "Inventory \u00b7 Serials in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 const STATUSES = ["in_stock", "reserved", "sold", "returned", "damaged", "lost"] as const;
 

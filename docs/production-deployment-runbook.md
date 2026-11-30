@@ -1,4 +1,4 @@
-# HesabYaar ERP — Production Deployment Runbook
+# eKhata ERP — Production Deployment Runbook
 
 **Version:** 1.5.2
 **Scope:** Step-by-step runbook for production deployments (frontend + backend).
@@ -244,7 +244,7 @@ After rollback:
 ## 7. Release Log Template
 
 ```
-Release: HesabYaar ERP v<x.y.z>
+Release: eKhata ERP v<x.y.z>
 Date/Time: <UTC>
 Release Manager: <name>
 Ops on-call: <name>

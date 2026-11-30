@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useActiveCompany } from "@/lib/active-company";
@@ -8,6 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export const Route = createFileRoute("/_authenticated/treasury/")({
+  head: () => pageHead("Treasury | eKhata", "Treasury in eKhata: manage your business finances and daily operations."),
+
   component: TreasuryDashboard,
 });
 

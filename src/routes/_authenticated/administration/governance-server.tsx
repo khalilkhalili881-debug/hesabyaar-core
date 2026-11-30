@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
@@ -40,16 +41,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/administration/governance-server")({
   component: ServerGovernanceCenter,
-  head: () => ({
-    meta: [
-      { title: "Server-Side Governance Enforcement — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Enterprise server-side retention, archive and compliance enforcement backed by Row-Level Security.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Governance Server | eKhata", "Administration \u00b7 Governance Server in eKhata: manage your business finances and daily operations."),
 });
 
 const MODULES: ServerGovernanceModule[] = [

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -26,6 +27,8 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/posting-rules")({
+  head: () => pageHead("Accounting \u00b7 Posting Rules | eKhata", "Accounting \u00b7 Posting Rules in eKhata: manage your business finances and daily operations."),
+
   component: PostingRulesPage,
 });
 

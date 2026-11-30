@@ -1,7 +1,7 @@
 # Enterprise Administration Center — v1.7.2
 
 The Administration Center is the single entry point for configuring, governing
-and monitoring HesabYaar ERP. It is modeled after the administration surfaces
+and monitoring eKhata ERP. It is modeled after the administration surfaces
 of SAP S/4HANA, Microsoft Dynamics 365, Oracle NetSuite and Odoo Enterprise.
 
 ## Route Map

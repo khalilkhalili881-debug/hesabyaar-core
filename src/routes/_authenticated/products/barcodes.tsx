@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -15,7 +16,9 @@ import { BARCODE_KINDS } from "@/lib/products/hooks";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_authenticated/products/barcodes")({ component: Page });
+export const Route = createFileRoute("/_authenticated/products/barcodes")({
+  head: () => pageHead("Products \u00b7 Barcodes | eKhata", "Products \u00b7 Barcodes in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

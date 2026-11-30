@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -9,7 +10,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { ReportPage } from "@/components/branding/ReportPage";
 
-export const Route = createFileRoute("/_authenticated/reports/treasury-position")({ component: TreasuryPositionPage });
+export const Route = createFileRoute("/_authenticated/reports/treasury-position")({
+  head: () => pageHead("Reports \u00b7 Treasury Position | eKhata", "Reports \u00b7 Treasury Position in eKhata: manage your business finances and daily operations."),
+ component: TreasuryPositionPage });
 
 function TreasuryPositionPage() {
   const { companyId, branchId, company } = useActiveCompany();

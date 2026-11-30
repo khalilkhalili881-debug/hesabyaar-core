@@ -1,5 +1,5 @@
 /**
- * HesabYaar ERP v1.9.2 — Enterprise Navigation Regression Tests
+ * eKhata ERP v1.9.2 — Enterprise Navigation Regression Tests
  *
  * Additive-only. Guarantees that every implemented module appears exactly
  * once across all navigation surfaces (Sidebar / Quick Access / Dashboard

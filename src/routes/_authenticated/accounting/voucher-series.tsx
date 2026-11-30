@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +24,8 @@ import { Plus, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/voucher-series")({
+  head: () => pageHead("Accounting \u00b7 Voucher Series | eKhata", "Accounting \u00b7 Voucher Series in eKhata: manage your business finances and daily operations."),
+
   component: VoucherSeriesPage,
 });
 

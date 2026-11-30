@@ -1,6 +1,6 @@
-# HesabYaar ERP — Maintenance Guide (v1.5.0)
+# eKhata ERP — Maintenance Guide (v1.5.0)
 
-Operational reference for keeping HesabYaar healthy in production. Complements `docs/production-operations.md` (what to monitor) with the concrete recurring tasks.
+Operational reference for keeping eKhata healthy in production. Complements `docs/production-operations.md` (what to monitor) with the concrete recurring tasks.
 
 ---
 

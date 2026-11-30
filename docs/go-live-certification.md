@@ -1,6 +1,6 @@
-# HesabYaar ERP v1.4.0 — Final Go-Live Certification & Launch Readiness
+# eKhata ERP v1.4.0 — Final Go-Live Certification & Launch Readiness
 
-**Release:** HesabYaar ERP v1.4.0
+**Release:** eKhata ERP v1.4.0
 **Name:** Final Go-Live Certification & Launch Readiness
 **Scope:** Documentation, validation, and configuration review only. No changes to Core Platform, Accounting Engine, Reporting Engine, journal workflow, posting rules, database architecture, or certified business logic.
 **Status:** ✅ **PRODUCTION READY CERTIFIED**
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-HesabYaar ERP has completed its final enterprise certification. Every certified module (Core Platform v1.0.0, Accounting Engine, Reporting Engine v1.0.1, Enterprise Navigation & UX v1.1.1) remains untouched. The prior Production Readiness Assessment (v1.2.0 — 95/100) and Business Pilot Validation (v1.3.0 — 96/100) are folded into this final go-live decision.
+eKhata ERP has completed its final enterprise certification. Every certified module (Core Platform v1.0.0, Accounting Engine, Reporting Engine v1.0.1, Enterprise Navigation & UX v1.1.1) remains untouched. The prior Production Readiness Assessment (v1.2.0 — 95/100) and Business Pilot Validation (v1.3.0 — 96/100) are folded into this final go-live decision.
 
 **Go-Live Decision:** ✅ **READY FOR PRODUCTION** (with the standard operational conditions listed in §14).
 **Overall Certification Score:** **97 / 100**
@@ -194,7 +194,7 @@ None of the above require code changes; they are launch-window operations. The a
 
 ## 15. Version
 
-**HesabYaar ERP v1.4.0 — Final Go-Live Certification & Launch Readiness**
+**eKhata ERP v1.4.0 — Final Go-Live Certification & Launch Readiness**
 Status: ✅ **PRODUCTION READY CERTIFIED (97/100)**
 
 All certified modules remain unchanged. This release contains documentation only.

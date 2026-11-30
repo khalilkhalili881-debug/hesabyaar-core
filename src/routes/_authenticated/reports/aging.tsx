@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +12,9 @@ import { Button } from "@/components/ui/button";
 import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/aging")({ component: AgingReport });
+export const Route = createFileRoute("/_authenticated/reports/aging")({
+  head: () => pageHead("Reports \u00b7 Aging | eKhata", "Reports \u00b7 Aging in eKhata: manage your business finances and daily operations."),
+ component: AgingReport });
 
 function AgingReport() {
   const { companyId, branchId, company } = useActiveCompany();

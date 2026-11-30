@@ -12,6 +12,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useBranding } from "@/lib/branding/hooks";
 import { buildVerificationUrl } from "@/lib/branding";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/brand-logo";
 
 export interface BrandedReportShellProps {
   title: string;
@@ -60,16 +61,9 @@ export function BrandedReportShell({
         style={{ borderColor: brand.primaryColor + "22" }}
       >
         <div className="flex min-w-0 items-center gap-3">
-          {brand.showLogo && brand.logoDataUrl ? (
-            <img src={brand.logoDataUrl} alt="" className="h-12 w-12 shrink-0 rounded object-contain" />
-          ) : (
-            <div
-              className="grid h-12 w-12 shrink-0 place-items-center rounded font-bold text-white"
-              style={{ background: brand.primaryColor }}
-            >
-              {brand.companyName.slice(0, 2).toUpperCase()}
-            </div>
-          )}
+          {brand.showLogo && (brand.logoDataUrl ? (
+            <img src={brand.logoDataUrl} alt={`${brand.companyName} logo`} className="h-12 w-12 shrink-0 rounded object-contain" />
+          ) : <BrandLogo variant="mark" className="h-10 w-11" />)}
           <div className="min-w-0">
             <div
               className="truncate text-lg font-bold"

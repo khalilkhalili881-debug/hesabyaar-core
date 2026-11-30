@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -39,6 +40,8 @@ import { runHealthChecks, type HealthReport, type CheckStatus } from "@/lib/moni
 import { useActiveCompany } from "@/lib/active-company";
 
 export const Route = createFileRoute("/_authenticated/administration/monitoring")({
+  head: () => pageHead("Administration \u00b7 Monitoring | eKhata", "Administration \u00b7 Monitoring in eKhata: manage your business finances and daily operations."),
+
   component: MonitoringPage,
 });
 

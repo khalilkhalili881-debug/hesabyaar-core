@@ -1,13 +1,13 @@
-# HesabYaar ERP — Production Operations (v1.5.0)
+# eKhata ERP — Production Operations (v1.5.0)
 
-**Release:** HesabYaar ERP v1.5.0 — Production Stabilization & Operations
+**Release:** eKhata ERP v1.5.0 — Production Stabilization & Operations
 **Scope:** Documentation, monitoring framework, and operational procedures only. No changes to certified modules, business logic, or database architecture.
 
 ---
 
 ## 1. Purpose
 
-Sustain HesabYaar in continuous, real business operation after go-live. This document is the operator's day-to-day reference: what to monitor, how to triage, and where to look when something is wrong.
+Sustain eKhata in continuous, real business operation after go-live. This document is the operator's day-to-day reference: what to monitor, how to triage, and where to look when something is wrong.
 
 ## 2. Operational Review Cadence
 

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -14,7 +15,9 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Play, Pause, Trash2, RefreshCw, Plus, X } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/schedules")({ component: SchedulesPage });
+export const Route = createFileRoute("/_authenticated/reports/schedules")({
+  head: () => pageHead("Reports \u00b7 Schedules | eKhata", "Reports \u00b7 Schedules in eKhata: manage your business finances and daily operations."),
+ component: SchedulesPage });
 
 const REPORT_KEYS = [
   "cfo-dashboard","pnl","balance-sheet","trial-balance","cash-flow",

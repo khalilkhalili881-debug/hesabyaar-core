@@ -13,7 +13,7 @@ export default defineTool({
   name: "list_partners",
   title: "List partners",
   description:
-    "List HesabYaar partners (customers/suppliers) visible to the signed-in user. RLS applies.",
+    "List eKhata partners (customers/suppliers) visible to the signed-in user. RLS applies.",
   inputSchema: {
     limit: z.number().int().min(1).max(200).optional().describe("Maximum rows (default 50)."),
   },

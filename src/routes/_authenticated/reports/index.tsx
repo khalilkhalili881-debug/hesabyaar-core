@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   BarChart3, PieChart, Scale, ListTree, AlertTriangle, Bookmark, Wallet, LineChart,
@@ -5,7 +6,9 @@ import {
   Banknote, CalendarClock, Layers,
 } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/")({ component: ReportsIndex });
+export const Route = createFileRoute("/_authenticated/reports/")({
+  head: () => pageHead("Reports | eKhata", "Reports in eKhata: manage your business finances and daily operations."),
+ component: ReportsIndex });
 
 const REPORTS = [
   { to: "/reports/cfo-dashboard", icon: BarChart3, label: "CFO Dashboard", desc: "Executive KPI overview, insights, top movers" },

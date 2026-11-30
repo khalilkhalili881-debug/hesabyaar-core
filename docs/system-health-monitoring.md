@@ -1,4 +1,4 @@
-# System Health Monitoring — HesabYaar ERP v1.8.9
+# System Health Monitoring — eKhata ERP v1.8.9
 
 `collectSnapshot(companyId)` produces a compact `ControlCenterSnapshot` on
 demand. Each indicator resolves to one of `ok | warn | critical | unknown`.

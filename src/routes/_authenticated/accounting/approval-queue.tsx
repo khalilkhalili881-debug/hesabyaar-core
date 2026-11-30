@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -13,6 +14,8 @@ import {
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/approval-queue")({
+  head: () => pageHead("Accounting \u00b7 Approval Queue | eKhata", "Accounting \u00b7 Approval Queue in eKhata: manage your business finances and daily operations."),
+
   component: ApprovalQueuePage,
 });
 

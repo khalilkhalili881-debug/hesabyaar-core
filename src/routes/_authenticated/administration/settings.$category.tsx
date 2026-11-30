@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -27,12 +28,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/settings/$category")({
   component: SettingsCategoryPage,
-  head: ({ params }) => ({
-    meta: [
-      { title: `${params.category ?? "Category"} Settings — HesabYaar ERP` },
-      { name: "description", content: `Configure ${params.category} in the HesabYaar Settings Center.` },
-    ],
-  }),
+  head: ({ params }) => pageHead(`${params.category} Settings | eKhata`, `Configure ${params.category} in the eKhata Settings Center.`),
 });
 
 function SettingsCategoryPage() {
@@ -316,7 +312,7 @@ function AppearancePanel({ onReset }: { onReset: () => void }) {
         </Field>
         <ToggleRow
           label="Show branding"
-          hint="Display HesabYaar branding in the sidebar footer."
+          hint="Display eKhata branding in the sidebar footer."
           value={state.showBranding}
           onChange={(v) => set("showBranding", v)}
         />

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -9,7 +10,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useActiveCompany } from "@/lib/active-company";
 import { listAlerts, recomputeAlerts, setAlertStatus } from "@/lib/inventory/stock.functions";
 
-export const Route = createFileRoute("/_authenticated/inventory/alerts")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/alerts")({
+  head: () => pageHead("Inventory \u00b7 Alerts | eKhata", "Inventory \u00b7 Alerts in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

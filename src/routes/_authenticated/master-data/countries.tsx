@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,6 +10,8 @@ import { useState } from "react";
 import { DataToolbar, usePagination } from "@/components/data-toolbar";
 
 export const Route = createFileRoute("/_authenticated/master-data/countries")({
+  head: () => pageHead("Master Data \u00b7 Countries | eKhata", "Master Data \u00b7 Countries in eKhata: manage your business finances and daily operations."),
+
   component: CountriesPage,
 });
 

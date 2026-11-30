@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -8,7 +9,9 @@ import { useActiveCompany } from "@/lib/active-company";
 import { partnersDashboard } from "@/lib/partners/partners.functions";
 import { PARTNER_TYPES } from "@/lib/partners/hooks";
 
-export const Route = createFileRoute("/_authenticated/partners/dashboard")({ component: Page });
+export const Route = createFileRoute("/_authenticated/partners/dashboard")({
+  head: () => pageHead("Partners \u00b7 Dashboard | eKhata", "Partners \u00b7 Dashboard in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

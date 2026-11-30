@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,7 +17,9 @@ import {
 } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/pricing/approvals")({ component: Page });
+export const Route = createFileRoute("/_authenticated/pricing/approvals")({
+  head: () => pageHead("Pricing \u00b7 Approvals | eKhata", "Pricing \u00b7 Approvals in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId, role } = useActiveCompany();

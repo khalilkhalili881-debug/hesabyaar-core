@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -12,7 +13,9 @@ import { Button } from "@/components/ui/button";
 import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
 import { Download, FileDown, FileText } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/reports/analytics")({ component: AnalyticsPage });
+export const Route = createFileRoute("/_authenticated/reports/analytics")({
+  head: () => pageHead("Reports \u00b7 Analytics | eKhata", "Reports \u00b7 Analytics in eKhata: manage your business finances and daily operations."),
+ component: AnalyticsPage });
 
 function AnalyticsPage() {
   const { companyId, branchId, company } = useActiveCompany();

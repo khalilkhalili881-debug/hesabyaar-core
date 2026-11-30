@@ -1,4 +1,4 @@
-# Dashboard Personalization — HesabYaar ERP v1.9.2
+# Dashboard Personalization — eKhata ERP v1.9.2
 
 Additive personalization on the main dashboard. All original executive,
 accountant, manager and viewer sections remain untouched.

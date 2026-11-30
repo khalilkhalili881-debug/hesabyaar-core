@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,7 +22,9 @@ import {
 } from "@/lib/partners/partners.functions";
 import { ADDRESS_KINDS, CONTACT_ROLES, ACTIVITY_KINDS } from "@/lib/partners/hooks";
 
-export const Route = createFileRoute("/_authenticated/partners/$id")({ component: Page });
+export const Route = createFileRoute("/_authenticated/partners/$id")({
+  head: () => pageHead("Partners \u00b7 Details | eKhata", "Partners \u00b7 Details in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { id } = Route.useParams();

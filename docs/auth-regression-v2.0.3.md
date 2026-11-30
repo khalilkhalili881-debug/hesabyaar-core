@@ -1,4 +1,4 @@
-# Authentication Regression Report — HesabYaar ERP v2.0.3
+# Authentication Regression Report — eKhata ERP v2.0.3
 
 **Date:** 2026-07-13
 **Build:** v2.0.3 (post server-side retention enforcement + auth hydration fix)
@@ -29,7 +29,7 @@ remain, neither user-visible nor present in the production bundle.
 | # | Check                                           | Expected                     | Actual                       | Status |
 |---|-------------------------------------------------|------------------------------|------------------------------|--------|
 | 1 | `/` unauthenticated                             | Redirect to `/auth`          | `/auth`                      | ✅ |
-| 2 | `/auth` renders sign-in form                    | "Sign in to HesabYaar"       | Heading visible              | ✅ |
+| 2 | `/auth` renders sign-in form                    | "Sign in to eKhata"       | Heading visible              | ✅ |
 | 3 | No `errorComponent` on `/auth`                  | Not shown                    | Not shown                    | ✅ |
 | 4 | Auth tabs (Email / Mobile / OTP)                | All 3 present                | All 3 present                | ✅ |
 | 5 | Forgot-password link                            | Visible                      | Visible                      | ✅ |

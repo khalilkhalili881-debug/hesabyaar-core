@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -13,6 +14,8 @@ import { AlertTriangle, TrendingUp, Info, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/reports/cfo-dashboard")({
+  head: () => pageHead("Reports \u00b7 CFO Dashboard | eKhata", "Reports \u00b7 CFO Dashboard in eKhata: manage your business finances and daily operations."),
+
   component: CFODashboard,
 });
 

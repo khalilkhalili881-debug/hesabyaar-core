@@ -1,6 +1,6 @@
-# Disaster Recovery — HesabYaar ERP v1.8.5
+# Disaster Recovery — eKhata ERP v1.8.5
 
-Disaster recovery covers the emergency procedures HesabYaar exposes when the
+Disaster recovery covers the emergency procedures eKhata exposes when the
 local offline stack is degraded, unreachable, or partially corrupt. All tools
 are additive to the certified accounting, reporting and sync engines and do
 not alter server-side data.

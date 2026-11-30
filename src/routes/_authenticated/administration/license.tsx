@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -20,16 +21,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/license")({
   component: LicensePage,
-  head: () => ({
-    meta: [
-      { title: "License Management — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Enterprise license management — cloud, offline, enterprise and self-hosted licensing with grace periods and installation tracking.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 License | eKhata", "Administration \u00b7 License in eKhata: manage your business finances and daily operations."),
 });
 
 const PLANS: LicensePlan[] = ["cloud", "offline", "enterprise", "self-hosted", "trial"];

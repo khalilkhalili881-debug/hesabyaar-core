@@ -1,5 +1,5 @@
 /**
- * HesabYaar ERP v1.8.9 — Enterprise Administration Center
+ * eKhata ERP v1.8.9 — Enterprise Administration Center
  *
  * Additive aggregation + role/permission + notification layer. No certified
  * business logic (accounting, reporting, journals, posting) is touched.
@@ -92,7 +92,7 @@ export async function collectSnapshot(companyId: string): Promise<ControlCenterS
   const usage = licenseUsage();
 
   const system: HealthIndicator[] = [
-    { key: "app", label: "Application", tone: "ok", detail: "HesabYaar ERP v1.8.9" },
+    { key: "app", label: "Application", tone: "ok", detail: "eKhata ERP v1.8.9" },
     { key: "db", label: "Database", tone: backupHealth.storageAvailable ? "ok" : "warn",
       detail: backupHealth.storageAvailable ? "Local store operational" : "Local storage unavailable" },
     { key: "storage", label: "Storage", tone: fileStats.pendingUpload > 20 ? "warn" : "ok",

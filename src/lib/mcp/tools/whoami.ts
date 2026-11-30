@@ -4,7 +4,7 @@ import { z } from "zod";
 export default defineTool({
   name: "whoami",
   title: "Who am I",
-  description: "Returns the signed-in HesabYaar user's id and email from the verified OAuth token.",
+  description: "Returns the signed-in eKhata user's id and email from the verified OAuth token.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: (_input: Record<string, never>, ctx: ToolContext) => {

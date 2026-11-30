@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -18,16 +19,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/files")({
   component: FileStoragePage,
-  head: () => ({
-    meta: [
-      { title: "File Storage Settings — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Manage offline file storage: attach documents, monitor uploads, and configure retention.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Files | eKhata", "Administration \u00b7 Files in eKhata: manage your business finances and daily operations."),
 });
 
 const MODULES: OfflineFileModule[] = [

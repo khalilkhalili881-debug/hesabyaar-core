@@ -1,4 +1,4 @@
-# HesabYaar ERP — Navigation Restructure Report
+# eKhata ERP — Navigation Restructure Report
 
 **Version:** v1.6.0 — Enterprise Navigation Restructure
 **Scope:** Navigation, sidebar categories, module visibility, permission mapping.
@@ -187,7 +187,7 @@ No permission was **weakened**; three modules were **tightened** at menu level t
 
 ## 10. Status
 
-**HesabYaar ERP v1.6.0 — Enterprise Navigation Restructure: COMPLETE**
+**eKhata ERP v1.6.0 — Enterprise Navigation Restructure: COMPLETE**
 
 - Categories: **11 → 8** (aligned with spec)
 - Modules registered: **90+**, 100% visible in correct category

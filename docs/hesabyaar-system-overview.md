@@ -1,7 +1,7 @@
-# HesabYaar ERP — Complete System Overview
+# eKhata ERP — Complete System Overview
 
 **Document type:** Technical + Business Overview (Documentation Only)
-**Release tag:** HesabYaar ERP System Documentation Audit
+**Release tag:** eKhata ERP System Documentation Audit
 **Scope:** Analysis and documentation only. No code, schema, or business-logic changes.
 
 **Certification baseline at time of writing:**
@@ -20,7 +20,7 @@
 
 ## 1. Executive Overview
 
-**What HesabYaar ERP is.** HesabYaar is a modern, multi-company, multi-branch ERP platform that unifies accounting, financial reporting, inventory, sales, purchasing, treasury, partner (customer/supplier) management, pricing, and master data into a single operational system with a certified double-entry Accounting Engine at its core.
+**What eKhata ERP is.** eKhata is a modern, multi-company, multi-branch ERP platform that unifies accounting, financial reporting, inventory, sales, purchasing, treasury, partner (customer/supplier) management, pricing, and master data into a single operational system with a certified double-entry Accounting Engine at its core.
 
 **Target users.**
 - Small and mid-sized businesses that need real accounting, not just bookkeeping.
@@ -398,4 +398,4 @@ Sequencing suggestion: v1.6.x UX/perf polish → v1.7.x Automation → v2.0 POS 
 
 ## 15. Summary
 
-HesabYaar ERP is a certified, production-ready multi-company ERP with a balanced double-entry Accounting Engine at its center, reconciled Financial Reporting on top, and a full set of operational modules (Inventory, Trade, Treasury, Partners, Products, Pricing, Master Data) that post through the same engine. Enterprise navigation, RLS-based multi-tenant security, and role-gated server functions make it safe for real business operation today, while a clear roadmap (POS, CRM, HR/Payroll, Mobile, Automation, AI) exists for future expansion without disturbing the certified core.
+eKhata ERP is a certified, production-ready multi-company ERP with a balanced double-entry Accounting Engine at its center, reconciled Financial Reporting on top, and a full set of operational modules (Inventory, Trade, Treasury, Partners, Products, Pricing, Master Data) that post through the same engine. Enterprise navigation, RLS-based multi-tenant security, and role-gated server functions make it safe for real business operation today, while a clear roadmap (POS, CRM, HR/Payroll, Mobile, Automation, AI) exists for future expansion without disturbing the certified core.

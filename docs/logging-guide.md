@@ -1,6 +1,6 @@
 # Logging Guide (v1.9.4)
 
-HesabYaar uses a lightweight structured logger for operational visibility.
+eKhata uses a lightweight structured logger for operational visibility.
 Logs are stored locally on the device (ring buffer + `localStorage`) and
 never transmitted without operator export.
 

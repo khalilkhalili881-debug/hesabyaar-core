@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Enterprise Sync Engine (v1.8.3) — Synchronization Center
  *
@@ -41,6 +42,8 @@ import {
 } from "@/lib/offline";
 
 export const Route = createFileRoute("/_authenticated/administration/sync")({
+  head: () => pageHead("Administration \u00b7 Sync | eKhata", "Administration \u00b7 Sync in eKhata: manage your business finances and daily operations."),
+
   component: SyncCenterPage,
 });
 

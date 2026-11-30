@@ -1,4 +1,4 @@
-# Production Deployment Guide — HesabYaar ERP v1.9.0
+# Production Deployment Guide — eKhata ERP v1.9.0
 
 ## Pre-Flight
 

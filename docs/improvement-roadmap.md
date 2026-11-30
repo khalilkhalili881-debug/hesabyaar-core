@@ -1,4 +1,4 @@
-# HesabYaar ERP — Improvement Roadmap (post v1.5.1)
+# eKhata ERP — Improvement Roadmap (post v1.5.1)
 
 **Basis:** Real production usage review (v1.5.1) + business feedback analysis.
 **Constraint:** Certified modules — Core Platform v1.0.0, Accounting Engine,
@@ -93,5 +93,5 @@ certification cycle. None to be introduced in this release.
 ## 6. Status
 
 Roadmap approved as advisory. No code changes shipped in v1.5.1.
-HesabYaar ERP remains **Production Ready Certified** and stable for
+eKhata ERP remains **Production Ready Certified** and stable for
 continuous business operation.

@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.1.0 — Enterprise Navigation & UX Platform
+# eKhata ERP v1.1.0 — Enterprise Navigation & UX Platform
 
 Release: **v1.1.0 (additive)**
 Status: **Shipped** — Core Platform / Accounting Engine / Reporting Engine unchanged.
@@ -222,6 +222,6 @@ Displays `Category → Module → …`. UUID-like path segments become "Detail".
 
 ## 16. Version
 
-**HesabYaar ERP v1.1.0 — Enterprise Navigation & UX Platform**
+**eKhata ERP v1.1.0 — Enterprise Navigation & UX Platform**
 Additive only. Core Platform, Accounting Engine, and Financial Reporting
 Engine remain frozen and certified.

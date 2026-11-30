@@ -1,6 +1,6 @@
 # Final Readiness Score — v2.0.2
 
-Release: **HesabYaar ERP v2.0.2**
+Release: **eKhata ERP v2.0.2**
 Date: 2026-07-13
 Status: **Production Approved — Enterprise Certified**
 
@@ -38,4 +38,4 @@ Weighted composite: **98 / 100**.
 - Regression: **none**
 - Typecheck: **clean**
 
-HesabYaar ERP v2.0.2 is **cleared for production**.
+eKhata ERP v2.0.2 is **cleared for production**.

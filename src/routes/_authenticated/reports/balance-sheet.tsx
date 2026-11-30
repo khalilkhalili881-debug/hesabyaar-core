@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +11,9 @@ import { compare } from "@/lib/reports/periods";
 import { cn } from "@/lib/utils";
 import { ReportPage } from "@/components/branding/ReportPage";
 
-export const Route = createFileRoute("/_authenticated/reports/balance-sheet")({ component: BalanceSheetPage });
+export const Route = createFileRoute("/_authenticated/reports/balance-sheet")({
+  head: () => pageHead("Reports \u00b7 Balance Sheet | eKhata", "Reports \u00b7 Balance Sheet in eKhata: manage your business finances and daily operations."),
+ component: BalanceSheetPage });
 
 const SECTION_LABELS: Record<string, string> = { assets: "Assets", liabilities: "Liabilities", equity: "Equity", other: "Other" };
 

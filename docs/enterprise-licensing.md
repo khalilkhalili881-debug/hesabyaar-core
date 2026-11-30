@@ -1,4 +1,4 @@
-# Enterprise Licensing — HesabYaar ERP v1.8.8
+# Enterprise Licensing — eKhata ERP v1.8.8
 
 Enterprise and Self-hosted plans unlock:
 

@@ -1,6 +1,6 @@
 # Smart Dropdown Framework (v2.1.0)
 
-Reusable enterprise-grade lookup UI. Every searchable dropdown in HesabYaar ERP
+Reusable enterprise-grade lookup UI. Every searchable dropdown in eKhata ERP
 uses the same primitives so the UX matches SAP / NetSuite / D365 / Odoo:
 search, add-new inline, quick view, quick edit, favorites, recent items,
 keyboard navigation, auto-select on create.

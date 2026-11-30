@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -19,7 +20,9 @@ import {
   bulkArchiveProducts, importProducts,
 } from "@/lib/products/products.functions";
 
-export const Route = createFileRoute("/_authenticated/products/")({ component: Page });
+export const Route = createFileRoute("/_authenticated/products/")({
+  head: () => pageHead("Products | eKhata", "Products in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 type Row = {
   id: string; name: string; sku: string | null; barcode: string | null;

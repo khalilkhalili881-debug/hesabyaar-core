@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -23,7 +24,9 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Plus, Trash2, Pencil } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/pricing/price-lists/$id")({ component: Page });
+export const Route = createFileRoute("/_authenticated/pricing/price-lists/$id")({
+  head: () => pageHead("Pricing \u00b7 Price Lists \u00b7 Details | eKhata", "Pricing \u00b7 Price Lists \u00b7 Details in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 type Item = Awaited<ReturnType<typeof listPriceListItems>>[number];
 

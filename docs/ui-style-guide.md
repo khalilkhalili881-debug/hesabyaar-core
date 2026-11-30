@@ -1,4 +1,4 @@
-# HesabYaar ERP — UI Style Guide v1.6.0
+# eKhata ERP — UI Style Guide v1.6.0
 
 Practical patterns for building screens with the v1.6.0 design system. Use this as the reference when composing pages; use `docs/design-system.md` for the token reference and `docs/brand-guidelines.md` for brand voice.
 

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Report Designer (v2.0.5) — WYSIWYG editor for the shared BrandingConfig.
  * Owner/admin only. Live preview reuses BrandedReportShell so what you
@@ -23,6 +24,8 @@ import { BrandedReportShell } from "@/components/branding/BrandedReportShell";
 import { Palette, Upload, RotateCcw, Save, Eye } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/administration/report-designer")({
+  head: () => pageHead("Administration \u00b7 Report Designer | eKhata", "Administration \u00b7 Report Designer in eKhata: manage your business finances and daily operations."),
+
   ssr: false,
   component: ReportDesignerPage,
 });

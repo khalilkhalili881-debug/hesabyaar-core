@@ -1,4 +1,4 @@
-# Backup Architecture — HesabYaar ERP v1.8.5
+# Backup Architecture — eKhata ERP v1.8.5
 
 The Enterprise Backup & Disaster Recovery System snapshots the offline-first
 stack into portable, checksum-protected bundles. It is a strictly additive
@@ -62,7 +62,7 @@ loading full payloads.
 - Conflict records (`conflict`)
 - Audit logs (local mirror only)
 - Application settings (`__settings__`)
-- User preferences (`__user_prefs__` — HesabYaar-scoped `localStorage` keys)
+- User preferences (`__user_prefs__` — eKhata-scoped `localStorage` keys)
 
 The operator can narrow the scope on a per-backup basis from the Center.
 

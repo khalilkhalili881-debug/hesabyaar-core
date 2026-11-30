@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Offline Transaction Engine (v1.8.2) — Queue & Dashboard
  *
@@ -35,6 +36,8 @@ import {
 } from "@/lib/offline";
 
 export const Route = createFileRoute("/_authenticated/administration/offline-queue")({
+  head: () => pageHead("Administration \u00b7 Offline Queue | eKhata", "Administration \u00b7 Offline Queue in eKhata: manage your business finances and daily operations."),
+
   component: OfflineQueuePage,
 });
 

@@ -26,13 +26,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Financial Overview | HesabYaar ERP" },
+      { title: "Financial Overview | eKhata ERP" },
       {
         name: "description",
         content:
           "A clear view of revenue, expenses, cash, working capital, and profitability for faster business decisions.",
       },
-      { property: "og:title", content: "Financial Overview | HesabYaar ERP" },
+      { property: "og:title", content: "Financial Overview | eKhata ERP" },
       {
         property: "og:description",
         content: "Your five core financial pillars in one simple business dashboard.",
@@ -63,7 +63,7 @@ function Dashboard() {
       <div className="p-4 sm:p-6">
         <Card className="mx-auto max-w-lg">
           <CardHeader>
-            <CardTitle>Welcome to HesabYaar</CardTitle>
+            <CardTitle>Welcome to eKhata</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-sm text-muted-foreground">
             <p>Create your business workspace to see your financial overview.</p>
@@ -248,12 +248,13 @@ function FinancialOverview({
           title="Cash & bank balances"
           description="Money available right now"
           icon={Landmark}
-          tone="primary"
+          tone="success"
           action={{ label: "View cash accounts", to: "/treasury/accounts" }}
         >
           <PrimaryMetric
             value={money(balances.data ? cash + bank : undefined)}
             loading={balances.isLoading}
+            valueClassName={cash + bank < 0 ? "text-destructive" : "text-success"}
           />
           <div className="space-y-2">
             <MetricRow label="Cash on hand" value={money(balances.data ? cash : undefined)} loading={balances.isLoading} icon={Wallet} />
@@ -274,7 +275,7 @@ function FinancialOverview({
         >
           <PrimaryMetric value={money(snapshot?.working_capital)} loading={kpi.isLoading} />
           <div className="space-y-2">
-            <MetricRow label="Receivables to collect" value={money(snapshot?.accounts_receivable)} loading={kpi.isLoading} />
+            <MetricRow label="Receivables to collect" value={money(snapshot?.accounts_receivable)} loading={kpi.isLoading} valueClassName="text-success" />
             <MetricRow label="Payables due" value={money(snapshot?.accounts_payable)} loading={kpi.isLoading} valueClassName="text-destructive" />
           </div>
           <p className="border-t pt-4 text-sm text-muted-foreground">

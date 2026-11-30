@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +16,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Plus } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/treasury/sessions")({
+  head: () => pageHead("Treasury \u00b7 Sessions | eKhata", "Treasury \u00b7 Sessions in eKhata: manage your business finances and daily operations."),
+
   component: SessionsPage,
 });
 

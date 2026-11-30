@@ -508,7 +508,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
           { label: "Structured Logs", to: "/administration/monitoring" },
           { label: "Environment", to: "/administration/about" },
           { label: "Version & Release", to: "/administration/about" },
-          { label: "About HesabYaar", to: "/administration/about" },
+          { label: "About eKhata", to: "/administration/about" },
           { label: "Release History", to: "/administration/about" },
           { label: "License", to: "/administration/license" },
         ],
@@ -931,13 +931,13 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   {
     slug: "about",
     emoji: "ℹ️",
-    title: "About HesabYaar",
+    title: "About eKhata",
     tagline: "Product identity, version and licensing information.",
     groups: [
       {
         title: "Product",
         items: [
-          { label: "HesabYaar ERP", status: "read-only" },
+          { label: "eKhata ERP", status: "read-only" },
           { label: "Version 1.9.3 — Enterprise UI Polish & Visual Excellence", status: "read-only" },
           { label: "Version 1.9.3 — Enterprise End-to-End Regression Testing", status: "read-only" },
           { label: "Version 1.9.2 — Enterprise Navigation Status Badges", status: "read-only" },

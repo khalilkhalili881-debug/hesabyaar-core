@@ -1,4 +1,4 @@
-# HesabYaar ERP — UI Redesign Report (v1.6.1)
+# eKhata ERP — UI Redesign Report (v1.6.1)
 
 > **Release:** v1.6.1 — Complete Enterprise UI Redesign
 > **Scope:** Presentation & UX only. No business logic, database, accounting,
@@ -211,4 +211,4 @@ policies were touched.
 
 ---
 
-**HesabYaar ERP v1.6.1 — Enterprise UI Redesign — Complete.**
+**eKhata ERP v1.6.1 — Enterprise UI Redesign — Complete.**

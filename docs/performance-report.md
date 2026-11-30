@@ -1,4 +1,4 @@
-# Performance Report — HesabYaar ERP v1.9.0
+# Performance Report — eKhata ERP v1.9.0
 
 ## Test Profiles
 

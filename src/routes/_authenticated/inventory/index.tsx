@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -10,7 +11,9 @@ import { toast } from "sonner";
 import { useMutation } from "@tanstack/react-query";
 import { Boxes, ArrowLeftRight, AlertTriangle, Warehouse, Package, DollarSign } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/inventory/")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/")({
+  head: () => pageHead("Inventory | eKhata", "Inventory in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId, company } = useActiveCompany();

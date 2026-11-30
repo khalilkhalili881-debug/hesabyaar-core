@@ -1,6 +1,6 @@
 # Advanced Permission Matrix (Reference)
 
-Every module in HesabYaar exposes the following permission axes. The
+Every module in eKhata exposes the following permission axes. The
 Administration Center presents this matrix; enforcement remains inside the
 certified RBAC helpers (`has_role`, RLS policies).
 

@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.5.1 — Production Usage Review
+# eKhata ERP v1.5.1 — Production Usage Review
 
 **Release:** v1.5.1 — Real Production Usage Review
 **Type:** Documentation / Analysis only (no certified module changes)
@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-After stabilization (v1.5.0), HesabYaar ERP has been used in real business
+After stabilization (v1.5.0), eKhata ERP has been used in real business
 operations across the pilot deployment (women's clothing wholesale + retail).
 This review evaluates real-world usage, user experience, operational
 performance, business process fitness, data quality, and security.
@@ -21,7 +21,7 @@ performance, business process fitness, data quality, and security.
 | Business Readiness        | 96/100  |
 | **Overall**               | **96/100** |
 
-**Verdict:** HesabYaar ERP remains **Stable, Reliable, Business-Ready**,
+**Verdict:** eKhata ERP remains **Stable, Reliable, Business-Ready**,
 and cleared to continue production operation while planning v2 roadmap items.
 
 ## 2. Scope

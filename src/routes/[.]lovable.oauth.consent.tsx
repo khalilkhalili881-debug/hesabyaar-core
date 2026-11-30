@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +24,7 @@ function oauth(): OAuthApi {
 }
 
 export const Route = createFileRoute("/.lovable/oauth/consent")({
+  head: () => pageHead("Authorize Connection | eKhata", "Approve a secure connection to your eKhata workspace."),
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({
     authorization_id: typeof s.authorization_id === "string" ? s.authorization_id : "",
@@ -93,17 +95,17 @@ function ConsentPage() {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Connect {clientName} to HesabYaar</h1>
+            <h1 className="text-lg font-semibold">Connect {clientName} to eKhata</h1>
             {email && <p className="text-sm text-muted-foreground">Signed in as {email}</p>}
           </div>
         </div>
 
         <p className="text-sm">
-          This lets <strong>{clientName}</strong> use HesabYaar ERP as you. It can call the enabled MCP tools while you are signed in.
+          This lets <strong>{clientName}</strong> use eKhata ERP as you. It can call the enabled MCP tools while you are signed in.
         </p>
 
         <div className="rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
-          This does not bypass HesabYaar's permissions or row-level security policies.
+          This does not bypass eKhata's permissions or row-level security policies.
         </div>
 
         {error && (

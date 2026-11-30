@@ -1,4 +1,4 @@
-# HesabYaar ERP — Final System Audit (v2.0.1)
+# eKhata ERP — Final System Audit (v2.0.1)
 
 **Sprint:** Full Audit & Stabilization
 **Base release:** v2.0.0

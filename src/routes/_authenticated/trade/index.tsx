@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useActiveCompany } from "@/lib/active-company";
@@ -5,7 +6,9 @@ import { tradeDashboard } from "@/lib/trade/trade.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TRADE_DOCS, TRADE_DOC_TYPES } from "@/lib/trade/config";
 
-export const Route = createFileRoute("/_authenticated/trade/")({ component: Page });
+export const Route = createFileRoute("/_authenticated/trade/")({
+  head: () => pageHead("Sales & Purchasing | eKhata", "Sales & Purchasing in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

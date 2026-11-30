@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { VERSION } from "@/lib/release";
+import { BrandLogo } from "@/components/ui/brand-logo";
 
 interface Props {
   onNav?: () => void;
@@ -67,15 +68,10 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
   return (
     <div className="flex h-full flex-col bg-background">
       <div className={cn("flex h-14 shrink-0 items-center gap-2 border-b px-4", collapsed && "justify-center px-2")}>
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold shrink-0">
-          HY
+        <div className="min-w-0" title={`${VERSION.application} ${VERSION.displayVersion}`}>
+          <BrandLogo variant={collapsed ? "mark" : "lockup"} className={collapsed ? "h-7 w-8" : "h-7 w-auto"} />
+          {!collapsed && <div className="mt-1 text-[10px] text-muted-foreground">{VERSION.edition} {VERSION.displayVersion}</div>}
         </div>
-        {!collapsed && (
-          <div className="min-w-0">
-            <div className="text-sm font-semibold leading-tight">{VERSION.application}</div>
-            <div className="text-[10px] text-muted-foreground">{VERSION.edition} {VERSION.displayVersion}</div>
-          </div>
-        )}
       </div>
 
       <ScrollArea className="flex-1">

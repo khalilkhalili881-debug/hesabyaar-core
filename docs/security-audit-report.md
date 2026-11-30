@@ -1,4 +1,4 @@
-# Security Audit Report — HesabYaar ERP v1.9.0
+# Security Audit Report — eKhata ERP v1.9.0
 
 ## Scope
 Authentication, OTP, device management, permissions, audit logging, license protection, and data isolation surfaces introduced by the Offline-First program. Certified business logic and database structures were not modified and are out of audit scope for this release.

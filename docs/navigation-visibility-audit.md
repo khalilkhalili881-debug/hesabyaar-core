@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.9.1 — Enterprise Navigation Visibility Audit
+# eKhata ERP v1.9.1 — Enterprise Navigation Visibility Audit
 
 Release: **v1.9.1 — Enterprise Navigation Visibility Fix**
 Scope: additive navigation registration only. No business logic, schema, API,
@@ -204,4 +204,4 @@ are now searchable (e.g. "backup", "sync", "control", "license", "otp",
   or API contracts.
 - Change surface: `src/lib/navigation/modules.tsx` (additive), plus this
   document.
-- Release: **HesabYaar ERP v1.9.1 — Enterprise Navigation Visibility Fix**.
+- Release: **eKhata ERP v1.9.1 — Enterprise Navigation Visibility Fix**.

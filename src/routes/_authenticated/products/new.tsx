@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -7,7 +8,9 @@ import { ProductForm } from "@/components/products/ProductForm";
 import { useActiveCompany } from "@/lib/active-company";
 import { createProduct } from "@/lib/products/products.functions";
 
-export const Route = createFileRoute("/_authenticated/products/new")({ component: Page });
+export const Route = createFileRoute("/_authenticated/products/new")({
+  head: () => pageHead("Products \u00b7 New | eKhata", "Products \u00b7 New in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

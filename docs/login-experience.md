@@ -1,6 +1,6 @@
 # Login Experience (v1.9.5)
 
-Reference for the enterprise sign-in experience shipped in HesabYaar ERP v1.9.5.
+Reference for the enterprise sign-in experience shipped in eKhata ERP v1.9.5.
 
 ## Feature checklist
 

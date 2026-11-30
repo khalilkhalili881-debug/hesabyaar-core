@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -6,7 +7,9 @@ import { useActiveCompany } from "@/lib/active-company";
 import { productDashboard } from "@/lib/products/products.functions";
 import { Package, PackageCheck, PackageX, Star, FileEdit } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/products/dashboard")({ component: Page });
+export const Route = createFileRoute("/_authenticated/products/dashboard")({
+  head: () => pageHead("Products \u00b7 Dashboard | eKhata", "Products \u00b7 Dashboard in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

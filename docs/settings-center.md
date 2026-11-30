@@ -1,7 +1,7 @@
 # Settings Center (v1.9.9)
 
 The Enterprise Settings & Configuration Center is a unified administration
-surface for every configurable aspect of HesabYaar ERP. It ships as an
+surface for every configurable aspect of eKhata ERP. It ships as an
 **additive** layer — no certified accounting, posting, workflow, or API
 behaviour is modified.
 

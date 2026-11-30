@@ -1,6 +1,6 @@
 # Bug Tracking Process (v1.5.0)
 
-Applies to HesabYaar ERP from v1.5.0 onward. Certified modules remain untouched; fixes must be minimal, additive, backward compatible, and production safe.
+Applies to eKhata ERP from v1.5.0 onward. Certified modules remain untouched; fixes must be minimal, additive, backward compatible, and production safe.
 
 ---
 

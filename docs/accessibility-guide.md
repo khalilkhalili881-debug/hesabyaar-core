@@ -1,4 +1,4 @@
-# Accessibility Guide — HesabYaar ERP v1.9.2
+# Accessibility Guide — eKhata ERP v1.9.2
 
 Applies to the shared app shell (sidebar, header, palette, quick access,
 user menu, dashboard personalization). Certified business modules follow

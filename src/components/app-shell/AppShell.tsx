@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Menu, PanelLeft, Search, Building2 } from "lucide-react";
+import { Menu, PanelLeft, Search, Building2 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { useActiveCompany } from "@/lib/active-company";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -116,6 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <PanelLeft className="h-4 w-4" />
           </Button>
 
+          <BrandLogo variant="mark" className="h-6 w-7 lg:hidden" />
           <div className="min-w-0 flex-1">
             <AutoBreadcrumbs />
           </div>
@@ -196,8 +198,8 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-muted/30 p-4">
       <div className="w-full max-w-md rounded-lg border bg-background p-6 text-center shadow-sm">
-        <BookOpen className="mx-auto mb-3 h-10 w-10 text-primary" />
-        <h2 className="text-lg font-semibold">Welcome to HesabYaar</h2>
+        <BrandLogo className="mx-auto mb-6 h-9" />
+        <h2 className="text-lg font-semibold">Welcome to eKhata</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Let's set up your first company to get started.
         </p>

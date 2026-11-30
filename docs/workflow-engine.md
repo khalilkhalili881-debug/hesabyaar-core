@@ -1,4 +1,4 @@
-# Workflow Engine — HesabYaar ERP v1.9.5
+# Workflow Engine — eKhata ERP v1.9.5
 
 Additive, presentation-layer workflow orchestration for the enterprise. The
 engine sits on top of the certified accounting stack and never mutates

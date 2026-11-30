@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -19,6 +20,8 @@ import { Plus, Play, Pause, XCircle, Zap, Rocket } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/recurring-journals")({
+  head: () => pageHead("Accounting \u00b7 Recurring Journals | eKhata", "Accounting \u00b7 Recurring Journals in eKhata: manage your business finances and daily operations."),
+
   component: RecurringJournalsPage,
 });
 

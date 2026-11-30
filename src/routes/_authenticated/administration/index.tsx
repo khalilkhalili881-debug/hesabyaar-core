@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
@@ -19,6 +20,8 @@ import { useActiveCompany, useMyCompanies, useBranches } from "@/lib/active-comp
 import { ADMIN_SECTIONS } from "@/lib/administration/sections";
 
 export const Route = createFileRoute("/_authenticated/administration/")({
+  head: () => pageHead("Administration | eKhata", "Administration in eKhata: manage your business finances and daily operations."),
+
   component: AdministrationHome,
 });
 
@@ -42,7 +45,7 @@ function AdministrationHome() {
       <PageHeader
         icon={<Settings className="h-5 w-5" />}
         title="Administration Center"
-        description="Enterprise-grade configuration, security, governance and system health — one place to run HesabYaar."
+        description="Enterprise-grade configuration, security, governance and system health — one place to run eKhata."
         actions={
           <Badge variant="secondary" className="gap-1">
             <Sparkles className="h-3 w-3" /> v1.7.2

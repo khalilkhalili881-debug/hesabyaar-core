@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +19,8 @@ import { MoreHorizontal, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/treasury/cheques")({
+  head: () => pageHead("Treasury \u00b7 Cheques | eKhata", "Treasury \u00b7 Cheques in eKhata: manage your business finances and daily operations."),
+
   component: ChequesPage,
 });
 

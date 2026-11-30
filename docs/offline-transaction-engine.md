@@ -1,6 +1,6 @@
 # Offline Transaction Engine — v1.8.2
 
-Additive infrastructure that lets HesabYaar capture core business
+Additive infrastructure that lets eKhata capture core business
 transactions on the device while offline, without touching the certified
 accounting engine, posting rules, or reporting logic.
 

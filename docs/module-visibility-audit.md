@@ -1,4 +1,4 @@
-# HesabYaar ERP — Module Visibility & Navigation Audit
+# eKhata ERP — Module Visibility & Navigation Audit
 
 **Version:** v1.5.3 (Audit-only)
 **Scope:** Module Discovery · Navigation Audit · UI Visibility · Permission Mapping
@@ -265,7 +265,7 @@ actions.
 
 ## 10. Status
 
-**HesabYaar ERP v1.5.3 — Module Visibility & Navigation Audit: COMPLETE**
+**eKhata ERP v1.5.3 — Module Visibility & Navigation Audit: COMPLETE**
 
 - Modules registered: **90+**
 - Frontend coverage: **100%**

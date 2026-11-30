@@ -35,10 +35,10 @@ export interface ReleaseEntry {
 }
 
 export const APPLICATION = {
-  name: "HesabYaar ERP",
+  name: "eKhata ERP",
   edition: "Enterprise",
-  vendor: "HesabYaar",
-  copyright: `© ${new Date().getFullYear()} HesabYaar. All rights reserved.`,
+  vendor: "eKhata",
+  copyright: `© ${new Date().getFullYear()} eKhata. All rights reserved.`,
 } as const;
 
 /**

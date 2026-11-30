@@ -1,6 +1,6 @@
-# HesabYaar ERP v1.3.0 — Business Pilot Mode & Validation
+# eKhata ERP v1.3.0 — Business Pilot Mode & Validation
 
-**Release:** HesabYaar ERP v1.3.0
+**Release:** eKhata ERP v1.3.0
 **Name:** Business Pilot Mode & Validation
 **Scope:** Additive documentation and validation only. No changes to Core Platform, Accounting Engine, Reporting Engine, Journal Workflow, Posting Rules, or Database Architecture.
 **Pilot Vertical:** Women's Clothing Wholesale & Retail (Wholesale + Retail + Online Orders)
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-HesabYaar ERP v1.3.0 was validated against a realistic Women's Clothing business scenario spanning wholesale, retail, and online sales channels. The certified Core Platform (v1.0.0), Accounting Engine, Financial Reporting Engine (v1.0.1 Final), and Enterprise Navigation & UX (v1.1.1) remained fully untouched. Only a single non-functional hydration-safety fix was applied to the App Shell to remove a client/server render mismatch surfaced during pilot navigation testing.
+eKhata ERP v1.3.0 was validated against a realistic Women's Clothing business scenario spanning wholesale, retail, and online sales channels. The certified Core Platform (v1.0.0), Accounting Engine, Financial Reporting Engine (v1.0.1 Final), and Enterprise Navigation & UX (v1.1.1) remained fully untouched. Only a single non-functional hydration-safety fix was applied to the App Shell to remove a client/server render mismatch surfaced during pilot navigation testing.
 
 **Pilot Result:** ✅ **PASS — Ready for Friendly Business Pilot**
 **Overall Pilot Score:** **96 / 100**
@@ -172,6 +172,6 @@ No critical or high-severity issues found.
 
 ## 20. Version
 
-**HesabYaar ERP v1.3.0 — Business Pilot Mode & Validation**
+**eKhata ERP v1.3.0 — Business Pilot Mode & Validation**
 Status: ✅ **Pilot Approved (96/100)**
 Certified modules unchanged. Only additive documentation and one non-functional hydration-safety fix committed.

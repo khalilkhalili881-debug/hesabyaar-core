@@ -79,15 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HesabYaar ERP — Enterprise" },
-      { name: "description", content: "HesabYaar ERP — enterprise accounting, inventory, sales, purchase, treasury and reporting platform with offline-first architecture." },
-      { name: "author", content: "HesabYaar" },
-      { property: "og:title", content: "HesabYaar ERP — Enterprise" },
+      { title: "eKhata ERP — Enterprise" },
+      { name: "description", content: "eKhata ERP — enterprise accounting, inventory, sales, purchase, treasury and reporting platform with offline-first architecture." },
+      { name: "author", content: "eKhata" },
+      { property: "og:title", content: "eKhata ERP — Enterprise" },
       { property: "og:description", content: "Enterprise ERP with accounting, inventory, sales, purchase, treasury, workflow, audit and offline-first sync." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       {
         rel: "stylesheet",
         href: appCss,

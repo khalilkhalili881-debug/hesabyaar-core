@@ -1,6 +1,6 @@
 # Release Rollback Playbook (v2.0.9)
 
-**Applies to:** HesabYaar ERP v2.0.5 → v2.0.8 and future releases.
+**Applies to:** eKhata ERP v2.0.5 → v2.0.8 and future releases.
 **Owner:** Release Manager.
 **Console:** `/administration/release-ops`.
 

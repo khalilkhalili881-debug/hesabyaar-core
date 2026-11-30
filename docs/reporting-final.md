@@ -1,6 +1,6 @@
 # Financial Reporting Engine v1.0.1 — Final Certification
 
-**Release:** HesabYaar ERP v1.0.1 Final — Financial Reporting Completion & Certification
+**Release:** eKhata ERP v1.0.1 Final — Financial Reporting Completion & Certification
 **Scope:** additive only. No changes to the frozen Core Platform, Accounting Engine, Journal workflow, posting rules, API contracts, or existing business logic.
 
 ---
@@ -111,7 +111,7 @@ Rule-based; runs client-side over the KPI snapshot for the current vs previous p
 | QA | Typecheck clean; RPCs return zero-rows safely when no data |
 
 ### Production readiness: **APPROVED**
-### Version tag: **HesabYaar ERP v1.0.1 Final**
+### Version tag: **eKhata ERP v1.0.1 Final**
 
 ### Known limitations (non-blocking)
 1. Scheduler execution pipeline records runs but does not send emails/SFTP. The scheduler foundation, tables, RLS, permissions, "Run now", and next-run advancement are all in place for a follow-up delivery release.

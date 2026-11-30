@@ -1,6 +1,6 @@
-# Offline License Guide — HesabYaar ERP v1.8.8
+# Offline License Guide — eKhata ERP v1.8.8
 
-HesabYaar continues to operate during connectivity loss. The license engine
+eKhata continues to operate during connectivity loss. The license engine
 never blocks certified business flows unless the license has both expired
 AND exhausted its grace period.
 

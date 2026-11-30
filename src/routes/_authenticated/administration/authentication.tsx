@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -15,16 +16,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/administration/authentication")({
   component: AuthenticationPage,
-  head: () => ({
-    meta: [
-      { title: "Authentication Settings — HesabYaar ERP" },
-      {
-        name: "description",
-        content:
-          "Enterprise authentication foundation: mobile OTP, providers, session and device policy.",
-      },
-    ],
-  }),
+  head: () => pageHead("Administration \u00b7 Authentication | eKhata", "Administration \u00b7 Authentication in eKhata: manage your business finances and daily operations."),
 });
 
 function AuthenticationPage() {

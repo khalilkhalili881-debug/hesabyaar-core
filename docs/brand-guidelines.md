@@ -1,8 +1,8 @@
-# HesabYaar ERP — Brand Guidelines v1.6.0
+# eKhata — Minimal Clean Brand Guidelines
 
 ## 1. Brand Essence
 
-HesabYaar is a **premium enterprise ERP** — trusted infrastructure for finance, accounting, sales, purchasing, inventory, and analytics teams. The brand should always feel:
+eKhata is a **premium enterprise ERP** — trusted infrastructure for finance, accounting, sales, purchasing, inventory, and analytics teams. The brand should always feel:
 
 - **Professional** — measured, precise, quietly confident
 - **Trustworthy** — the numbers are right, the audit trail is clean
@@ -15,39 +15,40 @@ Reject: cartoonish gradients, playful mascots, neon accents, over-decorated dash
 
 ## 2. Logo & Wordmark
 
-- Use the HesabYaar wordmark in **Deep Navy `#1E3A8A`** on light backgrounds and **white** on dark/sidebar backgrounds.
-- Minimum clear space around the mark: equal to the cap-height of the "H".
-- Do not stretch, recolor beyond the approved palette, add drop shadows, or place on busy imagery.
+- Use the official Open Wing ek symbol and eKhata lockup supplied by the brand owner.
+- Preserve the artwork and proportions; render black on light surfaces and invert to white on dark surfaces.
+- Use the symbol in compact navigation and the lockup in expanded navigation and sign-in screens.
+- Leave clear space around the artwork; do not stretch it, add shadows, or place it on busy imagery.
 
 ## 3. Color Palette
 
 ### Primary
 | Role | Hex | Notes |
 |------|-----|-------|
-| Deep Navy | `#1E3A8A` | Primary brand — headers, primary CTAs, active nav |
-| Emerald | `#059669` | Secondary brand — success emphasis, sidebar active |
-| Amber | `#F59E0B` | Accent — highlights, spotlight elements |
+| Deep Slate | `#1E293B` | Primary CTAs and active navigation |
+| Emerald | `#047857` | Income, cash, positive balances and profits |
+| Soft Red | `#CB4248` | Expenses, payables and losses; subtle tinted surfaces |
 
 ### Status
 | Role | Hex |
 |------|-----|
-| Success | `#16A34A` |
+| Success | `#047857` |
 | Warning | `#EA580C` |
 | Danger  | `#DC2626` |
-| Info    | `#0EA5E9` |
+| Info    | `#475569` |
 
 ### Neutrals
 | Role | Hex |
 |------|-----|
 | Background | `#F8FAFC` |
 | Surface | `#FFFFFF` |
-| Sidebar | `#0F172A` |
+| Sidebar | `#FFFFFF` |
 | Text primary | `#0F172A` |
 | Text secondary | `#64748B` |
 | Border | `#E2E8F0` |
 | Muted | `#F1F5F9` |
 
-The palette maps 1:1 to CSS tokens in `src/styles.css`. Product surfaces must consume tokens, never hex.
+These are role references; the authoritative light/dark OKLCH tokens live in `src/styles.css`. Product surfaces consume semantic tokens, never hex. Light borders use slate-200 and dark borders slate-800. Use generous whitespace, crisp slate typography, and restrained accents across the five-pillar financial dashboard.
 
 ## 4. Typography
 
@@ -113,5 +114,5 @@ Examples:
 ---
 
 **Version:** 1.6.0
-**Owner:** HesabYaar Design System
+**Owner:** eKhata Design System
 **Scope:** UI/UX and brand only — no business logic, database, or accounting changes.

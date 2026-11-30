@@ -1,6 +1,6 @@
 # Mobile UI Guide — v1.9.3
 
-HesabYaar ERP must remain fully usable on phones and tablets. This guide captures the mobile rules enforced by the standardized primitives.
+eKhata ERP must remain fully usable on phones and tablets. This guide captures the mobile rules enforced by the standardized primitives.
 
 ## Layout
 

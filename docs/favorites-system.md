@@ -1,4 +1,4 @@
-# Favorites & Most-Used — HesabYaar ERP v1.9.2
+# Favorites & Most-Used — eKhata ERP v1.9.2
 
 Client-only personalization stored per browser under the current user's
 `localStorage`. Additive layer; no schema, no server writes.

@@ -1,7 +1,10 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { MasterDataPage } from "@/components/master-data/MasterDataPage";
 import { useMasterConfig } from "@/lib/master-data/configs";
-export const Route = createFileRoute("/_authenticated/pricing/tax-exemptions")({ component: Page });
+export const Route = createFileRoute("/_authenticated/pricing/tax-exemptions")({
+  head: () => pageHead("Pricing \u00b7 Tax Exemptions | eKhata", "Pricing \u00b7 Tax Exemptions in eKhata: manage your business finances and daily operations."),
+ component: Page });
 function Page() {
   const cfg = useMasterConfig("tax_exemptions");
   if (!cfg) return null;

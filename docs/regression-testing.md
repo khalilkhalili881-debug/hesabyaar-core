@@ -1,6 +1,6 @@
 # Regression Testing (v1.9.3)
 
-Layered regression strategy that protects certified HesabYaar
+Layered regression strategy that protects certified eKhata
 functionality across releases.
 
 ## Layer 1 — Static (typecheck + lint)

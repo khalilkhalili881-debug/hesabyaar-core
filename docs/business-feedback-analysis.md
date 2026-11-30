@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.5.1 — Business Feedback Analysis
+# eKhata ERP v1.5.1 — Business Feedback Analysis
 
 **Release:** v1.5.1
 **Type:** Documentation / Analysis only

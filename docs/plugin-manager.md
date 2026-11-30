@@ -1,6 +1,6 @@
 # Plugin Manager
 
-The Plugin Manager prepares HesabYaar for an enterprise plugin ecosystem
+The Plugin Manager prepares eKhata for an enterprise plugin ecosystem
 and future marketplace.
 
 ## Capabilities (Roadmap)

@@ -1,4 +1,4 @@
-# HesabYaar ERP — End-to-End Testing Guide (v1.9.3)
+# eKhata ERP — End-to-End Testing Guide (v1.9.3)
 
 Enterprise E2E regression suite built on Playwright. Purely additive
 testing infrastructure — no production code, business logic, database

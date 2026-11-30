@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 /**
  * Conflict Resolution & Data Integrity Engine (v1.8.4)
  * Administration → Conflict Resolution Center
@@ -41,6 +42,8 @@ import {
 } from "@/lib/offline";
 
 export const Route = createFileRoute("/_authenticated/administration/conflicts")({
+  head: () => pageHead("Administration \u00b7 Conflicts | eKhata", "Administration \u00b7 Conflicts in eKhata: manage your business finances and daily operations."),
+
   component: ConflictCenterPage,
 });
 

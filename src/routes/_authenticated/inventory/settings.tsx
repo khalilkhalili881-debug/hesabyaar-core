@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -12,7 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useActiveCompany } from "@/lib/active-company";
 import { getInventorySettings, upsertInventorySettings } from "@/lib/inventory/stock.functions";
 
-export const Route = createFileRoute("/_authenticated/inventory/settings")({ component: Page });
+export const Route = createFileRoute("/_authenticated/inventory/settings")({
+  head: () => pageHead("Inventory \u00b7 Settings | eKhata", "Inventory \u00b7 Settings in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 function Page() {
   const { companyId } = useActiveCompany();

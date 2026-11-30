@@ -1,4 +1,4 @@
-# HesabYaar ERP v2.0.8 — Enterprise Production Certification
+# eKhata ERP v2.0.8 — Enterprise Production Certification
 
 **Release ID:** HY-2026-022
 **Build:** 2080
@@ -49,5 +49,5 @@ application.
 
 ## Sign-off
 
-HesabYaar ERP v2.0.8 is **certified for production**. All modules delivered
+eKhata ERP v2.0.8 is **certified for production**. All modules delivered
 through v2.0.5 pass runtime validation with only non-blocking warnings.

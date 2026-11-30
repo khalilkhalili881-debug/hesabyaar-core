@@ -1,6 +1,6 @@
 # Security Model
 
-HesabYaar Administration is designed to prevent common privilege issues.
+eKhata Administration is designed to prevent common privilege issues.
 
 ## Principles
 

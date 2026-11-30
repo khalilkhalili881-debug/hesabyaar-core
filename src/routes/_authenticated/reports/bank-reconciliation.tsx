@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -9,7 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/reports/bank-reconciliation")({ component: BankReconciliationPage });
+export const Route = createFileRoute("/_authenticated/reports/bank-reconciliation")({
+  head: () => pageHead("Reports \u00b7 Bank Reconciliation | eKhata", "Reports \u00b7 Bank Reconciliation in eKhata: manage your business finances and daily operations."),
+ component: BankReconciliationPage });
 
 function BankReconciliationPage() {
   const { companyId, company } = useActiveCompany();

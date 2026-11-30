@@ -1,4 +1,4 @@
-# HesabYaar ERP v1.1.1 — Enterprise Navigation & UX Certification Report
+# eKhata ERP v1.1.1 — Enterprise Navigation & UX Certification Report
 
 Release: **v1.1.1** (certification + minimal fixes, additive only)
 Predecessor: v1.1.0 Enterprise Navigation & UX Platform
@@ -345,7 +345,7 @@ in a "list mode" preference.
 
 ## 19. Final Certification
 
-**HesabYaar ERP v1.1.1 — Enterprise Navigation & UX Platform:
+**eKhata ERP v1.1.1 — Enterprise Navigation & UX Platform:
 ✅ CERTIFIED for production.**
 
 - No critical bugs open.
@@ -355,4 +355,4 @@ in a "list mode" preference.
 - Frozen certified engines remain untouched.
 - Overall score **99/100**.
 
-Signed off: HesabYaar Release Engineering, 2026-07-13.
+Signed off: eKhata Release Engineering, 2026-07-13.

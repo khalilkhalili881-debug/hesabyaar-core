@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,7 +22,9 @@ import {
   listPartners, archivePartner, restorePartner, bulkArchivePartners, importPartners,
 } from "@/lib/partners/partners.functions";
 
-export const Route = createFileRoute("/_authenticated/partners/")({ component: Page });
+export const Route = createFileRoute("/_authenticated/partners/")({
+  head: () => pageHead("Partners | eKhata", "Partners in eKhata: manage your business finances and daily operations."),
+ component: Page });
 
 type Row = {
   id: string; partner_code: string | null; display_name: string; company_name: string | null;

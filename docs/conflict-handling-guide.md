@@ -1,4 +1,4 @@
-# Conflict Handling Guide — HesabYaar ERP v1.8.4
+# Conflict Handling Guide — eKhata ERP v1.8.4
 
 Operational guide for administrators and power users of the Conflict
 Resolution Center.

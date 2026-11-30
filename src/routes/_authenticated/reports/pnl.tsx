@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +11,9 @@ import { compare } from "@/lib/reports/periods";
 import { cn } from "@/lib/utils";
 import { ReportPage } from "@/components/branding/ReportPage";
 
-export const Route = createFileRoute("/_authenticated/reports/pnl")({ component: PnlReport });
+export const Route = createFileRoute("/_authenticated/reports/pnl")({
+  head: () => pageHead("Reports \u00b7 Profit & Loss | eKhata", "Reports \u00b7 Profit & Loss in eKhata: manage your business finances and daily operations."),
+ component: PnlReport });
 
 const SECTIONS = [
   { key: "revenue", label: "Revenue", sign: 1 },

@@ -11,15 +11,15 @@
   },
   "mcp": {
     "server": {
-      "name": "hesabyaar-mcp",
+      "name": "ekhata",
       "version": "0.1.0",
-      "title": "HesabYaar ERP"
+      "title": "eKhata"
     },
     "tools": [
       {
         "name": "whoami",
         "title": "Who am I",
-        "description": "Returns the signed-in HesabYaar user's id and email from the verified OAuth token.",
+        "description": "Returns the signed-in eKhata user's id and email from the verified OAuth token.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -35,7 +35,7 @@
       {
         "name": "list_partners",
         "title": "List partners",
-        "description": "List HesabYaar partners (customers/suppliers) visible to the signed-in user. RLS applies.",
+        "description": "List eKhata partners (customers/suppliers) visible to the signed-in user. RLS applies.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -39,6 +40,8 @@ import {
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/inbox")({
+  head: () => pageHead("Inbox | eKhata", "Inbox in eKhata: manage your business finances and daily operations."),
+
   component: InboxPage,
 });
 

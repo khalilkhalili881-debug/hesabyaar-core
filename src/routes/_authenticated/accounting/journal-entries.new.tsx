@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/branding/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -18,6 +19,8 @@ import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/accounting/journal-entries/new")({
+  head: () => pageHead("Accounting \u00b7 Journal Entries \u00b7 New | eKhata", "Accounting \u00b7 Journal Entries \u00b7 New in eKhata: manage your business finances and daily operations."),
+
   component: NewJournalPage,
 });
 

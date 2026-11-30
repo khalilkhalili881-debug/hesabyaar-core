@@ -1,11 +1,11 @@
-# HesabYaar ERP v1.7.0 — Premium Enterprise Polish
+# eKhata ERP v1.7.0 — Premium Enterprise Polish
 
 **Release:** v1.7.0 · Premium Enterprise Polish & Brand Excellence
 **Scope:** Visual polish only. No business logic, accounting, schema, or API changes.
 
 ## Goals
 
-Bring HesabYaar's presentation layer to parity with Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, Stripe, Notion, Linear, Atlassian, and Slack — a unified, premium, enterprise product feel across every screen.
+Bring eKhata's presentation layer to parity with Microsoft Dynamics 365, SAP Fiori, Oracle NetSuite, Stripe, Notion, Linear, Atlassian, and Slack — a unified, premium, enterprise product feel across every screen.
 
 ## What shipped
 

@@ -1,4 +1,4 @@
-# HesabYaar ERP — QA Certification (v1.9.3)
+# eKhata ERP — QA Certification (v1.9.3)
 
 **Release:** Enterprise End-to-End Regression Testing
 **Scope:** Additive testing infrastructure only. No changes to core
@@ -70,4 +70,4 @@ bunx playwright install --with-deps
 
 Every certified engine has at least one automated regression guard, no
 production code has been altered, and the release gate is defined and
-executable. **HesabYaar ERP v1.9.3 is certified for release.**
+executable. **eKhata ERP v1.9.3 is certified for release.**

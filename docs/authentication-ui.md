@@ -1,4 +1,4 @@
-# Authentication UI (HesabYaar ERP v1.9.5)
+# Authentication UI (eKhata ERP v1.9.5)
 
 Enterprise Authentication Experience — additive UI enhancements to the sign-in
 surface. No changes to certified server auth, database schema, or API contracts.
