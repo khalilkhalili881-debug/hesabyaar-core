@@ -120,7 +120,7 @@ export function EnterpriseSidebar({ onNav, collapsed }: Props) {
                   )}
                   title={category.label}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0 text-primary" />
                   {!collapsed && (
                     <>
                       <span className="flex-1 text-left truncate">{category.label}</span>
