@@ -11,11 +11,16 @@ import {
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/auth", search: { next: undefined } });
-    return { user: data.user };
+    // getSession reads the stored session locally: fast on every navigation
+    // (slow iPhone networks left the page blank while getUser waited) and
+    // available offline. Server functions still verify the token.
+    const { data } = await supabase.auth.getSession();
+    const user = data.session?.user;
+    if (!user) throw redirect({ to: "/auth", search: { next: undefined } });
+    return { user };
   },
   component: AuthenticatedLayout,
+  pendingComponent: () => <FullscreenLoadingFallback label="Loading workspace…" />,
 });
 
 function AuthenticatedLayout() {

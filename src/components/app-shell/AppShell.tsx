@@ -5,7 +5,9 @@ import { BrandLogo } from "@/components/ui/brand-logo";
 import { useActiveCompany } from "@/lib/active-company";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { OfflineBar } from "./OfflineBar";
 import { cn } from "@/lib/utils";
 
 import "@/lib/navigation/modules";
@@ -102,7 +104,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-72 p-0">
+            <SheetContent side="left" className="w-72 p-0" aria-describedby={undefined}>
+              <SheetTitle className="sr-only">Menu</SheetTitle>
               <EnterpriseSidebar onNav={() => setMobileOpen(false)} />
             </SheetContent>
           </Sheet>
@@ -172,6 +175,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Select>
           </div>
 
+          <LanguageSwitcher />
           <StatusBadgeBar className="hidden md:flex" />
           <StatusBadgeBar className="flex md:hidden" compact />
           <QuickActionsMenu />
@@ -180,6 +184,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <OfflineBar />
           <AnnouncementBanner />
           <div className="mx-auto w-full max-w-[1440px]">{children}</div>
         </main>

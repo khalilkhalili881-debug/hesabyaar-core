@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { useActiveCompany } from "@/lib/active-company";
 import { TRADE_DOCS, type TradeDocType } from "@/lib/trade/config";
 import { getTradeDoc, saveTradeDoc } from "@/lib/trade/trade.functions";
+import { runOrQueue } from "@/lib/offline/outbox";
+import { OUTBOX_TRADE_SAVE } from "@/lib/offline/outbox-registry";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +19,8 @@ type Row = {
   product_id?: string | null; description?: string;
   quantity: number; unit_price: number; discount_percent: number; tax_rate: number;
 };
+
+type SaveInput = { companyId: string; docType: TradeDocType; id?: string; header: Record<string, any>; items: any[] };
 
 export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: string }) {
   const cfg = TRADE_DOCS[docType];
@@ -45,11 +49,19 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
   });
 
   const save = useMutation({
-    mutationFn: saveTradeDoc,
-    onSuccess: (row) => {
+    mutationFn: (vars: { data: SaveInput }) =>
+      runOrQueue(OUTBOX_TRADE_SAVE, `${cfg.label} ${vars.data.header.reference || vars.data.header.partner_name || ""}`.trim(), vars.data, (d) =>
+        saveTradeDoc({ data: d as SaveInput }),
+      ),
+    onSuccess: (r) => {
+      if (r.queued) {
+        toast.success("Saved on this device. It will sync when the internet is back.");
+        nav({ to: cfg.route as string });
+        return;
+      }
       toast.success("Saved");
       qc.invalidateQueries({ queryKey: ["trade"] });
-      if (!id) nav({ to: `${cfg.route}/$id` as string, params: { id: row.id } });
+      if (!id) nav({ to: `${cfg.route}/$id` as string, params: { id: r.result.id } });
     },
     onError: (e: Error) => toast.error(e.message),
   });

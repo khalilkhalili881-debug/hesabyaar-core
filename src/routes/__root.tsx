@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { useLanguageSync } from "@/lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -124,6 +125,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    void Promise.all([import("@/lib/offline/query-persist"), import("@/lib/offline/outbox-registry"), import("@/lib/offline/sw-register")]).then(
+      ([m, , sw]) => {
+        if (cancelled) return;
+        cleanup = m.setupOfflineData(queryClient);
+        sw.registerOfflineWorker();
+      },
+    );
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [queryClient]);
+  useLanguageSync();
 
   return (
     <QueryClientProvider client={queryClient}>

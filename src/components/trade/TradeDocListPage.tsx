@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, Plus } from "lucide-react";
+import { MoreHorizontal, Plus, CloudOff } from "lucide-react";
+import { useOutbox } from "@/lib/offline/outbox";
 
 export function TradeDocListPage({ docType }: { docType: TradeDocType }) {
   const cfg = TRADE_DOCS[docType];
@@ -54,6 +55,10 @@ export function TradeDocListPage({ docType }: { docType: TradeDocType }) {
   });
 
   const rows = useMemo(() => q.data?.rows ?? [], [q.data]);
+  const pending = useOutbox().filter((i) => {
+    const d = i.data as { docType?: string; companyId?: string };
+    return d.docType === docType && d.companyId === companyId;
+  });
 
   if (!companyId) return <div className="p-6 text-muted-foreground">Select a company first.</div>;
 
@@ -68,6 +73,24 @@ export function TradeDocListPage({ docType }: { docType: TradeDocType }) {
           <Link to={`${cfg.route}/new` as string}><Plus className="mr-2 h-4 w-4" />New {cfg.label}</Link>
         </Button>
       </div>
+      {pending.length > 0 && (
+        <Card className="border-primary/30">
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-sm"><CloudOff className="h-4 w-4 text-primary" />Waiting to sync</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1 text-sm">
+            {pending.map((i) => {
+              const h = ((i.data as { header?: Record<string, unknown> }).header ?? {}) as Record<string, unknown>;
+              return (
+                <div key={i.id} className="flex justify-between gap-2 border-b py-1 last:border-0">
+                  <span className="min-w-0 truncate">{String(h.doc_date ?? "")} · {String(h.partner_name || h.reference || cfg.label)}</span>
+                  <span className="shrink-0 text-muted-foreground">{i.lastError ? i.lastError : new Date(i.createdAt).toLocaleTimeString()}</span>
+                </div>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
