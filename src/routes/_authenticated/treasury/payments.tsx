@@ -1,8 +1,5 @@
-import { pageHead } from "@/lib/branding/page-head";
-import { createFileRoute } from "@tanstack/react-router";
-import { TreasuryTxnListPage } from "@/components/treasury/TreasuryTxnListPage";
-export const Route = createFileRoute("/_authenticated/treasury/payments")({
-  head: () => pageHead("Treasury \u00b7 Payments | eKhata", "Treasury \u00b7 Payments in eKhata: manage your business finances and daily operations."),
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
-  component: () => <TreasuryTxnListPage kind="payment" />,
+export const Route = createFileRoute("/_authenticated/treasury/payments")({
+  component: () => <Outlet />,
 });

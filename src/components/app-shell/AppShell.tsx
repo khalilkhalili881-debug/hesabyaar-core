@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { OfflineBar } from "./OfflineBar";
+import { PageNavBar } from "./PageNavBar";
+import { useBranding } from "@/lib/branding/hooks";
 import { cn } from "@/lib/utils";
 
 import "@/lib/navigation/modules";
@@ -44,6 +46,9 @@ function usePathnameRecent() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { companies, branches, companyId, branchId, setCompanyId, setBranchId, hasNoCompanies } =
     useActiveCompany();
+  const brand = useBranding();
+  const activeCompanyName =
+    companies.find((c) => c.company_id === companyId)?.companies?.name ?? (brand.logoDataUrl ? brand.companyName : "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState(false);
@@ -120,8 +125,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             <PanelLeft className="h-4 w-4" />
           </Button>
 
-          <BrandLogo variant="mark" className="h-6 w-7 lg:hidden" />
-          <div className="min-w-0 flex-1">
+          {brand.logoDataUrl ? (
+            <img src={brand.logoDataUrl} alt="" className="h-7 w-7 shrink-0 rounded object-contain" />
+          ) : (
+            <BrandLogo variant="mark" className="h-6 w-7 lg:hidden" />
+          )}
+          {activeCompanyName ? (
+            <span className="max-w-[9rem] truncate text-sm font-semibold sm:max-w-[14rem]">{activeCompanyName}</span>
+          ) : null}
+          <div className="flex-1 md:hidden" />
+          <div className="hidden min-w-0 flex-1 md:block">
             <AutoBreadcrumbs />
           </div>
 
@@ -186,7 +199,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
           <OfflineBar />
           <AnnouncementBanner />
-          <div className="mx-auto w-full max-w-[1440px]">{children}</div>
+          <div className="mx-auto w-full max-w-[1440px]"><PageNavBar />{children}</div>
         </main>
       </div>
 
