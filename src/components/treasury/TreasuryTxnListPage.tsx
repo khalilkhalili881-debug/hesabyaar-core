@@ -19,6 +19,8 @@ import {
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { MoreHorizontal, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
 
 export function TreasuryTxnListPage({ kind }: { kind: TreasuryKind }) {
   const cfg = TREASURY_KINDS[kind];
@@ -67,6 +69,10 @@ export function TreasuryTxnListPage({ kind }: { kind: TreasuryKind }) {
           <Link to={`${cfg.route}/new` as string}><Plus className="mr-2 h-4 w-4" />New {cfg.label}</Link>
         </Button>
       </div>
+      <PendingSyncList outboxKey={OUTBOX_KEYS.treasury} match={(i) => {
+        const d = i.data as { companyId?: string; doc_type?: string; id?: string };
+        return d.companyId === companyId && cfg.docTypes.includes(d.doc_type as never);
+      }} />
       <Card>
         <CardHeader className="pb-3">
           <Input placeholder="Search doc no, reference..." value={search}

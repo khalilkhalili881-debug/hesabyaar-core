@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useActiveCompany } from "@/lib/active-company";
 import { TRADE_DOCS, type TradeDocType } from "@/lib/trade/config";
 import { getTradeDoc, saveTradeDoc } from "@/lib/trade/trade.functions";
-import { runOrQueue } from "@/lib/offline/outbox";
-import { OUTBOX_TRADE_SAVE } from "@/lib/offline/outbox-registry";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_TRADE_SAVE } from "@/lib/offline/outbox-keys";
+import { useOfflineDraft } from "@/lib/offline/draft-context";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,39 +24,44 @@ type Row = {
 type SaveInput = { companyId: string; docType: TradeDocType; id?: string; header: Record<string, any>; items: any[] };
 
 export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: string }) {
+  const draft = useOfflineDraft<SaveInput>(OUTBOX_TRADE_SAVE);
   const cfg = TRADE_DOCS[docType];
   const { companyId } = useActiveCompany();
   const nav = useNavigate();
   const qc = useQueryClient();
   const partners = { data: [] as { id: string; label: string }[] };
 
-  const [header, setHeader] = useState<Record<string, any>>({
+  const [header, setHeader] = useState<Record<string, any>>(draft?.data.header ?? {
     doc_date: new Date().toISOString().slice(0, 10),
     partner_id: null, partner_name: "", reference: "", notes: "",
     currency_code: "USD", exchange_rate: 1, status: "draft",
     amount: 0,
   });
-  const [items, setItems] = useState<Row[]>([]);
+  const [items, setItems] = useState<Row[]>(draft?.data.items ?? []);
 
-  useQuery({
-    queryKey: ["trade-doc", docType, id],
+  const detail = useQuery({
+    queryKey: ["trade-doc", docType, id, companyId],
     enabled: !!id && !!companyId,
-    queryFn: async () => {
-      const r = await getTradeDoc({ data: { companyId: companyId!, docType, id: id! } });
-      setHeader(r.header);
-      setItems((r.items ?? []) as Row[]);
-      return r;
+    queryFn: () => {
+      if (!id || !companyId) throw new Error("Select a company and document");
+      return getTradeDoc({ data: { companyId, docType, id } });
     },
   });
+  useEffect(() => {
+    if (!detail.data) return;
+    setHeader(detail.data.header);
+    setItems((detail.data.items ?? []) as Row[]);
+  }, [detail.data]);
 
   const save = useMutation({
     mutationFn: (vars: { data: SaveInput }) =>
       runOrQueue(OUTBOX_TRADE_SAVE, `${cfg.label} ${vars.data.header.reference || vars.data.header.partner_name || ""}`.trim(), vars.data, (d) =>
-        saveTradeDoc({ data: d as SaveInput }),
+        saveTradeDoc({ data: d as SaveInput }), draft?.item.id,
       ),
     onSuccess: (r) => {
       if (r.queued) {
-        toast.success("Saved on this device. It will sync when the internet is back.");
+        toast.success(queuedSaveMessage(r.item));
+        if (draft) { draft.onSaved(); return; }
         nav({ to: cfg.route as string });
         return;
       }
@@ -73,7 +79,7 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
 
   const onSave = () => {
     if (!companyId) return;
-    save.mutate({ data: { companyId, docType, id, header, items: cfg.hasItems ? (items as any) : [] } });
+    save.mutate({ data: { companyId, docType, ...(id || draft?.data.id ? { id: id ?? draft?.data.id } : {}), header, items: cfg.hasItems ? (items as any) : [] } });
   };
 
   if (!companyId) return <div className="p-6 text-muted-foreground">Select a company first.</div>;

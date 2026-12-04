@@ -20,6 +20,9 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
+import { useOfflineDraft } from "@/lib/offline/draft-context";
 
 export type EditorLine = {
   account_id: string; debit: number; credit: number;
@@ -69,13 +72,14 @@ export function RecurringJournalEditor({
   mode: "create" | "edit";
   footerExtra?: ReactNode;
 }) {
+  const draft = useOfflineDraft<EditorHeader & { lines: EditorLine[] }>(OUTBOX_KEYS.recurringJournal);
   const { companyId, branchId, company } = useActiveCompany();
   const baseCurrency = company?.base_currency_code ?? "USD";
   const navigate = useNavigate();
 
-  const [h, setH] = useState<EditorHeader>(initialHeader);
+  const [h, setH] = useState<EditorHeader>(draft ? { ...initialHeader, ...draft.data, description: draft.data.description ?? "", end_date: draft.data.end_date ?? "", max_occurrences: draft.data.max_occurrences == null ? "" : String(draft.data.max_occurrences), narration_template: draft.data.narration_template ?? "", reference_prefix: draft.data.reference_prefix ?? "" } : initialHeader);
   const [lines, setLines] = useState<EditorLine[]>(
-    initialLines.length >= 2 ? initialLines : [emptyLine(baseCurrency), emptyLine(baseCurrency)],
+    draft?.data.lines ?? (initialLines.length >= 2 ? initialLines : [emptyLine(baseCurrency), emptyLine(baseCurrency)]),
   );
   const [saving, setSaving] = useState(false);
 
@@ -137,12 +141,20 @@ export function RecurringJournalEditor({
         })),
       };
       if (mode === "create") {
-        const res = await create({ data: payload });
+        const r = await runOrQueue(OUTBOX_KEYS.recurringJournal, payload.name, payload, (d) => create({ data: d as typeof payload }), draft?.item.id);
+        if (r.queued) {
+          toast.success(queuedSaveMessage(r.item));
+          if (draft) { draft.onSaved(); return; }
+          navigate({ to: "/accounting/recurring-journals" });
+          return;
+        }
         toast.success("Recurring schedule created");
-        navigate({ to: "/accounting/recurring-journals/$id", params: { id: res.id } });
+        navigate({ to: "/accounting/recurring-journals/$id", params: { id: r.result.id } });
       } else {
-        await update({ data: { ...payload, id: h.id! } });
-        toast.success("Schedule updated");
+        if (!h.id) throw new Error("Schedule not found");
+        const updatePayload = { ...payload, id: h.id };
+        const r = await runOrQueue(OUTBOX_KEYS.recurringUpdate, payload.name, updatePayload, (d) => update({ data: d as typeof updatePayload }));
+        toast.success(r.queued ? queuedSaveMessage(r.item) : "Schedule updated");
       }
     } catch (e) {
       toast.error((e as Error).message);

@@ -17,6 +17,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { MoreHorizontal, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
 
 export const Route = createFileRoute("/_authenticated/treasury/cheques")({
   head: () => pageHead("Treasury \u00b7 Cheques | eKhata", "Treasury \u00b7 Cheques in eKhata: manage your business finances and daily operations."),
@@ -40,6 +43,7 @@ function ChequesPage() {
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [form, setForm] = useState({ ...EMPTY });
   const [open, setOpen] = useState(false);
+  const [deviceItemId, setDeviceItemId] = useState<string | undefined>();
 
   const q = useQuery({
     queryKey: ["cheques", companyId, filter, statusFilter],
@@ -54,8 +58,9 @@ function ChequesPage() {
   const partners = usePartnerOptions(companyId);
 
   const save = useMutation({
-    mutationFn: saveCheque,
-    onSuccess: () => { toast.success("Saved"); qc.invalidateQueries({ queryKey: ["cheques"] }); setOpen(false); setForm({ ...EMPTY }); },
+    mutationFn: (vars: { data: typeof EMPTY & { companyId: string } }) =>
+      runOrQueue(OUTBOX_KEYS.cheque, `Cheque ${vars.data.cheque_no} · ${vars.data.amount} ${vars.data.currency_code}`, vars.data, (d) => saveCheque({ data: d as typeof vars.data }), deviceItemId),
+    onSuccess: (r) => { toast.success(r.queued ? queuedSaveMessage(r.item) : "Saved"); qc.invalidateQueries({ queryKey: ["cheques"] }); setOpen(false); setDeviceItemId(undefined); setForm({ ...EMPTY }); },
     onError: (e: Error) => toast.error(e.message),
   });
   const change = useMutation({
@@ -73,7 +78,7 @@ function ChequesPage() {
           <h1 className="text-2xl font-semibold">Cheques</h1>
           <p className="text-sm text-muted-foreground">Issued and received cheque register.</p>
         </div>
-        <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) setForm({ ...EMPTY }); }}>
+        <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setForm({ ...EMPTY }); setDeviceItemId(undefined); } }}>
           <DialogTrigger asChild><Button><Plus className="mr-2 h-4 w-4" />New cheque</Button></DialogTrigger>
           <DialogContent className="max-w-xl">
             <DialogHeader><DialogTitle>{form.id ? "Edit cheque" : "New cheque"}</DialogTitle></DialogHeader>
@@ -121,6 +126,11 @@ function ChequesPage() {
         </Dialog>
       </div>
 
+      <PendingSyncList outboxKey={OUTBOX_KEYS.cheque} match={(i) => (i.data as { companyId?: string }).companyId === companyId} onEdit={(i) => {
+        setForm({ ...EMPTY, ...(i.data as typeof EMPTY) });
+        setDeviceItemId(i.id);
+        setOpen(true);
+      }} />
       <Card>
         <CardHeader className="flex flex-row items-center gap-3">
           <Select value={filter} onValueChange={(v) => setFilter(v as any)}>

@@ -12,6 +12,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useActiveCompany } from "@/lib/active-company";
 import { listStockTxns } from "@/lib/inventory/stock.functions";
 import { STOCK_TXN_TYPES, TXN_STATUS_COLOR, useWarehouses } from "@/lib/inventory/hooks";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
 
 export const Route = createFileRoute("/_authenticated/inventory/transactions/")({
   head: () => pageHead("Inventory \u00b7 Transactions | eKhata", "Inventory \u00b7 Transactions in eKhata: manage your business finances and daily operations."),
@@ -57,6 +59,7 @@ function Page() {
         <Link to="/inventory/transactions/new"><Button>New Movement</Button></Link>
       </div>
 
+      <PendingSyncList outboxKey={OUTBOX_KEYS.stock} match={(i) => (i.data as { companyId?: string }).companyId === companyId} />
       <Card><CardContent className="space-y-3 pt-4">
         <div className="grid grid-cols-2 gap-2 md:grid-cols-6">
           <Input placeholder="Doc no..." value={search} onChange={(e) => { setPage(1); setSearch(e.target.value); }} />

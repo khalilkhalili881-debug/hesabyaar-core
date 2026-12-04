@@ -14,6 +14,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Trash2, Plus } from "lucide-react";
 import { useActiveCompany } from "@/lib/active-company";
 import { createStockTxn } from "@/lib/inventory/stock.functions";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
+import { useOfflineDraft } from "@/lib/offline/draft-context";
 import { STOCK_TXN_TYPES, useProductLookup, useWarehouses } from "@/lib/inventory/hooks";
 
 export const Route = createFileRoute("/_authenticated/inventory/transactions/new")({
@@ -22,20 +25,21 @@ export const Route = createFileRoute("/_authenticated/inventory/transactions/new
 
 type Line = { product_id: string; quantity: string; unit_cost: string; notes: string };
 
-function Page() {
+export function Page() {
+  const draft = useOfflineDraft<{ txn_type: string; warehouse_id: string; dest_warehouse_id: string | null; txn_date: string; notes: string | null; post: boolean; lines: Array<{product_id: string; quantity: number; unit_cost: number; notes: string | null}> }>(OUTBOX_KEYS.stock);
   const { companyId, branchId } = useActiveCompany();
   const navigate = useNavigate();
   const warehouses = useWarehouses(companyId);
   const products = useProductLookup(companyId);
   const createFn = useServerFn(createStockTxn);
 
-  const [txnType, setTxnType] = useState<string>("purchase_receipt");
-  const [warehouseId, setWarehouseId] = useState<string>("");
-  const [destWarehouseId, setDestWarehouseId] = useState<string>("");
-  const [txnDate, setTxnDate] = useState<string>(new Date().toISOString().slice(0, 10));
-  const [notes, setNotes] = useState("");
-  const [lines, setLines] = useState<Line[]>([{ product_id: "", quantity: "", unit_cost: "", notes: "" }]);
-  const [postNow, setPostNow] = useState(true);
+  const [txnType, setTxnType] = useState<string>(draft?.data.txn_type ?? "purchase_receipt");
+  const [warehouseId, setWarehouseId] = useState<string>(draft?.data.warehouse_id ?? "");
+  const [destWarehouseId, setDestWarehouseId] = useState<string>(draft?.data.dest_warehouse_id ?? "");
+  const [txnDate, setTxnDate] = useState<string>(draft?.data.txn_date ?? new Date().toISOString().slice(0, 10));
+  const [notes, setNotes] = useState(draft?.data.notes ?? "");
+  const [lines, setLines] = useState<Line[]>(draft?.data.lines.map((l) => ({ product_id: l.product_id, quantity: String(l.quantity), unit_cost: String(l.unit_cost), notes: l.notes ?? "" })) ?? [{ product_id: "", quantity: "", unit_cost: "", notes: "" }]);
+  const [postNow, setPostNow] = useState(draft?.data.post ?? true);
 
   const isTransfer = txnType === "transfer_out";
   const showCost = useMemo(() => {
@@ -54,7 +58,7 @@ function Page() {
       if (isTransfer && destWarehouseId === warehouseId) throw new Error("Source and destination must differ");
       const valid = lines.filter((l) => l.product_id && Number(l.quantity) > 0);
       if (!valid.length) throw new Error("Add at least one line");
-      return createFn({ data: {
+      const payload = {
         companyId: companyId!,
         branch_id: branchId ?? null,
         warehouse_id: warehouseId,
@@ -69,9 +73,17 @@ function Page() {
           notes: l.notes || null,
         })),
         post: postNow,
-      } });
+      };
+      return runOrQueue(OUTBOX_KEYS.stock, `${txnDate} · ${STOCK_TXN_TYPES.find((t) => t.value === txnType)?.label ?? txnType}`, payload, (d) => createFn({ data: d as typeof payload }), draft?.item.id);
     },
-    onSuccess: (r) => {
+    onSuccess: (q) => {
+      if (q.queued) {
+        toast.success(queuedSaveMessage(q.item));
+        if (draft) { draft.onSaved(); return; }
+        navigate({ to: "/inventory/transactions" });
+        return;
+      }
+      const r = q.result;
       toast.success("Movement saved" + (postNow ? " and posted" : ""));
       navigate({ to: "/inventory/transactions/$id", params: { id: (r as { id: string }).id } });
     },

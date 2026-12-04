@@ -26,9 +26,10 @@ export function OfflineBar() {
           disabled={busy}
           onClick={async () => {
             setBusy(true);
-            const n = await outbox.flush();
-            if (n) qc.invalidateQueries();
-            setBusy(false);
+            try {
+              const n = await outbox.flush();
+              if (n) qc.invalidateQueries();
+            } finally { setBusy(false); }
           }}
         >
           <RefreshCw className="h-3.5 w-3.5" />

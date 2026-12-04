@@ -17,6 +17,9 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
+import { useOfflineDraft } from "@/lib/offline/draft-context";
 
 export const Route = createFileRoute("/_authenticated/accounting/journal-entries/new")({
   head: () => pageHead("Accounting \u00b7 Journal Entries \u00b7 New | eKhata", "Accounting \u00b7 Journal Entries \u00b7 New in eKhata: manage your business finances and daily operations."),
@@ -33,17 +36,18 @@ function emptyLine(currency: string): Line {
   return { account_id: "", debit: 0, credit: 0, currency_code: currency, exchange_rate: 1, description: "" };
 }
 
-function NewJournalPage() {
+export function NewJournalPage() {
+  const draft = useOfflineDraft<{ voucher_type: (typeof VOUCHER_TYPES)[number]; posting_date: string; reference_number: string | null; narration: string | null; lines: Line[] }>(OUTBOX_KEYS.journal);
   const { companyId, branchId, role, company } = useActiveCompany();
   const canEdit = canWriteAccounting(role);
   const navigate = useNavigate();
   const baseCurrency = company?.base_currency_code ?? "USD";
 
-  const [voucherType, setVoucherType] = useState<(typeof VOUCHER_TYPES)[number]>("general_journal");
-  const [postingDate, setPostingDate] = useState(new Date().toISOString().slice(0, 10));
-  const [reference, setReference] = useState("");
-  const [narration, setNarration] = useState("");
-  const [lines, setLines] = useState<Line[]>([emptyLine(baseCurrency), emptyLine(baseCurrency)]);
+  const [voucherType, setVoucherType] = useState<(typeof VOUCHER_TYPES)[number]>(draft?.data.voucher_type ?? "general_journal");
+  const [postingDate, setPostingDate] = useState(draft?.data.posting_date ?? new Date().toISOString().slice(0, 10));
+  const [reference, setReference] = useState(draft?.data.reference_number ?? "");
+  const [narration, setNarration] = useState(draft?.data.narration ?? "");
+  const [lines, setLines] = useState<Line[]>(draft?.data.lines ?? [emptyLine(baseCurrency), emptyLine(baseCurrency)]);
   const [saving, setSaving] = useState(false);
 
   const { data: accounts = [] } = useQuery({
@@ -75,7 +79,7 @@ function NewJournalPage() {
     if (lines.some((l) => !l.account_id)) return toast.error("Each line needs an account");
     setSaving(true);
     try {
-      const result = await create({ data: {
+      const payload = {
         companyId, branch_id: branchId, voucher_type: voucherType,
         posting_date: postingDate,
         reference_number: reference || null,
@@ -89,9 +93,16 @@ function NewJournalPage() {
           exchange_rate: Number(l.exchange_rate || 1),
           description: l.description || null,
         })),
-      } });
-      toast.success(`Created ${result.voucher_number}`);
-      navigate({ to: "/accounting/journal-entries/$id", params: { id: result.id } });
+      };
+      const r = await runOrQueue(OUTBOX_KEYS.journal, `${postingDate} · ${reference || narration || "Journal entry"}`, payload, (d) => create({ data: d as typeof payload }), draft?.item.id);
+      if (r.queued) {
+        toast.success(queuedSaveMessage(r.item));
+        if (draft) { draft.onSaved(); return; }
+        navigate({ to: "/accounting/journal-entries" });
+        return;
+      }
+      toast.success(`Created ${r.result.voucher_number}`);
+      navigate({ to: "/accounting/journal-entries/$id", params: { id: r.result.id } });
     } catch (e) {
       toast.error((e as Error).message);
     } finally {

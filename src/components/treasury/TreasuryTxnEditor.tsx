@@ -11,6 +11,10 @@ import {
   saveAllocations, listOutstandingDocs,
 } from "@/lib/treasury/treasury.functions";
 import { useTreasuryAccountOptions, usePartnerOptions, fmtMoney } from "@/lib/treasury/hooks";
+import { runOrQueue, queuedSaveMessage } from "@/lib/offline/outbox";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
+import { useOfflineDraft } from "@/lib/offline/draft-context";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,12 +41,13 @@ type HeaderState = {
 };
 
 export function TreasuryTxnEditor({ kind, id }: { kind: TreasuryKind; id?: string }) {
+  const draft = useOfflineDraft<HeaderState & { id?: string }>(OUTBOX_KEYS.treasury);
   const cfg = TREASURY_KINDS[kind];
   const { companyId } = useActiveCompany();
   const nav = useNavigate();
   const qc = useQueryClient();
 
-  const [h, setH] = useState<HeaderState>({
+  const [h, setH] = useState<HeaderState>(draft?.data ?? {
     doc_type: cfg.defaultDocType,
     doc_date: new Date().toISOString().slice(0, 10),
     from_account_id: null, to_account_id: null, partner_id: null,
@@ -57,26 +62,30 @@ export function TreasuryTxnEditor({ kind, id }: { kind: TreasuryKind; id?: strin
   const partners = usePartnerOptions(companyId,
     kind === "receipt" ? "customer" : kind === "payment" ? "supplier" : undefined);
 
-  useQuery({
-    queryKey: ["treasury-txn", id],
+  const detail = useQuery({
+    queryKey: ["treasury-txn", id, companyId],
     enabled: !!id && !!companyId,
-    queryFn: async () => {
-      const r = await getTreasuryTxn({ data: { companyId: companyId!, id: id! } });
-      const t = r.header;
-      setH({
-        doc_type: t.doc_type, doc_date: t.doc_date,
-        from_account_id: t.from_account_id, to_account_id: t.to_account_id,
-        partner_id: t.partner_id, currency_code: t.currency_code,
-        exchange_rate: Number(t.exchange_rate ?? 1), amount: Number(t.amount ?? 0),
-        to_amount: t.to_amount != null ? Number(t.to_amount) : null,
-        to_exchange_rate: t.to_exchange_rate != null ? Number(t.to_exchange_rate) : null,
-        reference: t.reference ?? "", description: t.description ?? "",
-      });
-      setStatus(t.status);
-      setDocNo(t.doc_no);
-      return r;
+    queryFn: () => {
+      if (!id || !companyId) throw new Error("Select a company and transaction");
+      return getTreasuryTxn({ data: { companyId, id } });
     },
   });
+  // Populate from restored query data too; offline cache hits do not call queryFn.
+  useEffect(() => {
+    const t = detail.data?.header;
+    if (!t) return;
+    setH({
+      doc_type: t.doc_type, doc_date: t.doc_date,
+      from_account_id: t.from_account_id, to_account_id: t.to_account_id,
+      partner_id: t.partner_id, currency_code: t.currency_code,
+      exchange_rate: Number(t.exchange_rate ?? 1), amount: Number(t.amount ?? 0),
+      to_amount: t.to_amount != null ? Number(t.to_amount) : null,
+      to_exchange_rate: t.to_exchange_rate != null ? Number(t.to_exchange_rate) : null,
+      reference: t.reference ?? "", description: t.description ?? "",
+    });
+    setStatus(t.status);
+    setDocNo(t.doc_no);
+  }, [detail.data]);
 
   // sync currency to selected from_account
   useEffect(() => {
@@ -88,8 +97,18 @@ export function TreasuryTxnEditor({ kind, id }: { kind: TreasuryKind; id?: strin
   }, [h.from_account_id, accounts.data, id]); // eslint-disable-line
 
   const save = useMutation({
-    mutationFn: saveTreasuryTxn,
-    onSuccess: (row) => {
+    mutationFn: (vars: { data: HeaderState & { companyId: string; id?: string } }) =>
+      runOrQueue(OUTBOX_KEYS.treasury, `${cfg.label} · ${vars.data.doc_date} · ${vars.data.amount} ${vars.data.currency_code}`, vars.data, (d) =>
+        saveTreasuryTxn({ data: d as typeof vars.data }), draft?.item.id,
+      ),
+    onSuccess: (r) => {
+      if (r.queued) {
+        toast.success(queuedSaveMessage(r.item));
+        if (draft) { draft.onSaved(); return; }
+        nav({ to: cfg.route as string });
+        return;
+      }
+      const row = r.result;
       toast.success("Saved");
       qc.invalidateQueries({ queryKey: ["treasury-txns"] });
       if (!id) nav({ to: `${cfg.route}/$id` as string, params: { id: row.id } });
@@ -114,7 +133,7 @@ export function TreasuryTxnEditor({ kind, id }: { kind: TreasuryKind; id?: strin
     if (!h.from_account_id) { toast.error("Choose an account"); return; }
     if (cfg.hasToAccount && !h.to_account_id) { toast.error("Choose the destination account"); return; }
     if (h.amount <= 0) { toast.error("Amount must be positive"); return; }
-    save.mutate({ data: { companyId, id, ...h } });
+    save.mutate({ data: { ...h, companyId, ...(id ? { id } : {}) } });
   };
 
   if (!companyId) return <div className="p-6 text-muted-foreground">Select a company first.</div>;
@@ -294,8 +313,9 @@ function AllocationPanel({
   }, [existing.data]);
 
   const save = useMutation({
-    mutationFn: saveAllocations,
-    onSuccess: () => { toast.success("Allocations saved"); qc.invalidateQueries({ queryKey: ["treasury-txn", txnId, "allocs"] }); },
+    mutationFn: (vars: { data: { companyId: string; treasury_txn_id: string; lines: Array<{ target_type: "sales_invoice" | "purchase_invoice"; target_id: string; amount: number; currency_code: string }> } }) =>
+      runOrQueue(OUTBOX_KEYS.allocations, `Payment allocation · ${amount} ${currency}`, vars.data, (d) => saveAllocations({ data: d as typeof vars.data })),
+    onSuccess: (r) => { toast.success(r.queued ? queuedSaveMessage(r.item) : "Allocations saved"); qc.invalidateQueries({ queryKey: ["treasury-txn", txnId, "allocs"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -327,6 +347,11 @@ function AllocationPanel({
   };
 
   return (
+    <>
+    <PendingSyncList outboxKey={OUTBOX_KEYS.allocations} match={(i) => {
+      const d = i.data as { companyId?: string; treasury_txn_id?: string };
+      return d.companyId === companyId && d.treasury_txn_id === txnId;
+    }} />
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
@@ -371,5 +396,6 @@ function AllocationPanel({
         )}
       </CardContent>
     </Card>
+    </>
   );
 }

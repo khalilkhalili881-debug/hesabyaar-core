@@ -18,6 +18,8 @@ import {
 import { DataToolbar } from "@/components/data-toolbar";
 import { Plus, Play, Pause, XCircle, Zap, Rocket } from "lucide-react";
 import { toast } from "sonner";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
 
 export const Route = createFileRoute("/_authenticated/accounting/recurring-journals/")({
   head: () => pageHead("Accounting \u00b7 Recurring Journals | eKhata", "Accounting \u00b7 Recurring Journals in eKhata: manage your business finances and daily operations."),
@@ -101,6 +103,8 @@ function RecurringJournalsPage() {
         </div>
       </div>
 
+      <PendingSyncList outboxKey={OUTBOX_KEYS.recurringJournal} match={(i) => (i.data as { companyId?: string }).companyId === companyId} />
+      <PendingSyncList outboxKey={OUTBOX_KEYS.recurringUpdate} match={(i) => (i.data as { companyId?: string }).companyId === companyId} />
       <div className="rounded-lg border bg-background p-3 sm:p-4">
         <DataToolbar
           search={search} onSearch={setSearch}

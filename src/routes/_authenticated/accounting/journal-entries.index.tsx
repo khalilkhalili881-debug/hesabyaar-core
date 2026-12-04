@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/table";
 import { DataToolbar } from "@/components/data-toolbar";
 import { Plus } from "lucide-react";
+import { PendingSyncList } from "@/components/app-shell/PendingSyncList";
+import { OUTBOX_KEYS } from "@/lib/offline/outbox-keys";
 import { VOUCHER_TYPES } from "@/lib/accounting/voucher-series.functions";
 
 export const Route = createFileRoute("/_authenticated/accounting/journal-entries/")({
@@ -73,6 +75,8 @@ function JournalsPage() {
           </Link>
         )}
       </div>
+
+      <PendingSyncList outboxKey={OUTBOX_KEYS.journal} match={(i) => (i.data as { companyId?: string }).companyId === companyId} />
 
       <div className="rounded-lg border bg-background p-3 sm:p-4">
         <DataToolbar
