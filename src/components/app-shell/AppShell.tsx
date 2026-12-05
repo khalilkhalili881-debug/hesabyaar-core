@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, Navigate, useRouterState } from "@tanstack/react-router";
 import { Menu, PanelLeft, Search, Building2 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { useActiveCompany } from "@/lib/active-company";
@@ -213,21 +213,5 @@ export function AppShell({ children }: { children: ReactNode }) {
 function OnboardingGate({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   if (pathname === "/onboarding") return <div className="min-h-dvh bg-muted/30">{children}</div>;
-  return (
-    <div className="flex min-h-dvh items-center justify-center bg-muted/30 p-4">
-      <div className="w-full max-w-md rounded-lg border bg-background p-6 text-center shadow-sm">
-        <BrandLogo className="mx-auto mb-6 h-9" />
-        <h2 className="text-lg font-semibold">Welcome to eKhata</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Let's set up your first company to get started.
-        </p>
-        <Link
-          to="/onboarding"
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-        >
-          Create company
-        </Link>
-      </div>
-    </div>
-  );
+  return <Navigate to="/onboarding" replace />;
 }

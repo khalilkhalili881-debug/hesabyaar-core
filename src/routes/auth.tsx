@@ -47,6 +47,7 @@ import { ClientMountGuard, FullscreenLoadingFallback } from "@/components/system
 
 import { VERSION } from "@/lib/release";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { rememberReturnPath, safeReturnPath } from "@/lib/auth/navigation";
 const APP_VERSION = VERSION.displayVersion;
 
 export const Route = createFileRoute("/auth")({
@@ -60,12 +61,11 @@ export const Route = createFileRoute("/auth")({
     { name: "twitter:card", content: "summary" },
   ] }),
   validateSearch: (s: Record<string, unknown>) => ({
-    next: typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//") ? s.next : undefined,
+    next: safeReturnPath(s.next) ?? undefined,
   }),
-  beforeLoad: async ({ search }) => {
+  beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
     if (data.user) {
-      if (search.next) throw redirect({ href: search.next });
       throw redirect({ to: "/" });
     }
   },
@@ -137,17 +137,8 @@ function AuthPageInner() {
   const search = Route.useSearch();
   const nextUrl = search.next;
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) {
-        if (nextUrl) {
-          window.location.href = nextUrl;
-        } else {
-          navigate({ to: "/", replace: true });
-        }
-      }
-    });
-    return () => sub.subscription.unsubscribe();
-  }, [navigate, nextUrl]);
+    if (nextUrl) rememberReturnPath(nextUrl);
+  }, [nextUrl]);
 
 
   return (
@@ -429,13 +420,18 @@ function SignInPanel({
   }
 
   async function handleGoogle() {
+    setError(null);
     setLoading(true);
-    const res = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (res.error) {
+    try {
+      const res = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: `${window.location.origin}/auth-callback`,
+      });
+      if (res.error) throw res.error;
+      if (res.redirected) return;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google sign-in failed. Please try again.");
+    } finally {
       setLoading(false);
-      toast.error("Google sign-in failed");
     }
   }
 
@@ -510,7 +506,7 @@ function SignInPanel({
         </Alert>
       )}
 
-      <Button variant="outline" className="w-full" onClick={handleGoogle} disabled={loading || lockActive}>
+      <Button variant="outline" className="google-sign-in w-full" onClick={handleGoogle} disabled={loading || lockActive || !online}>
         <GoogleGlyph /> Continue with Google
       </Button>
 
@@ -673,7 +669,7 @@ function SignInPanel({
               </Alert>
             )}
             <Button type="submit" className="w-full" disabled={loading || !online}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Email me a code"}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send sign-in email"}
             </Button>
           </form>
         </TabsContent>
@@ -708,26 +704,9 @@ function ForgotPanel({
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        // Also stage a local OTP so users can complete flow entirely in-app when email is a stub.
-        const r = await requestOtp({ destination: value.trim(), channel: "email" });
-        onOtpIssued({
-          kind: "otp",
-          id: r.id,
-          channel: "email",
-          destination: value.trim(),
-          purpose: "recovery",
-        });
+        onEmailLink(value.trim());
       } else {
-        const n = normalizePhone(value);
-        if (!n.valid) throw new Error(n.reason ?? "Invalid phone number.");
-        const r = await requestOtp({ destination: n.e164, channel: "sms" });
-        onOtpIssued({
-          kind: "otp",
-          id: r.id,
-          channel: "sms",
-          destination: n.e164,
-          purpose: "recovery",
-        });
+        throw new Error("Use Mobile on the sign-in screen to sign in with a code. Password recovery requires your account email.");
       }
     } catch (err) {
       setError((err as Error).message);
@@ -811,12 +790,15 @@ function OtpPanel({
     view.channel === "sms" ? formatPhoneDisplay(view.destination) : maskEmail(view.destination);
 
   async function handleVerify(next?: string) {
+    if (loading) return;
     const value = next ?? code;
     if (value.length < DEFAULT_OTP_POLICY.length) return;
     setLoading(true);
     setError(null);
-    const res = verifyOtp(otpId, value);
-    setLoading(false);
+    let res;
+    try { res = await verifyOtp(otpId, value); }
+    catch (err) { setError(err instanceof Error ? err.message : "Verification failed. Try again."); return; }
+    finally { setLoading(false); }
     if (!res.ok) {
       const msg =
         res.reason === "expired"
@@ -824,7 +806,7 @@ function OtpPanel({
           : res.reason === "too_many_attempts"
             ? "Too many attempts. Request a new code."
             : `Invalid code. ${res.attemptsLeft} attempt${res.attemptsLeft === 1 ? "" : "s"} remaining.`;
-      setError(msg);
+      setError(res.message ?? msg);
       return;
     }
     if (view.purpose === "recovery") {
@@ -833,8 +815,7 @@ function OtpPanel({
       toast.success("Identity verified");
       onVerified({
         kind: "done",
-        message:
-          "One-time code accepted. An administrator must complete account provisioning to finish sign-in.",
+        message: "Signed in. Opening your company…",
       });
     }
   }
@@ -863,7 +844,8 @@ function OtpPanel({
   return (
     <div className="space-y-4">
       <div className="rounded-lg border bg-muted/40 p-3 text-sm">
-        Code sent to <span className="font-medium">{destinationDisplay}</span>
+        {view.channel === "email" ? "Sign-in email sent to " : "Code sent to "}<span className="font-medium">{destinationDisplay}</span>
+        {view.channel === "email" && <p className="mt-2 text-xs text-muted-foreground">Open the sign-in link in your email. If the email contains a six-digit code, enter it below.</p>}
       </div>
       <div className="space-y-2">
         <Label>Enter the {DEFAULT_OTP_POLICY.length}-digit code</Label>
@@ -876,6 +858,9 @@ function OtpPanel({
               if (v.length === DEFAULT_OTP_POLICY.length) handleVerify(v);
             }}
             autoFocus
+            autoComplete="one-time-code"
+            inputMode="numeric"
+            disabled={loading}
           >
             <InputOTPGroup>
               {Array.from({ length: DEFAULT_OTP_POLICY.length }).map((_, i) => (
@@ -952,15 +937,8 @@ function ResetPanel({
       return;
     }
     setLoading(true);
-    // Attempt Supabase updateUser if a recovery session is active. Otherwise fall back to local
-    // demo success so the flow completes end-to-end during preview.
     try {
-      const { data } = await supabase.auth.getSession();
-      if (data.session) {
-        const { error } = await supabase.auth.updateUser({ password: pw1 });
-        if (error) throw error;
-      }
-      onDone();
+      throw new Error("Open the password recovery link sent to your email to change your password.");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -1068,11 +1046,11 @@ function FooterLinks() {
 
 function GoogleGlyph() {
   return (
-    <svg viewBox="0 0 24 24" className="mr-2 h-4 w-4" aria-hidden>
-      <path
-        fill="#EA4335"
-        d="M12 10.2v3.9h5.5c-.24 1.3-1.66 3.8-5.5 3.8-3.31 0-6.02-2.74-6.02-6.1s2.7-6.1 6.02-6.1c1.88 0 3.14.8 3.86 1.5l2.63-2.53C16.8 3.05 14.62 2 12 2 6.98 2 2.9 6.03 2.9 11s4.08 9 9.1 9c5.25 0 8.72-3.68 8.72-8.87 0-.6-.06-1.05-.14-1.5H12z"
-      />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="size-[18px] shrink-0" aria-hidden="true">
+      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+      <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
     </svg>
   );
 }

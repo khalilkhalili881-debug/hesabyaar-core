@@ -19,3 +19,8 @@
 - Register replayable financial draft writes in the shared outbox and keep stable keys in a browser-safe key registry; this reuses certified server validation without duplicating posting logic.
 - Scope device writes to the originating user and verify identity before replay; ambiguous delivery or interrupted sends require review rather than automatic retry because existing create functions are not idempotent.
 - Reopen queued drafts through the original editor using the shared draft context, replacing the existing device item rather than creating another entry; never treat a queued draft as a posted financial record.
+
+## Authentication and company setup
+- Delegate OTP delivery and credential verification to Cloud Auth; browser-generated codes and local success cannot establish a session.
+- Return managed OAuth to the public callback and resolve a sanitized intended path only after session initialization; first-time users without company memberships go to company setup.
+- Reuse the existing company-insert transaction trigger for initial membership and accounting setup; duplicate client seeding risks incomplete companies.

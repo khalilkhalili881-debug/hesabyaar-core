@@ -19,6 +19,9 @@
  */
 
 @theme inline {
+  --color-google-background: var(--google-background);
+  --color-google-text: var(--google-text);
+  --color-google-border: var(--google-border);
   --color-brand-e: var(--brand-e);
   --color-brand-k: var(--brand-k);
   --radius-sm: calc(var(--radius) - 4px);
@@ -75,6 +78,9 @@
 
 /* Minimal Clean: neutral surfaces with restrained financial status accents. */
 :root {
+  --google-background: #FFFFFF;
+  --google-text: #1F1F1F;
+  --google-border: #747775;
   --radius: 0.5rem;
   --background: oklch(0.984 0.003 247.858);
   --foreground: oklch(0.208 0.042 265.755);
@@ -128,6 +134,9 @@
 }
 
 .dark {
+  --google-background: #131314;
+  --google-text: #E3E3E3;
+  --google-border: #8E918F;
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.968 0.007 247.896);
   --card: oklch(0.185 0.032 264);
@@ -199,6 +208,18 @@
 }
 
 /* Compact density modifier (v1.1.0 Enterprise UX) */
+.google-sign-in {
+  background: var(--google-background);
+  color: var(--google-text);
+  border: 1px solid var(--google-border);
+  gap: 10px;
+  padding-inline: 12px;
+  font-family: "Google Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
 :root[data-density="compact"] {
   --radius: 0.4rem;
 }

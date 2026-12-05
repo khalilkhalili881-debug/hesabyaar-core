@@ -1,191 +1,75 @@
-/**
- * OTP Engine (v1.8.7)
- * Additive foundation. Uses local storage only — certified server auth is not
- * altered. Wire real SMS/email providers via `registerOtpProvider` later.
- */
+/** Verification is owned by Cloud Auth; never generate or verify credentials on the device. */
+import { supabase } from "@/integrations/supabase/client";
+import { normalizePhone } from "./phone";
 
 export type OtpChannel = "sms" | "whatsapp" | "email";
-
 export interface OtpPolicy {
-  length: number;
-  ttlSeconds: number;
-  maxAttempts: number;
-  resendCooldownSeconds: number;
-  maxRequestsPerHour: number;
+  length: number; ttlSeconds: number; maxAttempts: number;
+  resendCooldownSeconds: number; maxRequestsPerHour: number;
 }
-
+// Display hints only. Cloud Auth owns actual expiry, throttling and verification.
 export const DEFAULT_OTP_POLICY: OtpPolicy = {
-  length: 6,
-  ttlSeconds: 300,
-  maxAttempts: 5,
-  resendCooldownSeconds: 60,
-  maxRequestsPerHour: 6,
+  length: 6, ttlSeconds: 300, maxAttempts: 5, resendCooldownSeconds: 60, maxRequestsPerHour: 6,
 };
-
-export interface OtpRecord {
-  id: string;
-  destination: string; // E.164 phone or email address
-  channel: OtpChannel;
-  codeHash: string;
-  createdAt: number;
-  expiresAt: number;
-  attempts: number;
-  verified: boolean;
-}
-
 export interface OtpProvider {
-  id: string;
-  label: string;
-  channel: OtpChannel;
-  countries?: string[]; // ISO2 filter; empty = global
-  send(destination: string, code: string): Promise<void>;
-  enabled: boolean;
-  priority: number;
+  id: string; label: string; channel: OtpChannel; countries?: string[];
+  send(destination: string, code: string): Promise<void>; enabled: boolean; priority: number;
 }
-
-const providers = new Map<string, OtpProvider>();
-const records = new Map<string, OtpRecord>();
-const rateWindow = new Map<string, number[]>();
-
-// ---------- Provider registry ----------
-export function registerOtpProvider(p: OtpProvider) {
-  providers.set(p.id, p);
+export function registerOtpProvider(_provider: OtpProvider): never {
+  throw new Error("Configure verification delivery in Cloud Auth settings, not in the browser.");
 }
-export function listOtpProviders(): OtpProvider[] {
-  return Array.from(providers.values()).sort((a, b) => a.priority - b.priority);
-}
-export function pickProvider(channel: OtpChannel, countryIso2?: string): OtpProvider | null {
-  return (
-    listOtpProviders().find(
-      (p) =>
-        p.enabled &&
-        p.channel === channel &&
-        (!p.countries || p.countries.length === 0 || (countryIso2 && p.countries.includes(countryIso2))),
-    ) ?? null
-  );
-}
-
-// Built-in stub provider — logs to console. Replace at deployment time.
-registerOtpProvider({
-  id: "stub-sms",
-  label: "Console SMS (development stub)",
-  channel: "sms",
-  enabled: true,
-  priority: 100,
-  async send(destination, code) {
-    // eslint-disable-next-line no-console
-    console.info(`[OTP·SMS·stub] → ${destination}: ${code}`);
-  },
-});
-registerOtpProvider({
-  id: "stub-email",
-  label: "Console Email (development stub)",
-  channel: "email",
-  enabled: true,
-  priority: 100,
-  async send(destination, code) {
-    // eslint-disable-next-line no-console
-    console.info(`[OTP·EMAIL·stub] → ${destination}: ${code}`);
-  },
-});
-
-// ---------- Hashing (non-cryptographic; server-side will hash properly) ----------
-function fnv1a(str: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0).toString(16).padStart(8, "0");
-}
-function hashCode(code: string, salt: string): string {
-  return fnv1a(`${salt}:${code}`);
-}
-function newId(): string {
-  return "otp_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-}
-function genCode(length: number): string {
-  let out = "";
-  for (let i = 0; i < length; i++) out += Math.floor(Math.random() * 10);
-  return out;
-}
-
-// ---------- Rate limiting ----------
-function checkRate(destination: string, policy: OtpPolicy): boolean {
-  const now = Date.now();
-  const arr = (rateWindow.get(destination) ?? []).filter(
-    (t) => now - t < 60 * 60 * 1000,
-  );
-  if (arr.length >= policy.maxRequestsPerHour) return false;
-  arr.push(now);
-  rateWindow.set(destination, arr);
-  return true;
-}
-
-// ---------- Public API ----------
+export function listOtpProviders(): OtpProvider[] { return []; }
+export function pickProvider(_channel: OtpChannel, _countryIso2?: string): OtpProvider | null { return null; }
 export interface RequestOtpInput {
-  destination: string;
-  channel: OtpChannel;
-  countryIso2?: string;
-  policy?: OtpPolicy;
+  destination: string; channel: OtpChannel; countryIso2?: string; policy?: OtpPolicy;
 }
-
 export interface RequestOtpResult {
-  id: string;
-  channel: OtpChannel;
-  destination: string;
-  expiresAt: number;
-  providerId: string;
+  id: string; channel: OtpChannel; destination: string; expiresAt: number; providerId: string;
 }
-
 export async function requestOtp(input: RequestOtpInput): Promise<RequestOtpResult> {
-  const policy = input.policy ?? DEFAULT_OTP_POLICY;
-  if (!checkRate(input.destination, policy)) {
-    throw new Error("Too many OTP requests — please try later.");
+  let destination = input.destination.trim();
+  if (input.channel === "email") {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(destination)) throw new Error("Enter a valid email address.");
+    const { error } = await supabase.auth.signInWithOtp({
+      email: destination,
+      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/auth-callback` },
+    });
+    if (error) throw error;
+  } else {
+    if (input.channel === "whatsapp") {
+      throw new Error("WhatsApp sign-in is not available in Cloud Auth. Use SMS, email or Google.");
+    }
+    const phone = normalizePhone(destination, input.countryIso2);
+    if (!phone.valid) throw new Error(phone.reason ?? "Invalid phone number.");
+    destination = phone.e164;
+    const { error } = await supabase.auth.signInWithOtp({
+      phone: destination, options: { channel: "sms", shouldCreateUser: true },
+    });
+    if (error) throw new Error(`Mobile code could not be sent: ${error.message}. The company owner must connect SMS delivery in Auth settings.`);
   }
-  const provider = pickProvider(input.channel, input.countryIso2);
-  if (!provider) throw new Error(`No provider available for channel ${input.channel}.`);
-
-  const code = genCode(policy.length);
-  const id = newId();
-  const now = Date.now();
-  const rec: OtpRecord = {
-    id,
-    destination: input.destination,
-    channel: input.channel,
-    codeHash: hashCode(code, id),
-    createdAt: now,
-    expiresAt: now + policy.ttlSeconds * 1000,
-    attempts: 0,
-    verified: false,
+  return {
+    // This is an address reference, not a credential. Changing it cannot bypass server verification.
+    id: JSON.stringify({ channel: input.channel, destination }),
+    channel: input.channel, destination,
+    expiresAt: Date.now() + DEFAULT_OTP_POLICY.ttlSeconds * 1000,
+    providerId: "cloud-auth",
   };
-  records.set(id, rec);
-  await provider.send(input.destination, code);
-  return { id, channel: input.channel, destination: input.destination, expiresAt: rec.expiresAt, providerId: provider.id };
 }
-
 export interface VerifyOtpResult {
-  ok: boolean;
-  reason?: "expired" | "too_many_attempts" | "invalid" | "unknown";
-  attemptsLeft: number;
+  ok: boolean; reason?: "expired" | "too_many_attempts" | "invalid" | "unknown";
+  attemptsLeft: number; message?: string;
 }
-
-export function verifyOtp(id: string, code: string, policy: OtpPolicy = DEFAULT_OTP_POLICY): VerifyOtpResult {
-  const rec = records.get(id);
-  if (!rec) return { ok: false, reason: "unknown", attemptsLeft: 0 };
-  if (Date.now() > rec.expiresAt) return { ok: false, reason: "expired", attemptsLeft: 0 };
-  if (rec.attempts >= policy.maxAttempts)
-    return { ok: false, reason: "too_many_attempts", attemptsLeft: 0 };
-
-  rec.attempts += 1;
-  const expected = hashCode(code, id);
-  if (expected !== rec.codeHash) {
-    return { ok: false, reason: "invalid", attemptsLeft: Math.max(0, policy.maxAttempts - rec.attempts) };
+export async function verifyOtp(id: string, code: string, _policy?: OtpPolicy): Promise<VerifyOtpResult> {
+  let request: unknown;
+  try { request = JSON.parse(id); } catch { return { ok: false, reason: "unknown", attemptsLeft: 0 }; }
+  if (!request || typeof request !== "object" || !("destination" in request) || !("channel" in request)
+    || typeof request.destination !== "string" || !["email", "sms"].includes(String(request.channel))) {
+    return { ok: false, reason: "unknown", attemptsLeft: 0 };
   }
-  rec.verified = true;
-  return { ok: true, attemptsLeft: Math.max(0, policy.maxAttempts - rec.attempts) };
-}
-
-export function peekOtp(id: string): OtpRecord | null {
-  return records.get(id) ?? null;
+  if (!/^\d{6}$/.test(code)) return { ok: false, reason: "invalid", attemptsLeft: 0, message: "Enter the six-digit code." };
+  const { data, error } = await supabase.auth.verifyOtp(request.channel === "email"
+    ? { email: request.destination, token: code, type: "email" }
+    : { phone: request.destination, token: code, type: "sms" });
+  if (error || !data.session) return { ok: false, reason: "invalid", attemptsLeft: 0, message: error?.message ?? "No sign-in session was created. Request a new code." };
+  return { ok: true, attemptsLeft: 0 };
 }

@@ -1,4 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { firstSignInDestination, takeReturnPath } from "@/lib/auth/navigation";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -12,7 +14,14 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  beforeLoad: () => {
-    throw redirect({ to: "/dashboard" });
+  beforeLoad: async () => {
+    // Installed offline launches retain the existing protected route's local-session behavior.
+    if (!navigator.onLine) throw redirect({ to: "/dashboard" });
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) throw redirect({ to: "/auth", search: { next: undefined } });
+    const { data: memberships, error: companyError } = await supabase
+      .from("user_company_roles").select("company_id").eq("user_id", data.user.id).limit(1);
+    if (companyError) throw companyError;
+    throw redirect({ href: firstSignInDestination(memberships?.length ?? 0, takeReturnPath()) });
   },
 });

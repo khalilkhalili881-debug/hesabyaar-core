@@ -52,15 +52,15 @@ function AuthenticationPage() {
         return setStatus(normalized?.reason ?? "Invalid phone number.");
       const res = await requestOtp({ destination: dest, channel, countryIso2: countryIso });
       setOtpId(res.id);
-      setStatus(`OTP sent via ${res.providerId}. Check console (development stub).`);
+      setStatus("Verification message accepted by Cloud Auth. Complete sign-in on the sign-in page.");
     } catch (e) {
       setStatus((e as Error).message);
     }
   };
 
-  const onVerifyOtp = () => {
+  const onVerifyOtp = async () => {
     if (!otpId) return;
-    const r = verifyOtp(otpId, code);
+    const r = await verifyOtp(otpId, code);
     setStatus(
       r.ok
         ? "OTP verified successfully."
@@ -210,10 +210,9 @@ function AuthenticationPage() {
       <section className="rounded-lg border bg-card p-4">
         <h2 className="mb-3 text-lg font-semibold">Verification providers</h2>
         <p className="mb-3 text-xs text-muted-foreground">
-          Pluggable provider architecture. Register real SMS / WhatsApp / email
-          gateways with{" "}
-          <code className="rounded bg-muted px-1">registerOtpProvider()</code>. Development
-          stubs write codes to the browser console.
+          Email and SMS verification are managed securely by Cloud Auth. SMS delivery
+          requires a provider connected under More → Users → Auth settings → Phone settings.
+          WhatsApp sign-in is not available; use SMS, email or Google. Codes are never shown here.
         </p>
         <ul className="space-y-1 text-sm">
           {providers.map((p) => (
@@ -312,8 +311,8 @@ function AuthenticationPage() {
       </section>
 
       <footer className="rounded-lg border bg-muted/30 p-4 text-xs text-muted-foreground">
-        Foundation only — real SMS / WhatsApp / email gateways plug in through the provider
-        registry. Certified server-side auth flows are not modified by this release.
+        These local preferences do not change Cloud Auth security policies. Configure actual
+        delivery and verification policies in Auth settings. No development code bypass is enabled.
       </footer>
     </div>
   );
