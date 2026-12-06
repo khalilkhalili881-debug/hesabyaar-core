@@ -69,12 +69,12 @@ function Onboarding() {
           <p className="text-sm font-medium text-muted-foreground">Step {step} of 2 · {step === 1 ? "Company details" : "Financial setup"}</p>
           <div hidden={step !== 1} className="space-y-4">
           <div>
-            <Label>Company name</Label>
-            <Input required value={name} onChange={(e) => setName(e.target.value)} />
+            <Label htmlFor="company-name">Company name</Label>
+            <Input id="company-name" required value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div>
-            <Label>Legal name (optional)</Label>
-            <Input value={legalName} onChange={(e) => setLegalName(e.target.value)} />
+            <Label htmlFor="company-legal-name">Legal name (optional)</Label>
+            <Input id="company-legal-name" value={legalName} onChange={(e) => setLegalName(e.target.value)} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {([ ["email", "Company email", "email"], ["phone", "Company phone", "tel"], ["country", "Country", "text"], ["tax_id", "Tax identification number", "text"] ] as const).map(([key, label, type]) => (
@@ -88,7 +88,7 @@ function Onboarding() {
             <div>
               <Label>Business type</Label>
               <Select value={businessType} onValueChange={(v) => setBusinessType(v as CompanySetup["business_type"])}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Business type"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {BUSINESS_TYPES.map((t) => (
                     <SelectItem key={t} value={t}>{t}</SelectItem>
@@ -99,7 +99,7 @@ function Onboarding() {
             <div>
               <Label>Base currency</Label>
               <Select value={currency} onValueChange={setCurrency}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Base currency"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                 </SelectContent>
@@ -108,7 +108,7 @@ function Onboarding() {
             <div>
               <Label>Fiscal year start month</Label>
               <Select value={String(fyMonth)} onValueChange={(v) => setFyMonth(Number(v))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Fiscal year start month"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <SelectItem key={m} value={String(m)}>{m}</SelectItem>

@@ -23,10 +23,15 @@ export async function createCompanyFromSetup(input: CompanySetup) {
   if (authError || !auth.user) throw new Error("Please sign in again before creating your company.");
   // The existing transaction trigger creates owner membership, main branch,
   // fiscal year, periods, currency and chart of accounts. Do not duplicate it.
-  const { data, error } = await supabase.from("companies").insert({
-    ...details, created_by: auth.user.id,
-  }).select("id, name").single();
-  if (error) throw error;
+  const id = crypto.randomUUID();
+  // INSERT ... RETURNING is checked before the AFTER INSERT trigger grants
+  // membership, so confirm with a separate owner-readable SELECT after commit.
+  const { error } = await supabase.from("companies").insert({
+    ...details, id, created_by: auth.user.id,
+  });
+  if (error) throw new Error(error.message);
+  const { data, error: readError } = await supabase.from("companies").select("id, name").eq("id", id).single();
+  if (readError) throw new Error("Company was saved but confirmation failed. Reload your company list before creating another company.");
   if (!data) throw new Error("Company creation could not be confirmed. Check your company list before retrying.");
   return data;
 }
