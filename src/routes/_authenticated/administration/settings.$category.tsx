@@ -1,4 +1,5 @@
 import { pageHead } from "@/lib/branding/page-head";
+import { CompanyProfilePanel } from "@/components/company/CompanyProfilePanel";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -95,12 +96,7 @@ function CategoryBody({ slug, onReset }: { slug: SettingsCategorySlug; onReset: 
     case "audit":         return <AuditPanel onReset={onReset} />;
     case "roles":         return <RolesPanel onReset={onReset} />;
     case "localization":  return <LocalizationPanel onReset={onReset} />;
-    case "company":       return <ReferencePanel title="Company Configuration" bullets={[
-      "Company profile & multiple companies",
-      "Fiscal year & financial periods",
-      "Tax settings & default accounts",
-      "Business information",
-    ]} moduleLink="/onboarding" moduleLabel="Open Company Setup" />;
+    case "company":       return <CompanyProfilePanel />;
     case "branches":      return <ReferencePanel title="Branch Configuration" bullets={[
       "Branch registry & main branch",
       "Branch status (active / suspended)",

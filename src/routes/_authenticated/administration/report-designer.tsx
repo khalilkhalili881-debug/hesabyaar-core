@@ -4,8 +4,10 @@ import { pageHead } from "@/lib/branding/page-head";
  * Owner/admin only. Live preview reuses BrandedReportShell so what you
  * design here is exactly what every report/export renders.
  */
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useCompanyProfile } from "@/lib/company/profile";
+import { withCompanyIdentity } from "@/lib/branding/company-identity";
 import { toast } from "sonner";
 import { useActiveCompany } from "@/lib/active-company";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +23,7 @@ import {
   type BrandingConfig, type SignatureBlock,
 } from "@/lib/branding";
 import { BrandedReportShell } from "@/components/branding/BrandedReportShell";
-import { Palette, Upload, RotateCcw, Save, Eye } from "lucide-react";
+import { Palette, RotateCcw, Save, Eye } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/administration/report-designer")({
   head: () => pageHead("Administration \u00b7 Report Designer | eKhata", "Administration \u00b7 Report Designer in eKhata: manage your business finances and daily operations."),
@@ -31,10 +33,14 @@ export const Route = createFileRoute("/_authenticated/administration/report-desi
 });
 
 function ReportDesignerPage() {
-  const { role } = useActiveCompany();
+  const { role, companyId } = useActiveCompany();
+  const { data: company } = useCompanyProfile(companyId);
   const canEdit = role === "owner" || role === "admin";
   const [cfg, setCfg] = useState<BrandingConfig>(() => loadBranding());
   const [dirty, setDirty] = useState(false);
+  useEffect(() => {
+    if (company) setCfg((current) => withCompanyIdentity(current, company));
+  }, [company]);
 
   const patch = (p: Partial<BrandingConfig>) => {
     setCfg((prev) => ({ ...prev, ...p }));
@@ -45,13 +51,6 @@ function ReportDesignerPage() {
     setDirty(true);
   };
 
-  const onLogo = (file: File | null) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => patch({ logoDataUrl: String(reader.result) });
-    reader.readAsDataURL(file);
-  };
-
   const save = () => {
     saveBranding(cfg);
     setDirty(false);
@@ -60,7 +59,7 @@ function ReportDesignerPage() {
 
   const reset = () => {
     resetBranding();
-    setCfg(DEFAULT_BRANDING);
+    setCfg(loadBranding());
     setDirty(false);
     toast.success("Branding reset to defaults");
   };
@@ -98,15 +97,8 @@ function ReportDesignerPage() {
         <Card>
           <CardHeader><CardTitle className="text-sm">Identity</CardTitle></CardHeader>
           <CardContent className="space-y-3">
-            <Field label="Company name" v={cfg.companyName} onChange={(v) => patch({ companyName: v })} />
-            <Field label="Legal name" v={cfg.legalName ?? ""} onChange={(v) => patch({ legalName: v })} />
-            <Field label="Tax ID / TIN" v={cfg.taxId ?? ""} onChange={(v) => patch({ taxId: v })} />
-            <Field label="Address" v={cfg.address ?? ""} onChange={(v) => patch({ address: v })} />
-            <div className="grid grid-cols-2 gap-2">
-              <Field label="Phone" v={cfg.phone ?? ""} onChange={(v) => patch({ phone: v })} />
-              <Field label="Email" v={cfg.email ?? ""} onChange={(v) => patch({ email: v })} />
-            </div>
-            <Field label="Website" v={cfg.website ?? ""} onChange={(v) => patch({ website: v })} />
+            <p className="font-semibold">{cfg.companyName}</p>
+            <Button asChild variant="outline" size="sm"><Link to="/administration/settings/$category" params={{ category: "company" }}>Company profile</Link></Button>
           </CardContent>
         </Card>
 
@@ -119,10 +111,6 @@ function ReportDesignerPage() {
               ) : (
                 <div className="grid h-14 w-14 place-items-center rounded border text-xs text-muted-foreground">No logo</div>
               )}
-              <Label className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs hover:bg-muted">
-                <Upload className="h-4 w-4" /> Upload logo
-                <input type="file" accept="image/*" className="hidden" onChange={(e) => onLogo(e.target.files?.[0] ?? null)} />
-              </Label>
               <div className="flex items-center gap-2 text-xs">
                 <Switch checked={cfg.showLogo} onCheckedChange={(v) => patch({ showLogo: v })} /> Show
               </div>

@@ -120,7 +120,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         title: "Company",
         items: [
-          { label: "Company Profile & Setup", to: "/onboarding" },
+          { label: "Company Profile & Setup", to: "/administration/settings/company" },
           { label: "Business Information", to: "/onboarding" },
           { label: "Company Logo", status: "coming-soon" },
           { label: "Company Stamp", status: "coming-soon" },

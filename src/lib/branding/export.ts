@@ -11,9 +11,10 @@ import * as XLSX from "xlsx";
 import {
   Document, Packer, Paragraph, Table as DocxTable, TableRow as DocxRow,
   TableCell as DocxCell, TextRun, HeadingLevel, AlignmentType, WidthType,
-  ShadingType, BorderStyle,
+  ShadingType, BorderStyle, ImageRun,
 } from "docx";
 import { loadBranding, type BrandingConfig, type ExportKind } from "./index";
+import { rememberCompanyIdentity, withCompanyIdentity } from "./company-identity";
 
 export interface ExportColumn {
   header: string;
@@ -52,7 +53,15 @@ function toRowValues(row: Record<string, unknown>, columns: ExportColumn[]): str
 }
 
 export async function exportReport(payload: ExportPayload): Promise<void> {
-  const brand = payload.branding ?? loadBranding();
+  let brand = payload.branding ?? loadBranding();
+  const companyId = typeof window === "undefined" ? null : localStorage.getItem("hy_active_company");
+  if (companyId && navigator.onLine) {
+    const { fetchCompanyProfile } = await import("@/lib/company/profile");
+    const company = await fetchCompanyProfile(companyId);
+    if (company.logoError) throw new Error("Company logo could not be loaded. Try exporting again.");
+    rememberCompanyIdentity(company);
+    brand = withCompanyIdentity(brand, company);
+  }
   const filename = `${slugify(payload.filename ?? payload.title)}-${new Date().toISOString().slice(0, 10)}`;
 
   switch (payload.kind) {
@@ -80,23 +89,41 @@ async function exportPdf(p: ExportPayload, brand: BrandingConfig, filename: stri
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.setTextColor(brand.primaryColor);
-  doc.text(brand.companyName, margin, margin + 6);
+  let nameX = margin;
+  if (brand.showLogo && brand.logoDataUrl) {
+    const image = doc.getImageProperties(brand.logoDataUrl);
+    const scale = 36 / Math.max(image.width, image.height);
+    doc.addImage(brand.logoDataUrl, "PNG", margin, margin - 12, image.width * scale, image.height * scale);
+    nameX += 48;
+  }
+  const nameLines = doc.splitTextToSize(brand.companyName, pageW - margin - nameX);
+  doc.text(nameLines, nameX, margin + 6);
+  let headerY = margin + 6 + nameLines.length * 18;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(90);
-  const contactLine = [brand.address, brand.phone, brand.email].filter(Boolean).join(" · ");
-  if (contactLine) doc.text(contactLine, margin, margin + 22);
+  const contactLine = [brand.legalName, brand.taxId, brand.address, brand.phone, brand.email, brand.website].filter(Boolean).join(" · ");
+  if (contactLine) {
+    const lines = doc.splitTextToSize(contactLine, pageW - margin * 2);
+    doc.text(lines, margin, headerY);
+    headerY += lines.length * 12;
+  }
+  headerY += 14;
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
   doc.setTextColor(brand.primaryColor);
-  doc.text(p.title, pageW - margin, margin + 6, { align: "right" });
+  const titleLines = doc.splitTextToSize(p.title, pageW - margin * 2);
+  doc.text(titleLines, margin, headerY);
+  headerY += titleLines.length * 17;
   if (p.subtitle) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(90);
-    doc.text(p.subtitle, pageW - margin, margin + 22, { align: "right" });
+    const lines = doc.splitTextToSize(p.subtitle, pageW - margin * 2);
+    doc.text(lines, margin, headerY);
+    headerY += lines.length * 12;
   }
 
   // --- Watermark ---
@@ -113,7 +140,7 @@ async function exportPdf(p: ExportPayload, brand: BrandingConfig, filename: stri
   }
 
   // --- Meta strip ---
-  let cursorY = margin + 44;
+  let cursorY = headerY + 12;
   if (p.meta && p.meta.length) {
     doc.setDrawColor(brand.primaryColor);
     doc.setFillColor(245, 245, 245);
@@ -301,6 +328,9 @@ async function exportDocx(p: ExportPayload, brand: BrandingConfig, filename: str
         },
       },
       children: [
+        ...(brand.showLogo && brand.logoDataUrl?.startsWith("data:image/png;base64,") ? [new Paragraph({
+          children: [new ImageRun({ type: "png", data: Uint8Array.from(atob(brand.logoDataUrl.split(",")[1] ?? ""), (c) => c.charCodeAt(0)), transformation: { width: 48, height: 48 } })],
+        })] : []),
         new Paragraph({
           children: [new TextRun({ text: brand.companyName, bold: true, size: 32, color: primary, font: "Arial" })],
         }),
@@ -379,7 +409,7 @@ function exportPrint(p: ExportPayload, brand: BrandingConfig): void {
   @media print { body{margin:0} .no-print{display:none} }
 </style></head><body>
 <header>
-  <div><h2>${escapeHtml(brand.companyName)}</h2><div class="contact">${escapeHtml(contactLine)}</div></div>
+  <div>${brand.showLogo && brand.logoDataUrl ? `<img src="${escapeHtml(brand.logoDataUrl)}" alt="" style="width:48px;height:48px;object-fit:contain">` : ""}<h2>${escapeHtml(brand.companyName)}</h2><div class="contact">${escapeHtml(contactLine)}</div><div class="contact">${escapeHtml([brand.legalName, brand.taxId, brand.website].filter(Boolean).join(" · "))}</div></div>
   <div style="text-align:right"><h1>${escapeHtml(p.title)}</h1>${p.subtitle ? `<div class="subtitle">${escapeHtml(p.subtitle)}</div>` : ""}</div>
 </header>
 ${metaHtml ? `<div class="meta">${metaHtml}</div>` : ""}

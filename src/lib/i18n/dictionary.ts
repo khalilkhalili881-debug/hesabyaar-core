@@ -325,6 +325,31 @@ Bank|بانک|بانک
 Help|مرسته|راهنما
 Notifications|خبرتیاوې|اعلان‌ها
 Mark all read|ټول لوستل شوي|علامت‌گذاری همه به‌عنوان خوانده‌شده
+Company profile|د شرکت پېژندنه|مشخصات شرکت
+Company profile saved|د شرکت معلومات خوندي شول|مشخصات شرکت ذخیره شد
+Company profile could not be saved.|د شرکت معلومات خوندي نه شول.|مشخصات شرکت ذخیره نشد.
+Company name|د شرکت نوم|نام شرکت
+Legal name (optional)|قانوني نوم (اختیاري)|نام قانونی (اختیاری)
+Company email|د شرکت برېښنالیک|ایمیل شرکت
+Company phone|د شرکت د تلیفون شمېره|شمارهٔ تلفن شرکت
+Company address|د شرکت پته|آدرس شرکت
+Country|هېواد|کشور
+Tax identification number|د مالیې پېژندنې شمېره|شمارهٔ تشخیصیهٔ مالیاتی
+Business registration number|د سوداګرۍ د ثبت شمېره|شمارهٔ ثبت تجارت
+Website|وېبپاڼه|وب‌سایت
+Upload logo|لوګو پورته کړئ|بارگذاری لوگو
+Remove logo|لوګو لرې کړئ|حذف لوگو
+Company logo|د شرکت لوګو|لوگوی شرکت
+Financial setup|مالي تنظیمات|تنظیمات مالی
+Business type|د سوداګرۍ ډول|نوع تجارت
+Base currency|بنسټیز اسعار|ارز پایه
+Fiscal year start month|د مالي کال د پیل میاشت|ماه آغاز سال مالی
+Save changes|بدلونونه خوندي کړئ|ذخیرهٔ تغییرات
+Only company owners and administrators can edit this profile.|یوازې د شرکت خاوندان او مدیران دا معلومات بدلولای شي.|فقط مالکان و مدیران شرکت می‌توانند این مشخصات را ویرایش کنند.
+Logo could not be loaded.|لوګو ښکاره نه شوه.|لوگو بارگذاری نشد.
+Connect to the internet to update your company profile.|د شرکت د معلوماتو د بدلولو لپاره له انټرنټ سره وصل شئ.|برای به‌روزرسانی مشخصات شرکت به اینترنت وصل شوید.
+Choose a PNG, JPEG or WebP logo.|د PNG، JPEG یا WebP بڼې لوګو وټاکئ.|یک لوگو با قالب PNG، JPEG یا WebP انتخاب کنید.
+Logo must be 2 MB or smaller.|د لوګو اندازه باید ۲ مېګابایټه یا کمه وي.|حجم لوگو باید ۲ مگابایت یا کمتر باشد.
 `;
 
 export type Lang = "en" | "ps" | "fa";

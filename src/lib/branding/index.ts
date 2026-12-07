@@ -11,6 +11,8 @@
  * Report Designer route. All getters are safe on SSR and pre-hydration.
  */
 
+import { currentCompanyIdentity, withCompanyIdentity } from "./company-identity";
+
 export type PaperSize = "A4" | "Letter" | "A5";
 export type PaperOrientation = "portrait" | "landscape";
 export type ExportKind = "pdf" | "xlsx" | "csv" | "docx" | "print";
@@ -78,6 +80,16 @@ function isBrowser(): boolean {
 }
 
 export function loadBranding(): BrandingConfig {
+  const config = loadDesignBranding();
+  const identity = currentCompanyIdentity();
+  if (identity) return withCompanyIdentity(config, identity);
+  // Never show a previous company's browser-only identity while another loads.
+  if (isBrowser() && localStorage.getItem("hy_active_company")) return { ...config,
+    companyName: "eKhata", legalName: "", taxId: "", address: "", phone: "", email: "", website: "", logoDataUrl: "" };
+  return config;
+}
+
+function loadDesignBranding(): BrandingConfig {
   if (!isBrowser()) return DEFAULT_BRANDING;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);

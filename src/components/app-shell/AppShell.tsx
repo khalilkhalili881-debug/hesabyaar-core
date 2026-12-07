@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Button>
 
           {brand.logoDataUrl ? (
-            <img src={brand.logoDataUrl} alt="" className="h-7 w-7 shrink-0 rounded object-contain" />
+            <img src={brand.logoDataUrl} alt={`${activeCompanyName} logo`} className="h-7 w-7 shrink-0 rounded object-contain" />
           ) : (
             <BrandLogo variant="mark" className="h-6 w-7 lg:hidden" />
           )}

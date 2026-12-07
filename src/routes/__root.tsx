@@ -15,6 +15,7 @@ import { useLanguageSync } from "@/lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { clearCompanyIdentities } from "@/lib/branding/company-identity";
 
 function NotFoundComponent() {
   return (
@@ -132,6 +133,7 @@ function RootComponent() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_OUT") clearCompanyIdentities();
       // Do not call Auth methods inside this callback (the client holds its auth lock).
       setTimeout(() => {
         void router.invalidate();

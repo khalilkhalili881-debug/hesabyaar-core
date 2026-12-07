@@ -1,0 +1,4 @@
+ALTER TABLE public.companies ADD COLUMN IF NOT EXISTS website text, ADD COLUMN IF NOT EXISTS registration_number text;
+CREATE POLICY "Company members read logos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'company-logos' AND EXISTS (SELECT 1 FROM public.companies c WHERE c.id::text = (storage.foldername(name))[1] AND public.is_company_member(auth.uid(), c.id)));
+CREATE POLICY "Company managers upload logos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'company-logos' AND EXISTS (SELECT 1 FROM public.companies c WHERE c.id::text = (storage.foldername(name))[1] AND public.has_company_role(auth.uid(), c.id, 'owner', 'admin')));
+CREATE POLICY "Company managers delete logos" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'company-logos' AND EXISTS (SELECT 1 FROM public.companies c WHERE c.id::text = (storage.foldername(name))[1] AND public.has_company_role(auth.uid(), c.id, 'owner', 'admin')));

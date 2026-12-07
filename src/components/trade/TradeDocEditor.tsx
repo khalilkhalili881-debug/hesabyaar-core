@@ -15,6 +15,8 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Trash2, Plus } from "lucide-react";
+import { useBranding } from "@/lib/branding/hooks";
+import { ExportMenu } from "@/components/branding/ExportMenu";
 
 type Row = {
   product_id?: string | null; description?: string;
@@ -27,6 +29,7 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
   const draft = useOfflineDraft<SaveInput>(OUTBOX_TRADE_SAVE);
   const cfg = TRADE_DOCS[docType];
   const { companyId } = useActiveCompany();
+  const brand = useBranding();
   const nav = useNavigate();
   const qc = useQueryClient();
   const partners = { data: [] as { id: string; label: string }[] };
@@ -86,9 +89,20 @@ export function TradeDocEditor({ docType, id }: { docType: TradeDocType; id?: st
 
   return (
     <div className="space-y-4 p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-3 border-b pb-4" data-no-translate>
+        {brand.logoDataUrl && <img src={brand.logoDataUrl} alt={`${brand.companyName} logo`} className="h-12 w-12 shrink-0 object-contain" />}
+        <div className="min-w-0"><p className="break-words font-semibold">{brand.companyName}</p><p className="break-words text-xs text-muted-foreground">{[brand.legalName, brand.taxId, brand.address, brand.phone, brand.email].filter(Boolean).join(" · ")}</p></div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{id ? `${cfg.label} ${header.doc_no ?? ""}` : `New ${cfg.label}`}</h1>
         <div className="flex gap-2">
+          {id && detail.data && <ExportMenu payload={{
+            title: `${cfg.label} ${detail.data.header.doc_no ?? ""}`, branding: brand,
+            meta: [{ label: "Date", value: String(detail.data.header.doc_date ?? "") }, { label: "Currency", value: String(detail.data.header.currency_code ?? "") }, { label: "Partner", value: String(detail.data.header.partner_name ?? "") }],
+            columns: cfg.hasItems ? [{ header: "Description", key: "description" }, { header: "Qty", key: "quantity" }, { header: "Unit Price", key: "unit_price" }, { header: "Total", key: "line_total" }] : [{ header: "Reference", key: "reference" }, { header: "Amount", key: "amount" }],
+            rows: cfg.hasItems ? detail.data.items : [detail.data.header],
+            totals: { line_total: Number(detail.data.header.total ?? 0) },
+          }} />}
           <Button variant="outline" onClick={() => nav({ to: cfg.route as string })}>Back</Button>
           <Button onClick={onSave} disabled={save.isPending}>{save.isPending ? "Saving..." : "Save"}</Button>
         </div>

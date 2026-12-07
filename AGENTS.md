@@ -14,6 +14,8 @@
 - Render official identity artwork through the shared BrandLogo component and CDN asset pointers; theme-aware contrast keeps unchanged artwork legible in both modes.
 - Preserve legacy storage keys, event names, release IDs, and service URLs during rebranding; these identifiers retain existing data and integrations independently of visible names.
 - Each content route owns pageHead metadata with a distinct title and description; the shared pure helper ensures consistent social tags without browser or server dependencies.
+- Company identity comes from the active company profile; private logo downloads are cached as data URLs and shared by the header, documents and both export APIs to prevent cross-company branding.
+- Reuse CompanyDetailsFields for onboarding and profile editing; existing base currency and fiscal start remain read-only in profile updates because changing them requires accounting migration.
 
 ## Offline writes
 - Register replayable financial draft writes in the shared outbox and keep stable keys in a browser-safe key registry; this reuses certified server validation without duplicating posting logic.

@@ -50,7 +50,7 @@ export function useActiveCompany() {
   const [branchId, setBranchIdState] = useState<string | null>(() =>
     typeof window === "undefined" ? null : localStorage.getItem(BRANCH_KEY),
   );
-  const { data: companies, isLoading, isSuccess } = useMyCompanies();
+  const { data: companies, isLoading, isSuccess, isFetching } = useMyCompanies();
   const { data: branches } = useBranches(companyId);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export function useActiveCompany() {
     role: current?.role ?? null,
     company: current?.companies ?? null,
     isLoading,
-    hasNoCompanies: isSuccess && (companies?.length ?? 0) === 0,
+    hasNoCompanies: isSuccess && !isFetching && (companies?.length ?? 0) === 0,
   };
 }
 
