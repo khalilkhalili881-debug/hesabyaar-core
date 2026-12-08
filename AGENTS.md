@@ -26,3 +26,9 @@
 - Delegate OTP delivery and credential verification to Cloud Auth; browser-generated codes and local success cannot establish a session.
 - Return managed OAuth to the public callback and resolve a sanitized intended path only after session initialization; first-time users without company memberships go to company setup.
 - Reuse the existing company-insert transaction trigger for initial membership and accounting setup; duplicate client seeding risks incomplete companies.
+
+## Server write safety
+- Generic save functions accept only columns listed per table in `src/lib/security/writable-columns.ts` (`pickWritable`); deny-lists let callers set fields no form exposes.
+- Trade document saves never take status, approval, posting or ownership fields from the caller; those move only through their dedicated server actions.
+- SECURITY DEFINER functions that write for a company check the caller's membership or role inside the function and are not executable by anon; a role check in the calling server function alone does not bind the record to that company.
+- Text cells in CSV exports pass through `neutralizeCsvCell`; spreadsheet apps execute cells that start with a formula character.

@@ -185,7 +185,9 @@ export const accountLedger = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => LedgerInput.parse(d))
   .handler(async ({ data, context }) => {
-    await assertRead(context, data.companyId);
+    // Same roles as the General Ledger menu entry: line-level books are not for viewers.
+    await assertCompanyRole(context.supabase, context.userId, data.companyId,
+      ["owner", "admin", "finance_manager", "accountant", "auditor"]);
     const rows = await rpc(context, "fin_account_ledger", {
       _company: data.companyId, _account: data.accountId,
       _from: data.from, _to: data.to, _branch: data.branchId ?? undefined,

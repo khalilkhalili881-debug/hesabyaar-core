@@ -3,21 +3,10 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, type AppRole } from "@/lib/accounting/_helpers";
 import { sanitizeSearchTerm } from "@/lib/query-safe";
+import { pickWritable } from "@/lib/security/writable-columns";
 
 const READ: AppRole[] = ["owner", "admin", "accountant", "manager", "viewer", "warehouse_manager", "inventory_clerk", "auditor"];
 const WRITE: AppRole[] = ["owner", "admin", "accountant", "manager"];
-
-const PROTECTED = new Set(["id", "company_id", "created_at", "updated_at", "deleted_at", "created_by", "updated_by", "partner_code"]);
-
-function clean(values: Record<string, unknown>) {
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(values)) {
-    if (PROTECTED.has(k)) continue;
-    if (v === "") { out[k] = null; continue; }
-    out[k] = v;
-  }
-  return out;
-}
 
 /* ================= PARTNERS ================= */
 
@@ -83,7 +72,7 @@ export const createPartner = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ companyId: z.string().uuid(), values: PartnerValues }).parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE);
-    const v = clean(data.values);
+    const v = pickWritable("business_partners", data.values);
     if (!v.display_name || String(v.display_name).trim() === "") throw new Error("Display name is required");
     if (!v.partner_type) throw new Error("Partner type is required");
     const payload = { ...v, company_id: data.companyId, created_by: context.userId, updated_by: context.userId };
@@ -100,7 +89,7 @@ export const updatePartner = createServerFn({ method: "POST" })
   }).parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE);
-    const payload = { ...clean(data.values), updated_by: context.userId };
+    const payload = { ...pickWritable("business_partners", data.values), updated_by: context.userId };
     const { data: row, error } = await context.supabase
       .from("business_partners").update(payload as never)
       .eq("id", data.id).eq("company_id", data.companyId).select().single();
@@ -178,7 +167,7 @@ export const importPartners = createServerFn({ method: "POST" })
     const errors: { row: number; error: string }[] = [];
     const ok: unknown[] = [];
     for (let i = 0; i < data.rows.length; i++) {
-      const r = clean(data.rows[i]);
+      const r = pickWritable("business_partners", data.rows[i] ?? {});
       if (!r.display_name) { errors.push({ row: i + 1, error: "Missing display_name" }); continue; }
       if (!r.partner_type) r.partner_type = "customer";
       if (!r.status) r.status = "active";
@@ -223,7 +212,7 @@ export const createSub = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE);
     const payload = {
-      ...clean(data.values), company_id: data.companyId, partner_id: data.partnerId,
+      ...pickWritable(data.table, data.values), company_id: data.companyId, partner_id: data.partnerId,
       created_by: context.userId,
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -244,7 +233,7 @@ export const updateSub = createServerFn({ method: "POST" })
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: row, error } = await (context.supabase.from(data.table) as any)
-      .update(clean(data.values))
+      .update(pickWritable(data.table, data.values))
       .eq("id", data.id).eq("company_id", data.companyId).select().single();
     if (error) throw new Error((error as { message: string }).message);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

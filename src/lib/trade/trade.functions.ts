@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, type AppRole, type Supa } from "@/lib/accounting/_helpers";
 import { sanitizeSearchTerm } from "@/lib/query-safe";
 import { TRADE_DOCS, type TradeDocType } from "./config";
+import { TRADE_SERVER_OWNED } from "@/lib/security/writable-columns";
 
 const TRADE_WRITE: AppRole[] = ["owner", "admin", "accountant", "manager"];
 const TRADE_WH_WRITE: AppRole[] = ["owner", "admin", "accountant", "manager", "warehouse_manager", "inventory_clerk"];
@@ -136,7 +137,11 @@ export const saveTradeDoc = createServerFn({ method: "POST" })
     }
 
     const clean: Record<string, unknown> = { ...data.header, ...totals, company_id: data.companyId };
-    delete clean.id; delete clean.created_at; delete clean.updated_at; delete clean.deleted_at;
+    // Approval, posting and ownership fields are set only by their own server actions.
+    for (const k of TRADE_SERVER_OWNED) delete clean[k];
+    clean.company_id = data.companyId;
+    // Status moves only through changeTradeDocStatus; a save keeps it (edit) or starts as draft (new).
+    delete clean.status;
 
     let headerRow: any;
     if (data.id) {
@@ -151,7 +156,7 @@ export const saveTradeDoc = createServerFn({ method: "POST" })
       });
       if (nErr) throw new Error(nErr.message);
       const { data: row, error } = await sb.from(cfg.headerTable)
-        .insert({ ...clean, doc_no: clean.doc_no || docNo, created_by: context.userId, status: clean.status || "draft" })
+        .insert({ ...clean, doc_no: clean.doc_no || docNo, created_by: context.userId, status: "draft" })
         .select().single();
       if (error) throw new Error(error.message);
       headerRow = row;
@@ -161,7 +166,8 @@ export const saveTradeDoc = createServerFn({ method: "POST" })
       await sb.from(cfg.itemTable).delete().eq("doc_id", headerRow.id);
       if (data.items.length) {
         const rows = data.items.map((it, i) => ({
-          ...it, id: undefined, doc_id: headerRow.id, company_id: data.companyId,
+          ...it, id: undefined, created_at: undefined, updated_at: undefined, created_by: undefined,
+          doc_id: headerRow.id, company_id: data.companyId,
           line_no: it.line_no || i + 1,
         }));
         const { error: iErr } = await sb.from(cfg.itemTable).insert(rows);

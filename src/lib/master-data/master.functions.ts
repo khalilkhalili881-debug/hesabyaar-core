@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES, WRITE_ROLES, type AppRole } from "@/lib/accounting/_helpers";
 import { MASTER_TABLES, type MasterTable } from "./tables";
+import { pickWritable } from "@/lib/security/writable-columns";
 
 const WAREHOUSE_TABLES: MasterTable[] = ["warehouses", "warehouse_locations"];
 // "warehouse_manager" exists in the DB enum but may not yet be reflected in generated types.
@@ -36,29 +37,6 @@ const IdInput = z.object({
   id: z.string().uuid(),
 });
 
-// Disallow client from setting these directly — server controls them.
-const PROTECTED_FIELDS = new Set([
-  "id",
-  "company_id",
-  "created_at",
-  "updated_at",
-  "deleted_at",
-  "created_by",
-  "updated_by",
-]);
-function sanitize(values: Record<string, unknown>) {
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(values)) {
-    if (PROTECTED_FIELDS.has(k)) continue;
-    if (v === "") {
-      out[k] = null;
-      continue;
-    }
-    out[k] = v;
-  }
-  return out;
-}
-
 export const listMaster = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => ListInput.parse(d))
@@ -81,7 +59,7 @@ export const createMaster = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, writeRolesFor(data.table));
     const payload = {
-      ...sanitize(data.values),
+      ...pickWritable(data.table, data.values),
       company_id: data.companyId,
       created_by: context.userId,
       updated_by: context.userId,
@@ -100,7 +78,7 @@ export const updateMaster = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => UpdateInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, writeRolesFor(data.table));
-    const payload = { ...sanitize(data.values), updated_by: context.userId };
+    const payload = { ...pickWritable(data.table, data.values), updated_by: context.userId };
     const { data: row, error } = await context.supabase
       .from(data.table as MasterTable)
       .update(payload as never)

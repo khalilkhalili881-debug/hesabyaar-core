@@ -5,6 +5,7 @@
  * Formats: PDF (jsPDF + autoTable), XLSX (SheetJS), CSV (native).
  * All formats inherit the current BrandingConfig automatically.
  */
+import { neutralizeCsvCell } from "@/lib/security/writable-columns";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
@@ -229,7 +230,7 @@ function exportXlsx(p: ExportPayload, brand: BrandingConfig, filename: string): 
 // -------- CSV --------
 function exportCsv(p: ExportPayload, filename: string): void {
   const esc = (v: unknown) => {
-    const s = v == null ? "" : String(v);
+    const s = neutralizeCsvCell(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lines: string[] = [];

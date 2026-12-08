@@ -1,4 +1,5 @@
 import { exportReport, type ExportPayload } from "@/lib/branding/export";
+import { neutralizeCsvCell } from "@/lib/security/writable-columns";
 
 export type ExportColumn<T> = { header: string; accessor: (row: T) => string | number | null | undefined };
 
@@ -13,7 +14,7 @@ export function exportToExcel<T>(filename: string, columns: ExportColumn<T>[], r
 
 export function exportToCsv<T>(filename: string, columns: ExportColumn<T>[], rows: T[]) {
   const esc = (v: unknown) => {
-    const s = v === null || v === undefined ? "" : String(v);
+    const s = neutralizeCsvCell(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const header = columns.map((c) => esc(c.header)).join(",");

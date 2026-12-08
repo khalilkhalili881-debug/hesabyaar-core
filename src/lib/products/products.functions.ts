@@ -3,24 +3,11 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, type AppRole } from "@/lib/accounting/_helpers";
 import { sanitizeSearchTerm } from "@/lib/query-safe";
+import { pickWritable } from "@/lib/security/writable-columns";
 
 const PRODUCT_READ: AppRole[] = ["owner", "admin", "accountant", "manager", "viewer"];
 // warehouse_manager exists in DB enum
 const PRODUCT_WRITE = ["owner", "admin", "accountant", "manager", "warehouse_manager"] as unknown as AppRole[];
-
-const PROTECTED = new Set([
-  "id", "company_id", "created_at", "updated_at", "deleted_at", "created_by", "updated_by",
-]);
-
-function clean(values: Record<string, unknown>) {
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(values)) {
-    if (PROTECTED.has(k)) continue;
-    if (v === "") { out[k] = null; continue; }
-    out[k] = v;
-  }
-  return out;
-}
 
 /* ================= PRODUCTS ================= */
 
@@ -85,7 +72,7 @@ export const createProduct = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ companyId: z.string().uuid(), values: ProductValues }).parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, PRODUCT_WRITE);
-    const v = clean(data.values);
+    const v = pickWritable("products", data.values);
     if (!v.name || String(v.name).trim() === "") throw new Error("Product name is required");
     if (!v.product_type) throw new Error("Product type is required");
     if (!v.unit_id) throw new Error("Unit is required");
@@ -104,7 +91,7 @@ export const updateProduct = createServerFn({ method: "POST" })
   }).parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, PRODUCT_WRITE);
-    const payload = { ...clean(data.values), updated_by: context.userId };
+    const payload = { ...pickWritable("products", data.values), updated_by: context.userId };
     const { data: row, error } = await context.supabase
       .from("products").update(payload as never)
       .eq("id", data.id).eq("company_id", data.companyId).select().single();
@@ -167,7 +154,7 @@ export const bulkUpdateProducts = createServerFn({ method: "POST" })
   }).parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, PRODUCT_WRITE);
-    const payload = { ...clean(data.values), updated_by: context.userId };
+    const payload = { ...pickWritable("products", data.values), updated_by: context.userId };
     const { error } = await context.supabase.from("products")
       .update(payload as never).in("id", data.ids).eq("company_id", data.companyId);
     if (error) throw new Error(error.message);
@@ -200,7 +187,7 @@ export const importProducts = createServerFn({ method: "POST" })
     const errors: { row: number; error: string }[] = [];
     const ok: unknown[] = [];
     for (let i = 0; i < data.rows.length; i++) {
-      const r = clean(data.rows[i]);
+      const r = pickWritable("products", data.rows[i] ?? {});
       if (!r.name) { errors.push({ row: i + 1, error: "Missing name" }); continue; }
       if (!r.product_type) r.product_type = "physical";
       if (!r.status) r.status = "active";
@@ -254,7 +241,7 @@ export const createSub = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, PRODUCT_WRITE);
     const payload = {
-      ...clean(data.values),
+      ...pickWritable(data.table, data.values),
       company_id: data.companyId,
       ...(("created_by" in (data.values ?? {})) ? {} : { created_by: context.userId }),
     };
@@ -278,7 +265,7 @@ export const updateSub = createServerFn({ method: "POST" })
     await assertCompanyRole(context.supabase, context.userId, data.companyId, PRODUCT_WRITE);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: row, error } = await (context.supabase.from(data.table) as any)
-      .update(clean(data.values))
+      .update(pickWritable(data.table, data.values))
       .eq("id", data.id).eq("company_id", data.companyId).select().single();
     if (error) throw new Error((error as { message: string }).message);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

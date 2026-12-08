@@ -15,6 +15,13 @@
       "when": 1796604211181,
       "tag": "0001_company_logo_policy_path_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796690121582,
+      "tag": "0002_security_guards_recurring_numbering_policies",
+      "breakpoints": true
     }
   ]
 }

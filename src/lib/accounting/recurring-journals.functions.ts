@@ -267,6 +267,11 @@ export const generateRecurringNow = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => IdInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, WRITE_ROLES);
+    // Bind the schedule to the company the caller was authorised for.
+    const { data: owned, error: ownErr } = await context.supabase.from("recurring_journals")
+      .select("id").eq("id", data.id).eq("company_id", data.companyId).maybeSingle();
+    if (ownErr) throw new Error(ownErr.message);
+    if (!owned) throw new Error("Recurring journal not found");
     const { data: je, error } = await context.supabase.rpc("generate_recurring_journal", {
       _recurring: data.id, _as_of: new Date().toISOString().slice(0, 10),
     });
