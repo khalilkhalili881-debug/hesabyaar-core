@@ -36,3 +36,11 @@ describe("neutralizeCsvCell", () => {
     expect(neutralizeCsvCell(null)).toBe("");
   });
 });
+
+import { cssSafe } from "@/lib/branding/export";
+describe("print view brand styles", () => {
+  it("cannot close the style block", () => {
+    expect(cssSafe("Inter</style><script>alert(1)</script>")).not.toMatch(/[<>/]/);
+    expect(cssSafe("#0f172a")).toBe("#0f172a");
+  });
+});

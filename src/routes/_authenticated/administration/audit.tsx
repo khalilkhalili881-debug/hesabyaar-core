@@ -23,7 +23,6 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
-  Trash2,
 } from "lucide-react";
 import { format } from "date-fns";
 import { useActiveCompany } from "@/lib/active-company";
@@ -34,7 +33,6 @@ import {
   verifyChain,
   listAccess,
   recordAccess,
-  clearLog,
   seedAuditIfNeeded,
   type AuditModule,
   type AuditSeverity,
@@ -114,7 +112,6 @@ function AuditCenter() {
 
   const chain = useMemo(() => verifyChain(scoped), [scoped]);
   const access = useMemo(() => listAccess(), [all]);
-  const canAdmin = role === "owner" || role === "admin";
 
   function onExport() {
     downloadCSV(filtered, `audit-log-${new Date().toISOString().slice(0, 10)}.csv`);
@@ -146,20 +143,6 @@ function AuditCenter() {
               <Button size="sm" variant="outline" onClick={onExport}>
                 <Download className="h-4 w-4 mr-1" /> Export CSV
               </Button>
-              {canAdmin && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="text-destructive"
-                  onClick={() => {
-                    if (confirm("Clear the audit log? This action is itself audited.")) {
-                      clearLog(role ?? "admin");
-                    }
-                  }}
-                >
-                  <Trash2 className="h-4 w-4 mr-1" /> Clear
-                </Button>
-              )}
             </div>
           </CardHeader>
           <CardContent>

@@ -8,7 +8,6 @@ export {
   flushOfflineQueue,
   recordAccess,
   listAccess,
-  clearLog,
   verifyChain,
   hashEvent,
 } from "./store";

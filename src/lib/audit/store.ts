@@ -1,7 +1,7 @@
 /**
  * Audit Store (v1.9.8) — client-side, immutable append-only log.
- * Records cannot be edited in place; a `clearAll` admin call is available
- * but is itself audited via `security-settings-changed`.
+ * Records cannot be edited in place and the app has no routine that clears
+ * them; the ring buffer cap bounds growth.
  */
 import { useSyncExternalStore } from "react";
 import type { AuditEvent, AuditFilter } from "./types";
@@ -148,12 +148,6 @@ export function listAccess(): AccessLogEntry[] {
   } catch {
     return [];
   }
-}
-
-/** Admin-only. Records a `settings-changed` event, then clears the log. */
-export function clearLog(actor: string) {
-  recordAccess({ actor, kind: "clear", detail: "cleared audit log" });
-  writeRaw([]);
 }
 
 // ---------- Integrity verification ----------

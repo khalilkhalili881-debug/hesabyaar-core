@@ -6,6 +6,8 @@
 - [ ] C activation) Owner must connect SMS delivery; Google on real iPhone Safari/home-screen app and delivered email/SMS sign-in remain unverified. WhatsApp sign-in is unsupported by Cloud Auth, so no fake provider is offered.
 - [x] D) Company profile completed in existing company settings with shared setup fields, private logo upload, header/document/export identity; saved details and logo verified after reload, PDF name/image verified, 12 focused tests passed. See docs/company-profile-step-d.md.
 - [x] S) Security: 7 critical findings and 29 related warnings fixed (allowlisted saves, guarded recurring journals and numbering, CSV export, three access rules). 15 warnings about who may approve/view what remain for the owner to decide.
-- [ ] E) Translations: 500 more Pashto/Dari entries added (850 total). Left: about 950 strings (list order in /tmp is not kept; re-extract), and switching existing Dari entries to Afghanistan terms (راپور، بل، گدام، مالیه، اسعار، مفاد و ضرر، تهیه‌کننده).
+- [x] E) Translations: 1,888 Pashto/Dari entries cover every interface text the extractor finds; older Dari entries switched to Afghanistan terms. Not yet checked on screen or reviewed by a native speaker.
 - [ ] Verify payment offline auto-sync in the app (needs a cash/bank account in the test company).
 - [ ] F) Report accuracy and layout review; requires a separate completed step with source-to-report reconciliation.
+
+- [x] S follow-up) Print view brand styles sanitized (cells were already escaped); device audit log can no longer be cleared from the app.

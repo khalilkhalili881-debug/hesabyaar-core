@@ -387,7 +387,7 @@ function exportPrint(p: ExportPayload, brand: BrandingConfig): void {
   const totalsHtml = p.totals ? `<tr>${p.columns.map((c) => {
     const v = p.totals && p.totals[c.key] != null ? String(p.totals[c.key]) : "";
     const align = c.align === "right" ? "right" : c.align === "center" ? "center" : "left";
-    return `<td style="text-align:${align};padding:8px;background:${brand.accentColor};color:#fff;font-weight:700">${escapeHtml(v)}</td>`;
+    return `<td style="text-align:${align};padding:8px;background:${cssSafe(brand.accentColor)};color:#fff;font-weight:700">${escapeHtml(v)}</td>`;
   }).join("")}</tr>` : "";
   const metaHtml = (p.meta ?? []).map((m) =>
     `<div style="min-width:150px"><div style="color:#888;font-size:11px">${escapeHtml(m.label)}</div><div style="font-weight:600">${escapeHtml(m.value)}</div></div>`
@@ -396,15 +396,15 @@ function exportPrint(p: ExportPayload, brand: BrandingConfig): void {
   w.document.open();
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(p.title)}</title>
 <style>
-  body{font-family:${brand.bodyFont},Arial,sans-serif;color:#111;margin:24px;background:#fff}
-  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid ${brand.primaryColor};padding-bottom:12px;margin-bottom:16px}
-  h1{margin:0;color:${brand.primaryColor};font-family:${brand.headerFont},Arial,sans-serif}
-  h2{margin:0;color:${brand.primaryColor};font-size:20px;font-family:${brand.headerFont},Arial,sans-serif}
+  body{font-family:${cssSafe(brand.bodyFont)},Arial,sans-serif;color:#111;margin:24px;background:#fff}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid ${cssSafe(brand.primaryColor)};padding-bottom:12px;margin-bottom:16px}
+  h1{margin:0;color:${cssSafe(brand.primaryColor)};font-family:${cssSafe(brand.headerFont)},Arial,sans-serif}
+  h2{margin:0;color:${cssSafe(brand.primaryColor)};font-size:20px;font-family:${cssSafe(brand.headerFont)},Arial,sans-serif}
   .contact{color:#666;font-size:12px;margin-top:4px}
   .subtitle{color:#666;font-size:12px}
   .meta{display:flex;flex-wrap:wrap;gap:16px;background:#f5f5f5;padding:10px;border-radius:6px;margin-bottom:12px}
   table{width:100%;border-collapse:collapse;font-size:12px}
-  thead th{background:${brand.primaryColor};color:#fff;padding:8px;text-align:left}
+  thead th{background:${cssSafe(brand.primaryColor)};color:#fff;padding:8px;text-align:left}
   tr:nth-child(even){background:#fafafa}
   footer{margin-top:20px;border-top:1px solid #ddd;padding-top:8px;color:#888;font-size:11px;display:flex;justify-content:space-between}
   @media print { body{margin:0} .no-print{display:none} }
@@ -431,4 +431,9 @@ function escapeHtml(s: string): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string
   ));
+}
+
+/** Brand colors and font names go into a style block; keep only characters such values use. */
+export function cssSafe(s: string): string {
+  return String(s ?? "").replace(/[^a-zA-Z0-9 #,.%()-]/g, "");
 }
