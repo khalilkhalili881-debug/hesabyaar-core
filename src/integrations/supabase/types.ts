@@ -11892,6 +11892,20 @@ export type Database = {
           variance_pct: number
         }[]
       }
+      fin_gl_lines: {
+        Args: { _company: string }
+        Returns: {
+          account_id: string
+          branch_id: string
+          cost_center: string
+          credit: number
+          debit: number
+          journal_id: string
+          line_id: string
+          line_no: number
+          posting_date: string
+        }[]
+      }
       fin_inventory_valuation: {
         Args: { _company: string; _warehouse?: string }
         Returns: {

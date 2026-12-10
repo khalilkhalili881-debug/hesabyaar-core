@@ -8,6 +8,8 @@
 - [x] S) Security: 7 critical findings and 29 related warnings fixed (allowlisted saves, guarded recurring journals and numbering, CSV export, three access rules). 15 warnings about who may approve/view what remain for the owner to decide.
 - [x] E) Translations: 1,888 Pashto/Dari entries cover every interface text the extractor finds; older Dari entries switched to Afghanistan terms. Not yet checked on screen or reviewed by a native speaker.
 - [ ] Verify payment offline auto-sync in the app (needs a cash/bank account in the test company).
-- [ ] F) Report accuracy and layout review; requires a separate completed step with source-to-report reconciliation.
+- [x] F calculations) Report calculations corrected in the database and reconciled with sample entries (rolled back): posted-only and period filters, base-currency conversion, balance sheet balances, aging from matched payments, cash flow and cash/bank position directions. P&L shows returns/discounts; balance sheet shows a balance check.
+- [x] F runtime text) Messages with a number or name inside are translated (60 Pashto/Dari patterns, tested).
+- [ ] F remaining) Layout pass over the other report pages on screen; CRM aging and overdue alerts still read the invoice balance field that nothing updates; JSX sentences split around a value (e.g. "Enter the 6-digit code") stay English.
 
 - [x] S follow-up) Print view brand styles sanitized (cells were already escaped); device audit log can no longer be cleared from the app.

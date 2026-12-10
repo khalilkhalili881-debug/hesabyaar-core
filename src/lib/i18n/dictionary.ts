@@ -1889,6 +1889,14 @@ You're all caught up.|هر څه مو کتلي دي.|همه چیز را دیده�
 Your Role|ستاسو دنده|نقش شما
 Your password has been updated. Redirecting you to sign in…|ستاسو پټنوم تازه شو. ننوتلو ته مو لېږو…|رمز عبور شما تغییر کرد. به صفحهٔ ورود می‌روید…
 Your saved report templates and favorites|ستاسو خوندي شوي د راپور قالبونه او خوښ شوي|قالب‌های راپور ذخیره‌شده و موارد دلخواه شما
+Sales Returns & Discounts|د پلور بېرته ستنېدنې او تخفیفونه|برگشتی‌ها و تخفیف‌های فروش
+Total Liabilities & Equity|ټول پورونه او د مالک حق|مجموع بدهی‌ها و حقوق مالکین
+Balanced|متوازن|متوازن
+Out of balance|نامتوازن|نامتوازن
+Current earnings (not yet closed)|د روانې دورې ګټه (لا نه ده تړل شوې)|مفاد دورهٔ جاری (هنوز بسته نشده)
+Profit for the period (not yet closed)|د دورې ګټه (لا نه ده تړل شوې)|مفاد دوره (هنوز بسته نشده)
+up|پورته|بالا
+down|ښکته|پایین
 `;
 
 export type Lang = "en" | "ps" | "fa";
@@ -1899,3 +1907,82 @@ for (const line of RAW.split("\n")) {
   DICT.ps.set(en.trim(), ps.trim());
   DICT.fa.set(en.trim(), fa.trim());
 }
+
+/**
+ * Messages built at runtime. "{}" stands for a number or name; "{1}", "{2}"
+ * reorder them. Checked only when no exact entry matches.
+ */
+const RAW_PATTERNS = `
+Allocations ({}) exceed transaction amount ({})|تخصیصونه ({}) د معاملې له مبلغ ({}) څخه ډېر دي|تخصیص‌ها ({}) از مبلغ معامله ({}) بیشتر است
+Approval {}|تایید {}|تایید {}
+As of {}|تر {} نېټې|تا تاریخ {}
+Backup created — {}|بک‌اپ جوړ شو — {}|بک‌اپ ایجاد شد — {}
+Backup {} deleted|بک‌اپ {} ړنګ شو|بک‌اپ {} حذف شد
+Backup {} failed integrity check|د بک‌اپ {} د روغتیا کتنه ناکامه شوه|بررسی صحت بک‌اپ {} ناکام شد
+Backup {} verified|بک‌اپ {} تایید شو|بک‌اپ {} تایید شد
+Cannot delete a {} entry. Reverse it instead.|د {} ثبت نه شي ړنګېدای. پر ځای یې معکوس ثبت وکړئ.|ثبت {} حذف شده نمی‌تواند. به جای آن ثبت معکوس کنید.
+Cannot edit a {} entry|د {} ثبت نه شي سمېدای|ثبت {} ویرایش شده نمی‌تواند
+Cannot edit {} schedule|{} مهالوېش نه شي سمېدای|تقسیم اوقات {} ویرایش شده نمی‌تواند
+Configure posting rule {} (accounts + active) before posting|له ثبت مخکې د ثبت قاعده {} (حسابونه + فعاله) تنظیم کړئ|پیش از ثبت، قاعدهٔ ثبت {} (حساب‌ها + فعال) را تنظیم کنید
+Conflict resolved ({})|ټکر حل شو ({})|تعارض حل شد ({})
+Created {}|{} جوړ شو|{} ایجاد شد
+Current assets do not cover current liabilities (ratio {}).|جاري شتمنۍ جاري پورونه نه پوښي (نسبت {}).|دارایی‌های جاری بدهی‌های جاری را پوشش نمی‌دهد (نسبت {}).
+Edit {}|{} سمول|ویرایش {}
+Export failed: {}|صادرول ناکام شول: {}|صادر کردن ناکام شد: {}
+Forbidden: requires one of {}|اجازه نشته: له دې دندو یوه پکار ده: {}|اجازه نیست: یکی از این نقش‌ها لازم است: {}
+Generated journal {}|ورځنی ثبت {} جوړ شو|ثبت روزنامچه {} ایجاد شد
+Generated {} journal(s)|{} ورځني ثبتونه جوړ شول|{} ثبت روزنامچه ایجاد شد
+Generated: {}|جوړ شو: {}|ایجاد شد: {}
+Gross margin moved {} by {} percentage points.|د ناخالصې ګټې حاشیه {2} سلنه ټکي {1} ولاړه.|حاشیهٔ مفاد ناخالص {2} واحد فیصد {1} رفت.
+Net margin moved {} by {} percentage points.|د خالصې ګټې حاشیه {2} سلنه ټکي {1} ولاړه.|حاشیهٔ مفاد خالص {2} واحد فیصد {1} رفت.
+Imported {}, failed {}|{} وارد شول، {} ناکام شول|{} وارد شد، {} ناکام شد
+Index rebuilt — {}/{} healthy|فهرست بیا جوړ شو — {}/{} روغ|فهرست دوباره ساخته شد — {}/{} سالم
+Mobile code could not be sent: {}. The company owner must connect SMS delivery in Auth settings.|د موبایل کوډ ونه لېږل شو: {}. د شرکت مالک باید د پیغام (SMS) لېږل وصل کړي.|کود موبایل فرستاده نشد: {}. مالک شرکت باید ارسال پیامک (SMS) را وصل کند.
+More in {}|په {} کې نور|بیشتر در {}
+Net margin is {}% for the period.|په دې دوره کې د خالصې ګټې حاشیه {}٪ ده.|حاشیهٔ مفاد خالص در این دوره {}٪ است.
+No settings category named "{}".|د «{}» په نوم د تنظیماتو کټګوري نشته.|کتگوری تنظیمات به نام «{}» وجود ندارد.
+Notifications ({} unread)|خبرتیاوې ({} نالوستي)|اعلان‌ها ({} خوانده‌نشده)
+Operating expenses increased by {} versus the previous period.|عملیاتي لګښتونه د تېرې دورې په پرتله {} زیات شول.|مصارف عملیاتی نسبت به دورهٔ قبل {} افزایش یافت.
+Posted {}|{} ثبت شو|{} ثبت شد
+Posting rule {} is missing accounts|د ثبت قاعده {} حسابونه نه لري|قاعدهٔ ثبت {} حساب ندارد
+Posting rule {} is missing or inactive. Configure it under Accounting → Posting Rules.|د ثبت قاعده {} نشته یا غیر فعاله ده. په محاسبه ← د ثبت قاعدې کې یې تنظیم کړئ.|قاعدهٔ ثبت {} موجود نیست یا غیرفعال است. آن را در حسابداری ← قواعد ثبت تنظیم کنید.
+Posting rule {} is not available|د ثبت قاعده {} نشته|قاعدهٔ ثبت {} موجود نیست
+Posting rule {} needs a debit and credit GL account (or link a GL account to the treasury account).|د ثبت قاعده {} د ډبیټ او کریډیټ حساب ته اړتیا لري (یا د خزانې حساب له دفتر کل حساب سره وتړئ).|قاعدهٔ ثبت {} به حساب دبت و کریدت نیاز دارد (یا حساب خزانه را به حساب دفتر کل وصل کنید).
+Recovery link sent to {}|د بیا رغونې لینک {} ته ولېږل شو|لینک بازیابی به {} فرستاده شد
+Repaired local storage — {} corrupt backup(s) removed|ځايي زېرمه ورغول شوه — {} خراب بک‌اپونه لرې شول|حافظهٔ محلی ترمیم شد — {} بک‌اپ خراب حذف شد
+Resolve {}|{} حل کړئ|حل {}
+Restore failed for {} — {}|د {} بیا رغول ناکام شول — {}|بازیابی {} ناکام شد — {}
+Retry {}|{} بیا هڅه|تلاش دوباره {}
+Revenue decreased by {} versus the previous period.|عاید د تېرې دورې په پرتله {} کم شو.|عاید نسبت به دورهٔ قبل {} کاهش یافت.
+Revenue increased by {} versus the previous period.|عاید د تېرې دورې په پرتله {} زیات شو.|عاید نسبت به دورهٔ قبل {} افزایش یافت.
+Scan complete: {} new alert(s)|کتنه بشپړه شوه: {} نوي خبرداري|بررسی تکمیل شد: {} هشدار جدید
+Schedule {}|مهالوېش {}|تقسیم اوقات {}
+Total {}|ټول {}|مجموع {}
+Unknown doc type {}|ناپېژندل شوی د سند ډول {}|نوع سند ناشناخته {}
+Unpin {}|{} له سنجاق لرې کړئ|برداشتن سنجاق {}
+View {}|{} کتل|دیدن {}
+{} Settings|د {} تنظیمات|تنظیمات {}
+{} alerts generated|{} خبرداري جوړ شول|{} هشدار ایجاد شد
+{} awaits approval|{} تایید ته انتظار دی|{} منتظر تایید است
+{} cannot be posted to accounting|{} محاسبې ته نه شي ثبتېدای|{} در حسابداری ثبت شده نمی‌تواند
+{} configured|{} تنظیم شوي|{} تنظیم شده
+{} entries|{} ثبتونه|{} ثبت
+{} exported|{} صادر شو|{} صادر شد
+{} has no stock posting|{} د گدام ثبت نه لري|{} ثبت گدام ندارد
+{} is required|{} اړین دی|{} الزامی است
+{} of {} entries · captured on this device|له {2} څخه {1} ثبتونه · په دې وسیله خوندي شوي|{1} از {2} ثبت · در این دستگاه ذخیره شده
+{} pending|{} پاتې|{} در انتظار
+{} record(s) requeued|{} ریکارډونه بیا کتار ته شول|{} ریکارد دوباره در صف قرار گرفت
+{} recorded|{} ثبت شو|{} ثبت شد
+`;
+
+export interface Pattern { re: RegExp; ps: string; fa: string }
+export const PATTERNS: Pattern[] = [];
+for (const line of RAW_PATTERNS.split("\n")) {
+  const [en, ps, fa] = line.split("|");
+  if (!en || !ps || !fa) continue;
+  const source = en.trim().split("{}").map((part) => part.replace(/[.*+?^$()[\]\\|]/g, "\\$&")).join("(.+?)");
+  PATTERNS.push({ re: new RegExp(`^${source}$`), ps: ps.trim(), fa: fa.trim() });
+}
+// Most specific (longest) pattern first.
+PATTERNS.sort((a, b) => b.re.source.length - a.re.source.length);

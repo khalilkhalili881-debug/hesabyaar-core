@@ -17,12 +17,12 @@ export const Route = createFileRoute("/_authenticated/reports/pnl")({
 
 const SECTIONS = [
   { key: "revenue", label: "Revenue", sign: 1 },
+  { key: "contra", label: "Sales Returns & Discounts", sign: -1 },
   { key: "cogs", label: "Cost of Sales", sign: -1 },
   { key: "operating_expense", label: "Operating Expenses", sign: -1 },
   { key: "other_income", label: "Other Income", sign: 1 },
   { key: "other_expense", label: "Other Expenses", sign: -1 },
   { key: "tax", label: "Tax", sign: -1 },
-  { key: "contra", label: "Contra / Adjustments", sign: -1 },
 ] as const;
 
 function PnlReport() {
@@ -68,7 +68,10 @@ function PnlReport() {
   const otherInc = sumBySection(merged, "other_income");
   const otherExp = sumBySection(merged, "other_expense");
   const tax = sumBySection(merged, "tax");
-  const gp = { current: revenue.current - cogs.current, previous: revenue.previous - cogs.previous };
+  const contra = sumBySection(merged, "contra");
+  // Returns and discounts reduce revenue before gross profit.
+  const netRevenue = { current: revenue.current - contra.current, previous: revenue.previous - contra.previous };
+  const gp = { current: netRevenue.current - cogs.current, previous: netRevenue.previous - cogs.previous };
   const op = { current: gp.current - opex.current, previous: gp.previous - opex.previous };
   const net = {
     current: op.current + otherInc.current - otherExp.current - tax.current,

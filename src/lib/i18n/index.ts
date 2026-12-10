@@ -8,7 +8,7 @@
  */
 import { useEffect } from "react";
 import { useLocale } from "@/lib/navigation/user-prefs";
-import { DICT, type Lang } from "./dictionary";
+import { DICT, PATTERNS, type Lang } from "./dictionary";
 
 export type { Lang };
 
@@ -22,6 +22,17 @@ export function translate(text: string, lang: Lang): string {
     if (m) {
       const inner = DICT[lang].get(m[1]);
       if (inner) return text.replace(key, lang === "ps" ? `نوی ${inner}` : `${inner} جدید`);
+    }
+    // Messages with a number or name inside ("Posted INV-12", "3 pending").
+    if (/[A-Za-z]{2}/.test(key)) {
+      for (const p of PATTERNS) {
+        const pm = p.re.exec(key);
+        if (!pm) continue;
+        const parts = pm.slice(1).map((v) => DICT[lang].get(v.trim()) ?? v);
+        let i = 0;
+        const out = p[lang].replace(/\{(\d*)\}/g, (_, n: string) => parts[n ? Number(n) - 1 : i++] ?? "");
+        return text.replace(key, out);
+      }
     }
     return text;
   }

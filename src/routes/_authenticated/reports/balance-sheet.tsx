@@ -52,6 +52,11 @@ function BalanceSheetPage() {
   function sectionTotal(section: string) {
     return merged.filter((r) => r.section === section).reduce((a, r) => ({ current: a.current + r.current, previous: a.previous + r.previous }), { current: 0, previous: 0 });
   }
+  const assets = sectionTotal("assets");
+  const liabilities = sectionTotal("liabilities");
+  const equity = sectionTotal("equity");
+  const liabEquity = { current: liabilities.current + equity.current, previous: liabilities.previous + equity.previous };
+  const balanced = Math.abs(assets.current - liabEquity.current) < 0.01;
   const fmt = (n: number) => Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 2 }).format(n);
 
   const buildPayload = () => ({
@@ -72,6 +77,10 @@ function BalanceSheetPage() {
       { header: "Previous", key: "previous", align: "right" as const, format: (v: unknown) => fmt(Number(v ?? 0)) },
     ],
     rows: merged as unknown as Array<Record<string, unknown>>,
+    totals: {
+      section: "Total Liabilities & Equity", code: "", name: balanced ? "Balanced" : "Out of balance",
+      current: fmt(liabEquity.current), previous: fmt(liabEquity.previous),
+    },
   });
 
   return (
@@ -84,6 +93,7 @@ function BalanceSheetPage() {
         { label: "Currency", value: currency },
         { label: "As of", value: asOf },
         { label: "Compare", value: compareAs },
+        { label: "Status", value: balanced ? "Balanced" : "Out of balance" },
       ]}
       toolbar={
         <div className="flex flex-wrap items-end gap-3">
@@ -103,7 +113,7 @@ function BalanceSheetPage() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {(["assets", "liabilities", "equity", "other"] as const).map((section) => {
+          {(["assets", "liabilities", "equity"] as const).map((section) => {
             const rows = merged.filter((r) => r.section === section);
             if (rows.length === 0) return null;
             const total = sectionTotal(section);
@@ -134,6 +144,14 @@ function BalanceSheetPage() {
               </Fragment>
             );
           })}
+          <TableRow className="border-t-2 bg-muted/60">
+            <TableCell className="font-semibold">Total Liabilities & Equity</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(liabEquity.current)}</TableCell>
+            <TableCell className="text-right font-semibold tabular-nums">{fmt(liabEquity.previous)}</TableCell>
+            <TableCell className={cn("text-right text-xs font-semibold", balanced ? "text-emerald-600" : "text-red-600")} colSpan={2}>
+              {balanced ? "Balanced" : "Out of balance"}
+            </TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </ReportPage>
