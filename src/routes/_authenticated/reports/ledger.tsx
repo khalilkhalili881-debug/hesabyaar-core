@@ -5,13 +5,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { accountLedger, listPostingAccounts, type LedgerRow } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader, ReportExportButtons } from "@/components/reports/ReportHeader";
 import { PeriodPicker, defaultPeriod, type PeriodPickerValue } from "@/components/reports/PeriodPicker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
-import { Download, FileDown, FileText, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports/ledger")({
   head: () => pageHead("Reports \u00b7 Ledger | eKhata", "Reports \u00b7 Ledger in eKhata: manage your business finances and daily operations."),
@@ -79,10 +78,7 @@ function LedgerReport() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">Account Ledger</h1>
-        <p className="text-sm text-muted-foreground">Drill from any report → account → journal → source document</p>
-      </div>
+      <ReportHeader title="Account Ledger" subtitle="Drill from any report → account → journal → source document" />
 
       <div className="rounded-lg border bg-background p-3 space-y-3">
         <div className="flex flex-wrap items-end gap-2">
@@ -111,11 +107,7 @@ function LedgerReport() {
             <span className="font-semibold">{selectedAcct.name}</span>
             <span className="ml-3 text-xs text-muted-foreground">{selectedAcct.account_class} · {selectedAcct.normal_balance}</span>
           </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => exportToCsv(`ledger-${selectedAcct.code}`, columns, rows)}><FileText className="h-4 w-4" /> CSV</Button>
-            <Button variant="outline" size="sm" onClick={() => exportToExcel(`ledger-${selectedAcct.code}`, columns, rows)}><Download className="h-4 w-4" /> Excel</Button>
-            <Button variant="outline" size="sm" onClick={() => exportToPdf(`Ledger ${selectedAcct.code} ${selectedAcct.name}`, columns, rows)}><FileDown className="h-4 w-4" /> PDF</Button>
-          </div>
+          <ReportExportButtons name={`ledger-${selectedAcct.code}`} title={`Ledger ${selectedAcct.code} ${selectedAcct.name}`} columns={columns} rows={rows} disabled={!rows.length} />
         </div>
       )}
 

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { bankReconciliation, listTreasuryAccounts } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader } from "@/components/reports/ReportHeader";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -46,10 +47,7 @@ function BankReconciliationPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">Bank Reconciliation</h1>
-        <p className="text-sm text-muted-foreground">Compares treasury cash movement vs the linked GL account for a period.</p>
-      </div>
+      <ReportHeader title="Bank Reconciliation" subtitle="Compares treasury cash movement vs the linked GL account for a period." />
 
       <div className="rounded-lg border bg-background p-3 flex flex-wrap items-end gap-2">
         <div className="w-[240px]">

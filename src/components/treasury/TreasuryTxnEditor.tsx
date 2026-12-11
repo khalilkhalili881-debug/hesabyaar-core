@@ -366,7 +366,7 @@ function AllocationPanel({
         </div>
       </CardHeader>
       <CardContent>
-        {rows.length === 0 && <div className="text-sm text-muted-foreground">No outstanding {side} invoices for this partner.</div>}
+        {rows.length === 0 && <div className="text-sm text-muted-foreground">{side === "customer" ? "No outstanding customer invoices for this partner." : "No outstanding supplier invoices for this partner."}</div>}
         {rows.length > 0 && (
           <Table>
             <TableHeader>

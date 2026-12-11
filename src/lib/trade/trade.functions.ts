@@ -454,7 +454,7 @@ export const tradeDashboard = createServerFn({ method: "POST" })
     const invTable = data.side === "sales" ? "sales_invoices" : "purchase_invoices";
     const orderTable = data.side === "sales" ? "sales_orders" : "purchase_orders";
     const [invRes, ordRes] = await Promise.all([
-      sb.from(invTable).select("total, status, doc_date, balance_due")
+      sb.from(invTable).select("total, status, doc_date")
         .eq("company_id", data.companyId).is("deleted_at", null).limit(500)
         .order("doc_date", { ascending: false }),
       sb.from(orderTable).select("total, status")
@@ -462,10 +462,17 @@ export const tradeDashboard = createServerFn({ method: "POST" })
     ]);
     const invoices = invRes.data ?? [];
     const orders = ordRes.data ?? [];
+    // Outstanding = invoice totals minus posted matched payments (aging report rule).
+    const { data: agingRows } = await sb.rpc("fin_aging", {
+      _company: data.companyId,
+      _entity: data.side === "sales" ? "receivable" : "payable",
+      _as_of: new Date().toISOString().slice(0, 10),
+    });
+    const outstanding = ((agingRows ?? []) as any[]).reduce((s: number, r: any) => s + Number(r.total ?? 0), 0);
     return {
       invoiceCount: invoices.length,
       invoiceTotal: invoices.reduce((s: number, r: any) => s + Number(r.total ?? 0), 0),
-      outstanding: invoices.reduce((s: number, r: any) => s + Number(r.balance_due ?? 0), 0),
+      outstanding,
       openOrders: orders.filter((o: any) => !["completed", "cancelled"].includes(o.status)).length,
       orderBacklog: orders
         .filter((o: any) => !["completed", "cancelled"].includes(o.status))

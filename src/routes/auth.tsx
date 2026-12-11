@@ -848,7 +848,7 @@ function OtpPanel({
         {view.channel === "email" && <p className="mt-2 text-xs text-muted-foreground">Open the sign-in link in your email. If the email contains a six-digit code, enter it below.</p>}
       </div>
       <div className="space-y-2">
-        <Label>Enter the {DEFAULT_OTP_POLICY.length}-digit code</Label>
+        <Label>{`Enter the ${DEFAULT_OTP_POLICY.length}-digit code`}</Label>
         <div className="flex justify-center">
           <InputOTP
             maxLength={DEFAULT_OTP_POLICY.length}

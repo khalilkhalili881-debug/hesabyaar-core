@@ -95,7 +95,7 @@ function ConsentPage() {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Connect {clientName} to eKhata</h1>
+            <h1 className="text-lg font-semibold">{`Connect ${clientName} to eKhata`}</h1>
             {email && <p className="text-sm text-muted-foreground">Signed in as {email}</p>}
           </div>
         </div>

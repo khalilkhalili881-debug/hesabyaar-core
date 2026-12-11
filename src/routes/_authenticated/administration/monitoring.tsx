@@ -426,7 +426,7 @@ function MonitoringPage() {
         </span>
         <span>Session {status.session.active ? "active" : "inactive"}</span>
         {status.session.expiresInMinutes != null ? (
-          <span>· expires in {status.session.expiresInMinutes} min</span>
+          <span>{`· expires in ${status.session.expiresInMinutes} min`}</span>
         ) : null}
         {status.session.trustedDevice ? <span>· trusted device</span> : null}
       </div>

@@ -211,11 +211,15 @@ export const scanAlerts = createServerFn({ method: "POST" })
         `${lowStockCount} item(s) currently below reorder level.`, lowStockCount ?? 0);
     }
     // Overdue receivables
-    const { data: arRows } = await context.supabase
-      .from("sales_invoices").select("balance_due, due_date")
-      .eq("company_id", data.companyId).is("deleted_at", null)
-      .in("status", ["invoiced","partially_invoiced"]).lt("due_date", iso(today));
-    const arOverdue = (arRows ?? []).reduce((a, r) => a + Number(r.balance_due ?? 0), 0);
+    // Past-due amount = invoice totals minus posted matched payments (aging report rule).
+    const overdueOf = async (entity: "receivable" | "payable") => {
+      const { data: rows } = await (context.supabase as any).rpc("fin_aging", {
+        _company: data.companyId, _entity: entity, _as_of: iso(today),
+      });
+      return ((rows ?? []) as Array<Record<string, unknown>>).reduce(
+        (a, r) => a + Number(r.d_30 ?? 0) + Number(r.d_60 ?? 0) + Number(r.d_90 ?? 0) + Number(r.over_90 ?? 0), 0);
+    };
+    const arOverdue = await overdueOf("receivable");
     if (arOverdue > 0) {
       const cfg = cfgByKind.get("overdue_receivable");
       const threshold = cfg?.threshold != null ? Number(cfg.threshold) : 0;
@@ -225,11 +229,7 @@ export const scanAlerts = createServerFn({ method: "POST" })
       }
     }
     // Overdue payables
-    const { data: apRows } = await context.supabase
-      .from("purchase_invoices").select("balance_due, due_date")
-      .eq("company_id", data.companyId).is("deleted_at", null)
-      .in("status", ["invoiced","partially_invoiced"]).lt("due_date", iso(today));
-    const apOverdue = (apRows ?? []).reduce((a, r) => a + Number(r.balance_due ?? 0), 0);
+    const apOverdue = await overdueOf("payable");
     if (apOverdue > 0) {
       const cfg = cfgByKind.get("overdue_payable");
       const threshold = cfg?.threshold != null ? Number(cfg.threshold) : 0;

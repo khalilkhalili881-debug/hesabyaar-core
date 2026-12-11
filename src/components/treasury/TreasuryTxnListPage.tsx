@@ -63,7 +63,7 @@ export function TreasuryTxnListPage({ kind }: { kind: TreasuryKind }) {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold">{cfg.plural}</h1>
-          <p className="text-sm text-muted-foreground">Treasury — {cfg.label.toLowerCase()} register</p>
+          <p className="text-sm text-muted-foreground">{`Treasury — ${cfg.label.toLowerCase()} register`}</p>
         </div>
         <Button asChild>
           <Link to={`${cfg.route}/new` as string}><Plus className="mr-2 h-4 w-4" />New {cfg.label}</Link>

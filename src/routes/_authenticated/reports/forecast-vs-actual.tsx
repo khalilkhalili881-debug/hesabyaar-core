@@ -5,13 +5,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { forecastVsActual, listForecasts, type ForecastActualRow } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader, ReportExportButtons } from "@/components/reports/ReportHeader";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { TrendLineChart } from "@/components/reports/TrendChart";
 import { cn } from "@/lib/utils";
-import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
-import { Download, FileDown, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports/forecast-vs-actual")({
   head: () => pageHead("Reports \u00b7 Forecast Vs Actual | eKhata", "Reports \u00b7 Forecast Vs Actual in eKhata: manage your business finances and daily operations."),
@@ -82,17 +80,11 @@ function ForecastVsActualPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Forecast vs Actual</h1>
-          <p className="text-sm text-muted-foreground">Track how posted actuals track against your scenario forecasts</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" disabled={!rows.length} onClick={() => exportToCsv("forecast-vs-actual", columns, byAccount)}><FileText className="h-4 w-4" /> CSV</Button>
-          <Button variant="outline" size="sm" disabled={!rows.length} onClick={() => exportToExcel("forecast-vs-actual", columns, byAccount)}><Download className="h-4 w-4" /> Excel</Button>
-          <Button variant="outline" size="sm" disabled={!rows.length} onClick={() => exportToPdf("Forecast vs Actual", columns, byAccount)}><FileDown className="h-4 w-4" /> PDF</Button>
-        </div>
-      </div>
+      <ReportHeader
+        title="Forecast vs Actual"
+        subtitle="Track how posted actuals track against your scenario forecasts"
+        exports={{ name: "forecast-vs-actual", title: "Forecast vs Actual", columns, rows: byAccount, disabled: !rows.length, }}
+      />
 
       <div className="rounded-lg border bg-background p-3">
         <div className="w-[380px] max-w-full">

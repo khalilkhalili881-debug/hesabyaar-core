@@ -28,7 +28,10 @@ export function translate(text: string, lang: Lang): string {
       for (const p of PATTERNS) {
         const pm = p.re.exec(key);
         if (!pm) continue;
-        const parts = pm.slice(1).map((v) => DICT[lang].get(v.trim()) ?? v);
+        const parts = pm.slice(1).map((v) => {
+          const t = v.trim();
+          return DICT[lang].get(t) ?? DICT[lang].get(t.charAt(0).toUpperCase() + t.slice(1)) ?? v;
+        });
         let i = 0;
         const out = p[lang].replace(/\{(\d*)\}/g, (_, n: string) => parts[n ? Number(n) - 1 : i++] ?? "");
         return text.replace(key, out);

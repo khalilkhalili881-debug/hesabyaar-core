@@ -2,6 +2,26 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertCompanyRole, READ_ROLES } from "@/lib/accounting/_helpers";
+import { openBalance, sumPaidByInvoice } from "./open-balance";
+
+/** Posted payments matched to the given invoices, summed per invoice. */
+async function paidByInvoice(supabase: any, companyId: string, kind: "customer" | "supplier", ids: string[]) {
+  const target = kind === "customer" ? "sales_invoice" : "purchase_invoice";
+  const rows: Array<{ target_id: string; amount: number }> = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data, error } = await supabase
+      .from("payment_allocations")
+      .select("target_id, amount, treasury_transactions!inner(status, deleted_at)")
+      .eq("company_id", companyId)
+      .eq("target_type", target)
+      .in("target_id", ids.slice(i, i + 150))
+      .eq("treasury_transactions.status", "posted")
+      .is("treasury_transactions.deleted_at", null);
+    if (error) throw new Error(error.message);
+    rows.push(...((data ?? []) as Array<{ target_id: string; amount: number }>));
+  }
+  return sumPaidByInvoice(rows);
+}
 
 /**
  * CRM analytics helpers — additive read-only aggregates over certified
@@ -40,7 +60,7 @@ async function statementImpl(
 
   let invQ = supabase
     .from(invTable)
-    .select("id, doc_no, doc_date, due_date, total, paid_amount, balance_due, status, currency_code")
+    .select("id, doc_no, doc_date, due_date, total, status, currency_code, journal_entry_id")
     .eq("company_id", companyId)
     .eq("partner_id", partnerId)
     .is("deleted_at", null)
@@ -63,7 +83,13 @@ async function statementImpl(
   const { data: payments, error: e2 } = await payQ;
   if (e2) throw new Error(e2.message);
 
-  const inv = (invoices ?? []) as Array<Record<string, any>>;
+  const rawInv = (invoices ?? []) as Array<Record<string, any>>;
+  const paidMap = await paidByInvoice(supabase, companyId, kind, rawInv.map((r) => String(r.id)));
+  // Unpaid = total minus posted payments matched to the invoice (same rule as the aging report).
+  const inv: Array<Record<string, any>> = rawInv.map((r) => {
+    const b = openBalance(r as any, paidMap.get(String(r.id)) ?? 0);
+    return { ...r, paid_amount: b.paid, balance_due: b.open };
+  });
   const pay = (payments ?? []) as Array<Record<string, any>>;
 
   const lines: Array<{
@@ -141,33 +167,24 @@ export const listPartnerAging = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => ListAgingInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertCompanyRole(context.supabase, context.userId, data.companyId, READ_ROLES);
-    const invTable = data.kind === "customer" ? "sales_invoices" : "purchase_invoices";
-    const { data: rows, error } = await context.supabase
-      .from(invTable)
-      .select("partner_id, partner_name, doc_date, due_date, balance_due, total, currency_code")
-      .eq("company_id", data.companyId)
-      .is("deleted_at", null)
-      .gt("balance_due", 0)
-      .limit(5000);
+    // Same source as the aging report: invoice totals minus posted matched payments.
+    const { data: rows, error } = await (context.supabase as any).rpc("fin_aging", {
+      _company: data.companyId,
+      _entity: data.kind === "customer" ? "receivable" : "payable",
+      _as_of: (data.asOf ?? new Date().toISOString()).slice(0, 10),
+    });
     if (error) throw new Error(error.message);
-    const asOf = data.asOf ? new Date(data.asOf) : new Date();
     const map = new Map<string, {
       partner_id: string; partner_name: string;
       current: number; d1_30: number; d31_60: number; d61_90: number; d90p: number; total: number;
     }>();
     for (const r of (rows ?? []) as Array<Record<string, any>>) {
       if (!r.partner_id) continue;
-      const key = String(r.partner_id);
-      const cur = map.get(key) ?? {
-        partner_id: key, partner_name: (r.partner_name as string) ?? "—",
-        current: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90p: 0, total: 0,
-      };
-      const open = Number(r.balance_due) || 0;
-      const due = new Date((r.due_date as string) ?? (r.doc_date as string));
-      const days = Math.floor((asOf.getTime() - due.getTime()) / 86400000);
-      cur[bucket(days)] += open;
-      cur.total += open;
-      map.set(key, cur);
+      map.set(String(r.partner_id), {
+        partner_id: String(r.partner_id), partner_name: (r.partner_name as string) ?? "—",
+        current: Number(r.current_bucket) || 0, d1_30: Number(r.d_30) || 0, d31_60: Number(r.d_60) || 0,
+        d61_90: Number(r.d_90) || 0, d90p: Number(r.over_90) || 0, total: Number(r.total) || 0,
+      });
     }
     const arr = Array.from(map.values()).sort((a, b) => b.total - a.total).slice(0, data.limit);
     const summary = arr.reduce((acc, r) => ({

@@ -5,12 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { expenseSummary } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader, ReportExportButtons } from "@/components/reports/ReportHeader";
 import { PeriodPicker, defaultPeriod, type PeriodPickerValue } from "@/components/reports/PeriodPicker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { exportToExcel, exportToPdf, exportToCsv } from "@/lib/export";
-import { Download, FileDown, FileText } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/reports/expense-summary")({
@@ -44,17 +42,11 @@ function ExpenseSummaryPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Expense Analysis</h1>
-          <p className="text-sm text-muted-foreground">Operating, other, and COGS expenses grouped by account for the period.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => exportToExcel("expense-summary", columns, rows)}><Download className="h-4 w-4" /> Excel</Button>
-          <Button variant="outline" size="sm" onClick={() => exportToCsv("expense-summary", columns, rows)}><FileText className="h-4 w-4" /> CSV</Button>
-          <Button variant="outline" size="sm" onClick={() => exportToPdf("Expense Analysis", columns, rows)}><FileDown className="h-4 w-4" /> PDF</Button>
-        </div>
-      </div>
+      <ReportHeader
+        title="Expense Analysis"
+        subtitle="Operating, other, and COGS expenses grouped by account for the period."
+        exports={{ name: "expense-summary", title: "Expense Analysis", columns, rows: rows, }}
+      />
 
       <div className="rounded-lg border bg-background p-3">
         <PeriodPicker value={period} onChange={setPeriod} showCompare={false} />

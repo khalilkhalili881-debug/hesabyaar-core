@@ -32,3 +32,7 @@
 - Trade document saves never take status, approval, posting or ownership fields from the caller; those move only through their dedicated server actions.
 - SECURITY DEFINER functions that write for a company check the caller's membership or role inside the function and are not executable by anon; a role check in the calling server function alone does not bind the record to that company.
 - Text cells in CSV exports pass through `neutralizeCsvCell`; spreadsheet apps execute cells that start with a formula character.
+
+## Reports
+- Unpaid invoice amounts come from invoice totals minus posted matched payments (`fin_aging` or `src/lib/crm/open-balance.ts`), never from the stored invoice balance columns; nothing maintains those columns.
+- Report pages with their own tables use `ReportHeader`/`ReportExportButtons` (or `ReportPage`) for the title and exports; one export path keeps company name and logo on every print and PDF.

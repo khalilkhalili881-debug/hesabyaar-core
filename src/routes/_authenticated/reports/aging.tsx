@@ -5,12 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { aging, type AgingRow } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader, ReportExportButtons } from "@/components/reports/ReportHeader";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { exportToCsv, exportToExcel, exportToPdf } from "@/lib/export";
-import { Download, FileDown, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports/aging")({
   head: () => pageHead("Reports \u00b7 Aging | eKhata", "Reports \u00b7 Aging in eKhata: manage your business finances and daily operations."),
@@ -25,18 +23,16 @@ function AgingReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Aging Analysis</h1>
-          <p className="text-sm text-muted-foreground">Receivables and payables bucketed by days past due</p>
-        </div>
-        <div className="flex items-end gap-2">
+      <ReportHeader
+        title="Aging Analysis"
+        subtitle="Receivables and payables bucketed by days past due"
+        actions={
           <div>
             <label className="text-xs text-muted-foreground">As of</label>
             <Input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="w-[160px]" />
           </div>
-        </div>
-      </div>
+        }
+      />
 
       <Tabs defaultValue="receivable">
         <TabsList>
@@ -88,10 +84,8 @@ function AgingTable({
 
   return (
     <div className="space-y-2">
-      <div className="flex justify-end gap-2">
-        <Button variant="outline" size="sm" onClick={() => exportToCsv(`aging-${entity}`, columns, rows)}><FileText className="h-4 w-4" /> CSV</Button>
-        <Button variant="outline" size="sm" onClick={() => exportToExcel(`aging-${entity}`, columns, rows)}><Download className="h-4 w-4" /> Excel</Button>
-        <Button variant="outline" size="sm" onClick={() => exportToPdf(`Aging ${entity === "receivable" ? "AR" : "AP"}`, columns, rows)}><FileDown className="h-4 w-4" /> PDF</Button>
+      <div className="flex justify-end">
+        <ReportExportButtons name={`aging-${entity}`} title={entity === "receivable" ? "Receivables Aging" : "Payables Aging"} columns={columns} rows={rows} disabled={!rows.length} />
       </div>
       <div className="rounded-lg border bg-background">
         <Table>

@@ -5,11 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { inventoryValuation, listWarehouses } from "@/lib/reports/reports.functions";
 import { useActiveCompany } from "@/lib/active-company";
+import { ReportHeader, ReportExportButtons } from "@/components/reports/ReportHeader";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { exportToExcel, exportToPdf, exportToCsv } from "@/lib/export";
-import { Download, FileDown, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports/inventory-valuation")({
   head: () => pageHead("Reports \u00b7 Inventory Valuation | eKhata", "Reports \u00b7 Inventory Valuation in eKhata: manage your business finances and daily operations."),
@@ -49,17 +47,11 @@ function InventoryValuationPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Inventory Valuation</h1>
-          <p className="text-sm text-muted-foreground">Stock on hand × weighted-average cost — company total {fmt(total)}.</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => exportToExcel("inventory-valuation", columns, rows)}><Download className="h-4 w-4" /> Excel</Button>
-          <Button variant="outline" size="sm" onClick={() => exportToCsv("inventory-valuation", columns, rows)}><FileText className="h-4 w-4" /> CSV</Button>
-          <Button variant="outline" size="sm" onClick={() => exportToPdf("Inventory Valuation", columns, rows)}><FileDown className="h-4 w-4" /> PDF</Button>
-        </div>
-      </div>
+      <ReportHeader
+        title="Inventory Valuation"
+        subtitle={<>Stock on hand × weighted-average cost — company total {fmt(total)}.</>}
+        exports={{ name: "inventory-valuation", title: "Inventory Valuation", columns, rows: rows, }}
+      />
 
       <div className="rounded-lg border bg-background p-3 flex items-end gap-2">
         <div className="w-[240px]">

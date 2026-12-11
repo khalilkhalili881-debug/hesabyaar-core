@@ -1913,6 +1913,14 @@ for (const line of RAW.split("\n")) {
  * reorder them. Checked only when no exact entry matches.
  */
 const RAW_PATTERNS = `
+Enter the {}-digit code|{} رقمي کوډ ولیکئ|کود {} رقمی را وارد کنید
+· expires in {} min|· په {} دقیقو کې پای ته رسېږي|· در {} دقیقه ختم می‌شود
+Treasury — {} register|خزانه — د {} ثبت کتاب|خزانه — دفتر ثبت {}
+Connect {} to eKhata|{} له eKhata سره ونښلوئ|{} را به eKhata وصل کنید
+No outstanding customer invoices for this partner.|د دې مشتري لپاره ناتادیه شوي بلونه نشته.|برای این مشتری بل پرداخت‌ناشده وجود ندارد.
+No outstanding supplier invoices for this partner.|د دې عرضه کوونکي لپاره ناتادیه شوي بلونه نشته.|برای این عرضه‌کننده بل پرداخت‌ناشده وجود ندارد.
+Receivables Aging|د طلباتو عمر|عمر طلبات
+Payables Aging|د پورونو عمر|عمر دیون
 Allocations ({}) exceed transaction amount ({})|تخصیصونه ({}) د معاملې له مبلغ ({}) څخه ډېر دي|تخصیص‌ها ({}) از مبلغ معامله ({}) بیشتر است
 Approval {}|تایید {}|تایید {}
 As of {}|تر {} نېټې|تا تاریخ {}
